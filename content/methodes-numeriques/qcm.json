@@ -1,0 +1,178 @@
+{
+  "qcm": [
+    {
+      "id": "pas",
+      "niveau": 1,
+      "question": "On découpe $[1, 3]$ en $n = 4$ morceaux égaux. Que vaut le pas $h$ ?",
+      "options": [
+        { "texte": "$0{,}5$", "valeur": "1/2", "correct": true, "explication": "$h = \\frac{b - a}{n} = \\frac{3 - 1}{4} = 0{,}5$." },
+        { "valeur": 2, "explication": "$2$ est la longueur $b - a$ de l'intervalle : il faut encore la diviser par $n = 4$." },
+        { "texte": "$0{,}25$", "valeur": "1/4", "explication": "On divise la **longueur** $b - a = 2$ par $n$, pas $1$." },
+        { "texte": "$0{,}75$", "valeur": "3/4", "explication": "$h = \\frac{b - a}{n}$, avec $b - a = 3 - 1 = 2$ (et non $3$)." }
+      ],
+      "verif": { "type": "analyse", "valeur": "(3 - 1)/4" }
+    },
+    {
+      "id": "rectangles-milieux",
+      "niveau": 1,
+      "question": "Méthode des rectangles (point milieu) sur $[0, 2]$ avec $n = 2$ : en quels points calcule-t-on $f$ ?",
+      "options": [
+        { "texte": "$0{,}5$ et $1{,}5$", "correct": true, "explication": "$h = 1$ : les morceaux sont $[0, 1]$ et $[1, 2]$, de milieux $0{,}5$ et $1{,}5$." },
+        { "texte": "$0$, $1$ et $2$", "explication": "Ce sont les points $x_i$, utilisés par les trapèzes. Les rectangles « point milieu » utilisent les **milieux**." },
+        { "texte": "$1$ seulement", "explication": "$1$ est le milieu de tout $[0, 2]$ : avec $n = 2$ il y a deux morceaux, donc deux milieux." },
+        { "texte": "$0$ et $2$", "explication": "Ce sont les bornes : avec le point milieu, on ne calcule pas $f$ aux bornes." }
+      ]
+    },
+    {
+      "id": "trapezes-calcul",
+      "niveau": 1,
+      "question": "Valeur approchée de $\\int_0^2 x^2\\,dx$ par la méthode des trapèzes avec $n = 2$ ?",
+      "options": [
+        { "valeur": 3, "correct": true, "explication": "$h = 1$ : $J = \\frac{1}{2}\\big(f(0) + f(2) + 2f(1)\\big) = \\frac{1}{2}(0 + 4 + 2) = 3$." },
+        { "valeur": "8/3", "explication": "C'est la valeur **exacte** de l'intégrale ; la méthode des trapèzes donne une valeur approchée." },
+        { "texte": "$2{,}5$", "valeur": "5/2", "explication": "Le point intérieur $f(1)$ compte **deux fois** : $\\frac{1}{2}(0 + 4 + 2 \\times 1) = 3$." },
+        { "valeur": 6, "explication": "Il manque le facteur $\\frac{h}{2} = \\frac{1}{2}$ devant la parenthèse." }
+      ],
+      "verif": { "type": "analyse", "valeur": "trapezes(x^2, x, 0, 2, 2)" }
+    },
+    {
+      "id": "simpson-pair",
+      "niveau": 1,
+      "question": "Peut-on appliquer la méthode de Simpson avec $n = 5$ morceaux ?",
+      "options": [
+        { "texte": "Non : $n$ doit être pair", "correct": true, "explication": "Simpson regroupe les morceaux **deux par deux** (une parabole sur $[x_{2i-2}, x_{2i}]$) : il faut $n = 2m$." },
+        { "texte": "Oui, comme pour les trapèzes", "explication": "Les trapèzes acceptent tout $n$, pas Simpson : il faut des paires de morceaux." },
+        { "texte": "Oui, si $h$ est assez petit", "explication": "La taille de $h$ n'y change rien : c'est le **nombre** de morceaux qui doit être pair." },
+        { "texte": "Non : $n$ doit être un multiple de 3", "explication": "C'est la parité qui compte : $n = 2, 4, 6, \\dots$" }
+      ]
+    },
+    {
+      "id": "simpson-coefficients",
+      "niveau": 1,
+      "question": "Avec Simpson et $n = 4$, les coefficients devant $f(x_0), f(x_1), f(x_2), f(x_3), f(x_4)$ sont :",
+      "options": [
+        { "texte": "$1, 4, 2, 4, 1$", "correct": true, "explication": "4 aux indices impairs ($x_1$, $x_3$), 2 aux indices pairs intérieurs ($x_2$), 1 aux bornes ; le tout fois $\\frac{h}{3}$." },
+        { "texte": "$1, 2, 2, 2, 1$", "explication": "Ce sont les coefficients des **trapèzes** (avec $\\frac{h}{2}$)." },
+        { "texte": "$1, 4, 4, 4, 1$", "explication": "Le point pair intérieur $x_2$ a le coefficient 2 : il est partagé entre les deux paraboles." },
+        { "texte": "$1, 2, 4, 2, 1$", "explication": "C'est l'inverse : 4 aux indices **impairs**, 2 aux indices pairs." }
+      ]
+    },
+    {
+      "id": "simpson-exact",
+      "niveau": 2,
+      "question": "Que donne la méthode de Simpson avec $n = 2$ pour $\\int_0^2 x^3\\,dx$ ?",
+      "options": [
+        { "valeur": 4, "correct": true, "explication": "$h = 1$ : $J = \\frac{1}{3}\\big(0 + 4 \\times 1 + 8\\big) = 4$. C'est exactement $\\int_0^2 x^3\\,dx = 4$ : Simpson est exact pour les polynômes de degré $\\leq 3$ ($M_4 = 0$)." },
+        { "valeur": 5, "explication": "C'est le résultat des **trapèzes** : $\\frac{1}{2}(0 + 8 + 2 \\times 1) = 5$." },
+        { "valeur": 12, "explication": "Il manque le facteur $\\frac{h}{3} = \\frac{1}{3}$." },
+        { "valeur": 3, "explication": "Recompte : $\\frac{1}{3}\\big(f(0) + 4f(1) + f(2)\\big) = \\frac{1}{3}(0 + 4 + 8)$." }
+      ],
+      "verif": { "type": "analyse", "valeur": "simpson(x^3, x, 0, 2, 2)" }
+    },
+    {
+      "id": "erreur-trapezes",
+      "niveau": 2,
+      "question": "Méthode des trapèzes : si on passe de $n$ à $2n$ morceaux, la majoration de l'erreur est divisée par :",
+      "options": [
+        { "valeur": 4, "correct": true, "explication": "La majoration $\\frac{(b-a)^3}{12\\,n^2}M_2$ contient $n^2$ : $(2n)^2 = 4n^2$." },
+        { "valeur": 2, "explication": "Le $n$ est **au carré** dans la formule : on divise par $2^2 = 4$." },
+        { "valeur": 8, "explication": "Le cube porte sur $(b - a)$, qui ne change pas. C'est $n^2$ qui compte." },
+        { "valeur": 16, "explication": "Ce serait le cas de Simpson (en $n^4$)." }
+      ],
+      "verif": { "type": "analyse", "valeur": "(1/(12*1^2))/(1/(12*2^2))" }
+    },
+    {
+      "id": "erreur-simpson",
+      "niveau": 2,
+      "question": "Méthode de Simpson : si on passe de $n$ à $2n$ morceaux, la majoration de l'erreur est divisée par :",
+      "options": [
+        { "valeur": 16, "correct": true, "explication": "La majoration $\\frac{(b-a)^5}{180\\,n^4}M_4$ contient $n^4$ : $2^4 = 16$." },
+        { "valeur": 4, "explication": "C'est le cas des rectangles et des trapèzes (en $n^2$). Simpson est en $n^4$." },
+        { "valeur": 32, "explication": "La puissance 5 porte sur $(b - a)$, qui ne change pas." },
+        { "valeur": 2, "explication": "Le $n$ est à la puissance 4 dans la formule." }
+      ],
+      "verif": { "type": "analyse", "valeur": "(1/(180*1^4))/(1/(180*2^4))" }
+    },
+    {
+      "id": "m2",
+      "niveau": 2,
+      "question": "Pour $f(x) = x^4$ sur $[0, 1]$, que vaut $M_2 = \\sup |f''(x)|$ ?",
+      "options": [
+        { "valeur": 12, "correct": true, "explication": "$f''(x) = 12x^2$, qui croît sur $[0, 1]$ : son maximum est $f''(1) = 12$." },
+        { "valeur": 4, "explication": "$f'(x) = 4x^3$ mais il faut la dérivée **seconde** : $f''(x) = 12x^2$." },
+        { "valeur": 24, "explication": "$24$ est $f^{(4)}$ (c'est $M_4$), pas $M_2$." },
+        { "valeur": 1, "explication": "$1$ est le maximum de $f$, pas de $f''$." }
+      ],
+      "verif": { "type": "analyse", "valeur": "abs(at(D(D(x^4, x), x), x, 1))" }
+    },
+    {
+      "id": "euler-formule",
+      "niveau": 1,
+      "question": "La méthode d'Euler pour $y' = f(x, y)$ s'écrit :",
+      "options": [
+        { "texte": "$y_{k+1} = y_k + h\\,f(x_k, y_k)$", "correct": true, "explication": "On suit la tangente (pente $f(x_k, y_k)$) sur une longueur $h$." },
+        { "texte": "$y_{k+1} = y_k + f(x_k, y_k)$", "explication": "Il manque le pas $h$ : on avance de $h$ en $x$, donc de $h \\times$ pente en $y$." },
+        { "texte": "$y_{k+1} = h\\,f(x_k, y_k)$", "explication": "On **ajoute** l'accroissement à la valeur précédente $y_k$." },
+        { "texte": "$y_{k+1} = y_k + h\\,f(x_{k+1}, y_{k+1})$", "explication": "Cette version (« implicite ») n'est pas celle du cours : Euler utilise la pente au point de **départ**." }
+      ]
+    },
+    {
+      "id": "euler-calcul",
+      "niveau": 1,
+      "question": "$y' = 2y$, $y(0) = 1$. Avec Euler et $h = 0{,}1$, que vaut $y_1$ ?",
+      "options": [
+        { "texte": "$1{,}2$", "valeur": "6/5", "correct": true, "explication": "$y_1 = y_0 + h\\,f(x_0, y_0) = 1 + 0{,}1 \\times 2 \\times 1 = 1{,}2$." },
+        { "texte": "$1{,}1$", "valeur": "11/10", "explication": "La pente est $f(0, 1) = 2 \\times 1 = 2$, pas $1$." },
+        { "valeur": 2, "explication": "Il faut multiplier la pente par $h = 0{,}1$ : $1 + 0{,}1 \\times 2$." },
+        { "texte": "$e^{0{,}2} \\approx 1{,}2214$", "valeur": "exp(0.2)", "explication": "$e^{0{,}2} \\approx 1{,}2214$ est la valeur **exacte** $u(0{,}1)$ ; Euler donne une approximation." }
+      ],
+      "verif": { "type": "analyse", "valeur": "euler(2*y, x, y, 0, 1, 0.1, 1)" }
+    },
+    {
+      "id": "point-milieu-calcul",
+      "niveau": 2,
+      "question": "$y' = y$, $y(0) = 1$. Avec la méthode du point milieu et $h = 0{,}2$, que vaut $y_1$ ?",
+      "options": [
+        { "texte": "$1{,}22$", "valeur": "61/50", "correct": true, "explication": "Demi-pas : $y_M = 1 + 0{,}1 \\times 1 = 1{,}1$ ; pente au milieu $f = 1{,}1$ ; $y_1 = 1 + 0{,}2 \\times 1{,}1 = 1{,}22$." },
+        { "texte": "$1{,}2$", "valeur": "6/5", "explication": "$1{,}2$ est le résultat d'**Euler** (pente au départ)." },
+        { "texte": "$1{,}21$", "valeur": "121/100", "explication": "On repart de $y_0 = 1$ avec la pente du milieu : $1 + 0{,}2 \\times 1{,}1$." },
+        { "texte": "$e^{0{,}2} \\approx 1{,}2214$", "valeur": "exp(0.2)", "explication": "$e^{0{,}2} \\approx 1{,}2214$ est la valeur exacte, pas le résultat de la méthode." }
+      ],
+      "verif": { "type": "analyse", "valeur": "pointmilieu(y, x, y, 0, 1, 0.2, 1)" }
+    },
+    {
+      "id": "ordre-euler",
+      "niveau": 2,
+      "question": "La méthode d'Euler est d'ordre 1. Si on divise le pas $h$ par 2, l'erreur totale est environ :",
+      "options": [
+        { "texte": "divisée par 2", "correct": true, "explication": "Ordre 1 : erreur totale de l'ordre de $h^1$. Diviser $h$ par 2 divise l'erreur par 2 (mais il faut deux fois plus de pas)." },
+        { "texte": "divisée par 4", "explication": "Ce serait le cas d'une méthode d'ordre 2 (point milieu, Euler modifiée)." },
+        { "texte": "inchangée", "explication": "Un pas plus petit suit mieux la courbe : l'erreur diminue." },
+        { "texte": "multipliée par 2", "explication": "Il y a deux fois plus de pas, mais chaque erreur de pas est 4 fois plus petite : au total, l'erreur est divisée par 2." }
+      ]
+    },
+    {
+      "id": "ordre-2",
+      "niveau": 2,
+      "question": "La méthode du point milieu est d'ordre 2. Si on divise $h$ par 2, l'erreur totale est divisée environ par :",
+      "options": [
+        { "valeur": 4, "correct": true, "explication": "Ordre 2 : erreur totale en $h^2$, et $2^2 = 4$." },
+        { "valeur": 2, "explication": "C'est le cas d'Euler (ordre 1)." },
+        { "valeur": 8, "explication": "$h^3$ correspond à l'erreur sur **un** pas ; l'erreur totale est en $h^2$." },
+        { "valeur": 16, "explication": "C'est le cas de RK4 (ordre 4)." }
+      ],
+      "verif": { "type": "analyse", "valeur": "2^2" }
+    },
+    {
+      "id": "rk4-moyenne",
+      "niveau": 1,
+      "question": "Dans Runge-Kutta 4, on avance avec la pente :",
+      "options": [
+        { "texte": "$p = \\dfrac{p_1 + 2p_2 + 2p_3 + p_4}{6}$", "correct": true, "explication": "Moyenne pondérée : les deux pentes au milieu comptent double. Puis $y_{k+1} = y_k + h\\,p$." },
+        { "texte": "$p = \\dfrac{p_1 + p_2 + p_3 + p_4}{4}$", "explication": "Les pentes au milieu ($p_2$, $p_3$) ont un poids **2** : on divise donc par $1 + 2 + 2 + 1 = 6$." },
+        { "texte": "$p = p_4$", "explication": "$p_4$ seule ne suffit pas : RK4 fait une **moyenne** des quatre pentes." },
+        { "texte": "$p = \\dfrac{p_1 + 4p_2 + p_4}{6}$", "explication": "Cela ressemble aux coefficients de Simpson, mais RK4 utilise $p_1 + 2p_2 + 2p_3 + p_4$." }
+      ]
+    }
+  ]
+}

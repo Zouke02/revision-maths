@@ -1,0 +1,198 @@
+{
+  "qcm": [
+    {
+      "id": "taille",
+      "niveau": 1,
+      "question": "Une matrice de $M_{2,3}(\\mathbb{R})$ a :",
+      "options": [
+        { "texte": "2 lignes et 3 colonnes", "correct": true, "explication": "On donne toujours **la ligne d'abord, la colonne ensuite** : $M_{n,p}$ = $n$ lignes, $p$ colonnes." },
+        { "texte": "3 lignes et 2 colonnes", "explication": "Tu as inversé lignes et colonnes. Le premier nombre est le nombre de **lignes**." },
+        { "texte": "6 lignes", "explication": "$2 \\times 3 = 6$ est le nombre de **coefficients** (de cases), pas de lignes." },
+        { "texte": "5 coefficients", "explication": "Il y a $2 \\times 3 = 6$ coefficients : 2 lignes de 3 nombres. On multiplie, on n'additionne pas." }
+      ]
+    },
+    {
+      "id": "existence-produit",
+      "niveau": 1,
+      "question": "$A$ est de taille $2 \\times 3$ et $B$ de taille $3 \\times 4$. Que peut-on dire ?",
+      "options": [
+        { "texte": "$AB$ existe et est de taille $2 \\times 4$ ; $BA$ n'existe pas", "correct": true, "explication": "Pour $AB$ : 3 colonnes de $A$ = 3 lignes de $B$, ça marche, et on garde les dimensions « extérieures » : $2 \\times 4$. Pour $BA$ : 4 colonnes de $B$ mais 2 lignes de $A$, impossible." },
+        { "texte": "$AB$ existe et est de taille $3 \\times 3$", "explication": "Les dimensions qui « se touchent » (les 3 du milieu) doivent être égales, mais ce sont les dimensions **extérieures** qui donnent la taille du résultat : $2 \\times 4$." },
+        { "texte": "$AB$ et $BA$ existent tous les deux", "explication": "$BA$ demande que le nombre de colonnes de $B$ (4) soit égal au nombre de lignes de $A$ (2) : ce n'est pas le cas." },
+        { "texte": "Aucun des deux n'existe car les tailles sont différentes", "explication": "Pour un **produit**, on n'a pas besoin de la même taille (c'est pour la somme). Il faut seulement colonnes de la 1re = lignes de la 2e." }
+      ]
+    },
+    {
+      "id": "coefficient-produit",
+      "niveau": 1,
+      "question": "Soient $A = \\begin{pmatrix} 2 & -1 \\\\ 0 & 3 \\end{pmatrix}$ et $B = \\begin{pmatrix} 1 & 4 \\\\ 2 & -2 \\end{pmatrix}$. Que vaut le coefficient $c_{12}$ (ligne 1, colonne 2) du produit $AB$ ?",
+      "options": [
+        { "valeur": 10, "correct": true, "explication": "Ligne 1 de $A$ × colonne 2 de $B$ : $2 \\times 4 + (-1) \\times (-2) = 8 + 2 = 10$." },
+        { "valeur": 0, "explication": "C'est $c_{11}$ (ligne 1 × colonne **1**) : $2 \\times 1 + (-1) \\times 2 = 0$. Pour $c_{12}$, il faut la colonne **2** de $B$." },
+        { "valeur": 6, "explication": "Erreur de signe : $(-1) \\times (-2) = +2$, pas $-2$. Donc $8 + 2 = 10$." },
+        { "valeur": 11, "explication": "Tu as calculé ligne 1 de $B$ × colonne 2 de $A$, c'est-à-dire un coefficient de $BA$. Dans $AB$, la **ligne** vient de $A$ et la **colonne** de $B$." }
+      ],
+      "verif": { "type": "matrices", "donnees": { "A": [[2, -1], [0, 3]], "B": [[1, 4], [2, -2]] }, "expr": "coef(A*B, 1, 2)" }
+    },
+    {
+      "id": "commutativite",
+      "niveau": 1,
+      "question": "Pour deux matrices carrées $A$ et $B$ de même taille, a-t-on toujours $AB = BA$ ?",
+      "options": [
+        { "texte": "Non : en général $AB \\neq BA$", "correct": true, "explication": "Le produit matriciel **n'est pas commutatif**. Exemple du cours : $A = \\begin{pmatrix} 0 & 1 \\\\ 1 & 1 \\end{pmatrix}$, $B = \\begin{pmatrix} 1 & 2 \\\\ 1 & 0 \\end{pmatrix}$ donnent $AB = \\begin{pmatrix} 1 & 0 \\\\ 2 & 2 \\end{pmatrix}$ et $BA = \\begin{pmatrix} 2 & 3 \\\\ 0 & 1 \\end{pmatrix}$." },
+        { "texte": "Oui, comme pour les nombres", "explication": "C'est vrai pour les nombres ($3 \\times 5 = 5 \\times 3$) mais **faux** pour les matrices : l'ordre change le résultat." },
+        { "texte": "Oui, dès qu'elles sont carrées", "explication": "Être carrées garantit seulement que $AB$ et $BA$ **existent** tous les deux, pas qu'ils soient égaux." },
+        { "texte": "La question n'a pas de sens : $AB$ n'existe pas", "explication": "Deux matrices carrées de même taille $n \\times n$ se multiplient toujours, dans les deux sens." }
+      ]
+    },
+    {
+      "id": "det-2x2",
+      "niveau": 1,
+      "question": "Que vaut $\\begin{vmatrix} 3 & -2 \\\\ 4 & 1 \\end{vmatrix}$ ?",
+      "options": [
+        { "valeur": 11, "correct": true, "explication": "$ad - bc = 3 \\times 1 - (-2) \\times 4 = 3 + 8 = 11$." },
+        { "valeur": -5, "explication": "Erreur de signe : $b = -2$, donc $bc = -8$ et $ad - bc = 3 - (-8) = 11$. Mets les nombres négatifs entre parenthèses." },
+        { "valeur": -11, "explication": "Tu as calculé $bc - ad$ : c'est l'opposé. La formule est **diagonale principale moins l'autre** : $ad - bc$." },
+        { "valeur": 14, "explication": "Tu as multiplié les mauvais coefficients ($3 \\times 4$ et $-2 \\times 1$). On multiplie **en diagonale** : $3 \\times 1$ puis $(-2) \\times 4$." }
+      ],
+      "verif": { "type": "matrices", "donnees": { "A": [[3, -2], [4, 1]] }, "expr": "det(A)" }
+    },
+    {
+      "id": "det-lambda",
+      "niveau": 2,
+      "question": "$A$ est une matrice $3 \\times 3$ telle que $\\det(A) = 5$. Que vaut $\\det(2A)$ ?",
+      "options": [
+        { "valeur": 40, "correct": true, "explication": "$\\det(\\lambda A) = \\lambda^n \\det(A)$ avec $n = 3$ : $2^3 \\times 5 = 8 \\times 5 = 40$. Chacune des 3 lignes est multipliée par 2." },
+        { "valeur": 10, "explication": "Piège classique : $\\det(2A) \\neq 2\\det(A)$. Le facteur 2 sort **une fois par ligne**, donc $2^3$ fois." },
+        { "valeur": 20, "explication": "Tu as utilisé $2^2$ : ce serait juste pour une matrice $2 \\times 2$. Ici $n = 3$." },
+        { "valeur": 25, "explication": "Le déterminant n'est pas élevé au carré : c'est $\\lambda$ qui est élevé à la puissance $n$." }
+      ],
+      "verif": { "type": "matrices", "donnees": { "A": [[5, 0, 0], [0, 1, 0], [0, 0, 1]] }, "expr": "det(2*A)" }
+    },
+    {
+      "id": "inversible",
+      "niveau": 1,
+      "question": "La matrice $\\begin{pmatrix} 2 & 4 \\\\ 1 & 2 \\end{pmatrix}$ est-elle inversible ?",
+      "options": [
+        { "texte": "Non, car son déterminant est nul", "valeur": 0, "correct": true, "explication": "$|A| = 2 \\times 2 - 4 \\times 1 = 0$. Une matrice est inversible **seulement si** son déterminant n'est pas nul. (Ses colonnes sont colinéaires : la 2e est le double de la 1re.)" },
+        { "texte": "Oui, car son déterminant vaut 8", "valeur": 8, "explication": "Tu as calculé $ad + bc$. La formule est $ad - bc = 4 - 4 = 0$." },
+        { "texte": "Oui, car aucun coefficient n'est nul", "explication": "Des coefficients non nuls ne suffisent pas : c'est le **déterminant** qui décide." },
+        { "texte": "On ne peut pas le savoir sans calculer $A^{-1}$", "explication": "Le déterminant suffit : $A$ inversible $\\iff \\det(A) \\neq 0$." }
+      ],
+      "verif": { "type": "matrices", "donnees": { "A": [[2, 4], [1, 2]] }, "expr": "det(A)" }
+    },
+    {
+      "id": "inverse-2x2",
+      "niveau": 2,
+      "question": "Quelle est l'inverse de $A = \\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}$ ?",
+      "options": [
+        { "valeur": [[2, -1], [-5, 3]], "correct": true, "explication": "$|A| = 3 \\times 2 - 1 \\times 5 = 1$. On échange $a$ et $d$, on change le signe de $b$ et $c$, on divise par 1. Vérification : $A \\times A^{-1} = I$." },
+        { "valeur": [[3, -1], [-5, 2]], "explication": "Tu as changé les signes de $b$ et $c$ mais oublié d'**échanger** $a$ et $d$." },
+        { "valeur": [[2, 1], [5, 3]], "explication": "Tu as échangé $a$ et $d$ mais oublié de **changer le signe** de $b$ et $c$." },
+        { "valeur": [[-2, 1], [5, -3]], "explication": "Tout est multiplié par $-1$ : erreur de signe sur le déterminant. Ici $|A| = 6 - 5 = +1$." }
+      ],
+      "verif": { "type": "matrices", "donnees": { "A": [[3, 1], [5, 2]] }, "expr": "inv(A)" }
+    },
+    {
+      "id": "signe-cofacteur",
+      "niveau": 1,
+      "question": "Dans une matrice $3 \\times 3$, le cofacteur $\\Delta_{23}$ est égal à :",
+      "options": [
+        { "texte": "$-|M_{23}|$", "correct": true, "explication": "$\\Delta_{23} = (-1)^{2+3}|M_{23}| = (-1)^5|M_{23}| = -|M_{23}|$. Dans le damier des signes, la case (2, 3) porte un $-$." },
+        { "texte": "$+|M_{23}|$", "explication": "$2 + 3 = 5$ est impair, donc le signe est $-$. Damier : $\\begin{pmatrix} + & - & + \\\\ - & + & - \\\\ + & - & + \\end{pmatrix}$." },
+        { "texte": "$a_{23} \\times |M_{23}|$", "explication": "Ça, c'est un **terme** du développement du déterminant ($a_{ij}\\Delta_{ij}$, au signe près). Le cofacteur, c'est seulement le mineur avec son signe." },
+        { "texte": "Le déterminant obtenu en barrant la ligne 3 et la colonne 2", "explication": "Inversion : $\\Delta_{23}$ → on barre la **ligne 2** et la **colonne 3** (ligne d'abord, colonne ensuite)." }
+      ]
+    },
+    {
+      "id": "valeur-cofacteur",
+      "niveau": 2,
+      "question": "Soit $A = \\begin{pmatrix} 1 & 2 & 0 \\\\ 3 & -1 & 4 \\\\ 2 & 5 & 1 \\end{pmatrix}$. Que vaut le cofacteur $\\Delta_{12}$ ?",
+      "options": [
+        { "valeur": 5, "correct": true, "explication": "On barre ligne 1 et colonne 2 : $|M_{12}| = \\begin{vmatrix} 3 & 4 \\\\ 2 & 1 \\end{vmatrix} = 3 - 8 = -5$. Puis $\\Delta_{12} = (-1)^{1+2} \\times (-5) = 5$." },
+        { "valeur": -5, "explication": "C'est le mineur $|M_{12}|$. Il faut encore le multiplier par $(-1)^{1+2} = -1$." },
+        { "valeur": -2, "explication": "C'est $\\Delta_{21}$ (ligne 2, colonne 1) : tu as inversé ligne et colonne." },
+        { "valeur": 11, "explication": "Tu as calculé $3 \\times 1 + 4 \\times 2$ : dans un déterminant 2×2 on **soustrait** les diagonales ($ad - bc$)." }
+      ],
+      "verif": { "type": "matrices", "donnees": { "A": [[1, 2, 0], [3, -1, 4], [2, 5, 1]] }, "expr": "cofacteur(A, 1, 2)" }
+    },
+    {
+      "id": "cramer-delta",
+      "niveau": 1,
+      "question": "Dans la méthode de Cramer, comment obtient-on $\\Delta y$ (pour les inconnues $x$, $y$, $z$) ?",
+      "options": [
+        { "texte": "On remplace la **2e colonne** de $A$ par $B$, puis on calcule le déterminant", "correct": true, "explication": "$y$ est la 2e inconnue, donc on remplace la 2e colonne (celle des coefficients de $y$) par le second membre $B$." },
+        { "texte": "On remplace la **2e ligne** de $A$ par $B$", "explication": "Ce sont les **colonnes** qu'on remplace : chaque colonne de $A$ correspond à une inconnue." },
+        { "texte": "On barre la 2e ligne et la 2e colonne de $A$", "explication": "Ça, c'est le mineur $|M_{22}|$, utilisé pour les cofacteurs, pas pour Cramer." },
+        { "texte": "On remplace la **1re colonne** de $A$ par $B$", "explication": "La 1re colonne correspond à $x$ : on obtiendrait $\\Delta x$." }
+      ]
+    },
+    {
+      "id": "cramer-valeur",
+      "niveau": 2,
+      "question": "On résout $\\begin{cases} 2x + y = 5 \\\\ x - y = 1 \\end{cases}$ par la méthode de Cramer. Que vaut $\\Delta x$ ?",
+      "options": [
+        { "valeur": -6, "correct": true, "explication": "On remplace la 1re colonne par $B = \\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$ : $\\Delta x = \\begin{vmatrix} 5 & 1 \\\\ 1 & -1 \\end{vmatrix} = -5 - 1 = -6$. Avec $\\det(A) = -3$, on trouve $x = \\frac{-6}{-3} = 2$." },
+        { "valeur": 6, "explication": "Erreur de signe : $5 \\times (-1) = -5$, puis $-5 - 1 \\times 1 = -6$." },
+        { "valeur": -3, "explication": "$-3$ est $\\det(A)$ (et aussi $\\Delta y$ ici). Pour $\\Delta x$, on remplace d'abord la **1re colonne** par $B$." },
+        { "valeur": 2, "explication": "$2$ est la valeur de $x$, c'est-à-dire $\\frac{\\Delta x}{\\det(A)}$. La question demande $\\Delta x$ lui-même." }
+      ],
+      "verif": { "type": "matrices", "donnees": { "A": [[2, 1], [1, -1]], "B": [[5], [1]] }, "expr": "det(A) * coef(solve(A, B), 1, 1)" }
+    },
+    {
+      "id": "det-nul",
+      "niveau": 2,
+      "question": "Si $\\det(A) = 0$, le système $AX = B$ :",
+      "options": [
+        { "texte": "n'a pas de solution unique : soit aucune, soit une infinité", "correct": true, "explication": "C'est le « 2e cas » du cours. Il faut regarder les équations : si elles se contredisent, aucune solution ; si l'une est une conséquence des autres, une infinité (on paramètre)." },
+        { "texte": "n'a jamais de solution", "explication": "Pas toujours : si une équation est une combinaison des autres **avec les mêmes seconds membres**, il y a une infinité de solutions." },
+        { "texte": "a toujours une infinité de solutions", "explication": "Pas toujours : si les seconds membres ne suivent pas la même relation, les équations se contredisent et il n'y a aucune solution." },
+        { "texte": "a une solution unique, $X = 0$", "explication": "Solution unique $\\iff \\det(A) \\neq 0$. Avec $\\det(A) = 0$, ce n'est jamais une solution unique." }
+      ]
+    },
+    {
+      "id": "transposee-produit",
+      "niveau": 2,
+      "question": "${}^t(AB)$ est égal à :",
+      "options": [
+        { "texte": "${}^tB\\,{}^tA$", "correct": true, "explication": "La transposée d'un produit **inverse l'ordre** : ${}^t(AB) = {}^tB\\,{}^tA$." },
+        { "texte": "${}^tA\\,{}^tB$", "explication": "Piège : l'ordre s'inverse. D'ailleurs ${}^tA\\,{}^tB$ n'existe souvent même pas (problème de tailles)." },
+        { "texte": "$AB$", "explication": "Ce n'est vrai que si $AB$ est symétrique, pas en général." },
+        { "texte": "${}^tA + {}^tB$", "explication": "C'est la transposée d'une **somme** : ${}^t(A + B) = {}^tA + {}^tB$." }
+      ]
+    },
+    {
+      "id": "matrice-inverse-systeme",
+      "niveau": 2,
+      "question": "Pour résoudre $AX = B$ avec $A$ inversible, on calcule :",
+      "options": [
+        { "texte": "$X = A^{-1}B$", "correct": true, "explication": "On multiplie **à gauche** par $A^{-1}$ : $A^{-1}AX = A^{-1}B$, et $A^{-1}A = I$, donc $X = A^{-1}B$." },
+        { "texte": "$X = BA^{-1}$", "explication": "L'ordre compte : $A^{-1}$ doit être **à gauche**, du même côté que $A$ dans $AX$. ($BA^{-1}$ n'existe même pas : $B$ n'a qu'une colonne.)" },
+        { "texte": "$X = \\dfrac{B}{A}$", "explication": "On ne divise pas par une matrice : on multiplie par son inverse." },
+        { "texte": "$X = {}^tA\\,B$", "explication": "La transposée n'est pas l'inverse (sauf pour une matrice orthogonale)." }
+      ]
+    },
+    {
+      "id": "nombre-solutions",
+      "niveau": 3,
+      "question": "Combien de solutions a le système $\\begin{cases} x + y + z = 1 \\\\ 2x + 2y + 2z = 3 \\\\ x - y = 0 \\end{cases}$ ?",
+      "options": [
+        { "texte": "Aucune solution", "valeur": 0, "correct": true, "explication": "La 2e équation a les coefficients de $2 \\times L_1$, donc $\\det(A) = 0$. Mais $2 \\times 1 = 2 \\neq 3$ : les équations disent $2x + 2y + 2z = 2$ **et** $= 3$, c'est contradictoire." },
+        { "texte": "Une infinité de solutions", "valeur": -1, "explication": "Il faudrait que le second membre suive la même relation ($2 \\times 1 = 2$). Ici il vaut 3 : contradiction, donc aucune solution." },
+        { "texte": "Une solution unique", "valeur": 1, "explication": "Les lignes 1 et 2 sont proportionnelles, donc $\\det(A) = 0$ : la solution ne peut pas être unique." }
+      ],
+      "verif": { "type": "matrices", "donnees": { "A": [[1, 1, 1], [2, 2, 2], [1, -1, 0]], "B": [[1], [3], [0]] }, "expr": "nbsol(A, B)" }
+    },
+    {
+      "id": "orthogonale",
+      "niveau": 3,
+      "question": "Une matrice carrée $A$ est **orthogonale** si :",
+      "options": [
+        { "texte": "${}^tA = A^{-1}$", "correct": true, "explication": "Orthogonale : la transposée est l'inverse, c'est-à-dire ${}^tA\\,A = I$. (Le support écrit « ${}^tA = A$ » : c'est une coquille.)" },
+        { "texte": "${}^tA = A$", "explication": "C'est la définition d'une matrice **symétrique**. Le support contient cette coquille pour « orthogonale »." },
+        { "texte": "${}^tA = -A$", "explication": "C'est la définition d'une matrice **antisymétrique**." },
+        { "texte": "$\\det(A) = 0$", "explication": "Une matrice orthogonale est inversible (son inverse est ${}^tA$), donc son déterminant n'est jamais nul." }
+      ]
+    }
+  ]
+}

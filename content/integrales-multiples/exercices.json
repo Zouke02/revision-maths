@@ -1,0 +1,268 @@
+{
+  "exercices": [
+    {
+      "id": "ws-ex5",
+      "titre": "Aire d'un domaine entre deux courbes",
+      "niveau": 1,
+      "provenance": { "type": "prof", "source": "Workshop Fonctions à plusieurs variables – Ex. 5", "corrigeFourni": false },
+      "enonce": "Soit le domaine\n\n$$\n\\mathcal{D} = \\{(x, y) \\in \\mathbb{R}^2 \\,;\\, -1 \\leq x \\leq 1 \\text{ et } x^2 \\leq y \\leq 4 - x^3\\}\n$$\n\nCalculer l'aire de $\\mathcal{D}$.",
+      "questions": [
+        { "id": "q1", "reponse": { "type": "numerique", "valeur": "22/3" }, "verif": { "type": "analyse", "valeur": "I(I(1, y, x^2, 4 - x^3), x, -1, 1)" } }
+      ],
+      "indices": [
+        "Aire $= \\iint_{\\mathcal{D}} dx\\,dy$. Le domaine est déjà écrit « régulier selon $y$ » : $x$ entre deux nombres, $y$ entre deux courbes.",
+        "L'intégrale intérieure donne $\\int_{x^2}^{4 - x^3} dy = 4 - x^3 - x^2$.",
+        "Sur $[-1, 1]$, $\\int x^3\\,dx = 0$ (fonction impaire)."
+      ],
+      "corrige": "$$\n\\mathcal{A}(\\mathcal{D}) = \\int_{-1}^{1}\\left(\\int_{x^2}^{4 - x^3} dy\\right)dx = \\int_{-1}^{1} (4 - x^3 - x^2)\\,dx = \\left[4x - \\frac{x^4}{4} - \\frac{x^3}{3}\\right]_{-1}^{1}\n$$\n\n$$\n= \\left(4 - \\frac{1}{4} - \\frac{1}{3}\\right) - \\left(-4 - \\frac{1}{4} + \\frac{1}{3}\\right) = 8 - \\frac{2}{3} = \\frac{22}{3}\n$$\n\n(On vérifie que la courbe du haut est bien au-dessus : sur $[-1, 1]$, $4 - x^3 \\geq 3 \\geq x^2$.)",
+      "tags": ["aire"]
+    },
+    {
+      "id": "ws-ex6",
+      "titre": "Intégrale de $\\ln(x^2 + y^2)$ sur un quart de couronne",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Fonctions à plusieurs variables – Ex. 6", "corrigeFourni": false },
+      "enonce": "Calculer $\\iint_{\\mathcal{D}} \\ln(x^2 + y^2)\\,dx\\,dy$ où $\\mathcal{D}$ est la partie du premier quadrant ($x \\geq 0$, $y \\geq 0$) comprise entre le cercle de centre $O$ de rayon 1 et le cercle de centre $O$ de rayon 2.\n\n:::attention[Énoncé ambigu dans le support]\nLe support définit le grand cercle par « $x^2 + y^2 = 2$ » (rayon $\\sqrt{2}$) mais l'appelle $C(O, 2)$ et le dessine avec un rayon 2. On suit la figure : **rayon 2**. (Avec un rayon $\\sqrt{2}$, la réponse serait $\\frac{\\pi}{4}(2\\ln 2 - 1)$.)\n:::",
+      "questions": [
+        { "id": "q1", "reponse": { "type": "numerique", "expr": "pi/4*(8*ln(2) - 3)" }, "verif": { "type": "analyse", "valeur": "I(I(ln(r^2)*r, r, 1, 2), t, 0, pi/2)" } }
+      ],
+      "indices": [
+        "Un quart de couronne : passe en **coordonnées polaires**. $1 \\leq r \\leq 2$ et $0 \\leq \\theta \\leq \\frac{\\pi}{2}$.",
+        "$\\ln(x^2 + y^2) = \\ln(r^2) = 2\\ln r$, et n'oublie pas $dx\\,dy = r\\,dr\\,d\\theta$.",
+        "Pour $\\int 2r\\ln r\\,dr$, intégration par parties : une primitive est $r^2\\ln r - \\frac{r^2}{2}$."
+      ],
+      "corrige": "**Polaires** : $x = r\\cos\\theta$, $y = r\\sin\\theta$, $dx\\,dy = r\\,dr\\,d\\theta$, et le domaine devient $1 \\leq r \\leq 2$, $0 \\leq \\theta \\leq \\frac{\\pi}{2}$. Comme $\\ln(x^2 + y^2) = \\ln(r^2) = 2\\ln r$ :\n\n$$\nI = \\int_0^{\\pi/2}\\left(\\int_1^2 2\\ln(r)\\,r\\,dr\\right)d\\theta = \\frac{\\pi}{2}\\int_1^2 2r\\ln r\\,dr\n$$\n\n**Intégration par parties** ($u = \\ln r$, $v' = 2r$, donc $u' = \\frac{1}{r}$, $v = r^2$) :\n\n$$\n\\int_1^2 2r\\ln r\\,dr = \\Big[r^2\\ln r\\Big]_1^2 - \\int_1^2 r\\,dr = 4\\ln 2 - \\frac{3}{2}\n$$\n\nDonc $I = \\dfrac{\\pi}{2}\\left(4\\ln 2 - \\dfrac{3}{2}\\right) = \\dfrac{\\pi}{4}(8\\ln 2 - 3) \\approx 2{,}00$.",
+      "tags": ["polaires"]
+    },
+    {
+      "id": "ws-ex7",
+      "titre": "Intégrale de $x$ sur un demi-disque",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Fonctions à plusieurs variables – Ex. 7", "corrigeFourni": false },
+      "enonce": "Calculer $\\iint_{\\mathcal{D}} x\\,dx\\,dy$ où $\\mathcal{D}$ est le demi-disque\n\n$$\n\\mathcal{D} = \\{(x, y) \\in \\mathbb{R}^2 \\,;\\, (x - 1)^2 + y^2 \\leq 1,\\ y \\geq 0\\}\n$$",
+      "questions": [
+        { "id": "q1", "reponse": { "type": "numerique", "expr": "pi/2" }, "verif": { "type": "analyse", "valeur": "I(I((1 + r*cos(t))*r, r, 0, 1), t, 0, pi)" } }
+      ],
+      "indices": [
+        "Le disque a pour centre $(1, 0)$ et rayon 1. On prend la moitié du haut ($y \\geq 0$).",
+        "Pour $x$ fixé entre 0 et 2, $y$ va de 0 à $\\sqrt{1 - (x - 1)^2}$.",
+        "Avec $u = x - 1$ : $\\int_{-1}^{1} (u + 1)\\sqrt{1 - u^2}\\,du$. La partie en $u$ est impaire ; $\\int_{-1}^1 \\sqrt{1 - u^2}\\,du$ est l'aire d'un demi-disque de rayon 1."
+      ],
+      "corrige": "Pour $x \\in [0, 2]$, $y$ va de $0$ à $\\sqrt{1 - (x - 1)^2}$ (moitié haute du cercle). Donc\n\n$$\nI = \\int_0^2 x\\sqrt{1 - (x - 1)^2}\\,dx\n$$\n\nOn pose $u = x - 1$ ($du = dx$, $u$ de $-1$ à $1$) :\n\n$$\nI = \\int_{-1}^{1} (u + 1)\\sqrt{1 - u^2}\\,du = \\underbrace{\\int_{-1}^{1} u\\sqrt{1 - u^2}\\,du}_{= 0 \\text{ (impaire)}} + \\underbrace{\\int_{-1}^{1} \\sqrt{1 - u^2}\\,du}_{= \\frac{\\pi}{2}}\n$$\n\nLa deuxième intégrale est l'aire sous le demi-cercle de rayon 1, soit $\\frac{\\pi}{2}$. Donc $I = \\dfrac{\\pi}{2}$.\n\n**Autre façon (polaires centrées en $(1, 0)$)** : $x = 1 + r\\cos\\theta$, $y = r\\sin\\theta$, $0 \\leq r \\leq 1$, $0 \\leq \\theta \\leq \\pi$ :\n$\\int_0^\\pi\\int_0^1 (1 + r\\cos\\theta)\\,r\\,dr\\,d\\theta = \\int_0^\\pi \\left(\\frac{1}{2} + \\frac{\\cos\\theta}{3}\\right)d\\theta = \\frac{\\pi}{2}$.\n\nRemarque : $I = x_G \\times \\text{Aire}$ ; ici le centre de gravité a $x_G = 1$ et l'aire vaut $\\frac{\\pi}{2}$.",
+      "tags": ["polaires"]
+    },
+    {
+      "id": "ws-ex8",
+      "titre": "Changer l'ordre d'intégration",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Workshop Fonctions à plusieurs variables – Ex. 8", "corrigeFourni": false },
+      "enonce": "On considère l'intégrale\n\n$$\nI = \\int_0^{\\pi}\\left(\\int_x^{\\pi} e^{-y^2}\\,dy\\right)dx\n$$",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Quel est le domaine $\\mathcal{D}$ tel que $I = \\iint_{\\mathcal{D}} e^{-y^2}\\,dx\\,dy$ ?",
+          "reponse": { "type": "choix", "options": [ { "texte": "Le carré $[0, \\pi] \\times [0, \\pi]$" }, { "texte": "Le triangle $0 \\leq y \\leq x \\leq \\pi$" }, { "texte": "Le triangle $0 \\leq x \\leq y \\leq \\pi$" }, { "texte": "Le disque de centre $O$ et de rayon $\\pi$" } ], "bonne": 2 },
+          "verif": { "type": "manuelle", "note": "Lecture des bornes : x ∈ [0, π] et x ≤ y ≤ π." }
+        },
+        { "id": "b", "enonce": "b) Représenter graphiquement $\\mathcal{D}$.", "reponse": { "type": "redige" } },
+        { "id": "c", "enonce": "c) Calculer $I$.", "reponse": { "type": "numerique", "expr": "(1 - exp(-pi^2))/2" }, "verif": { "type": "analyse", "valeur": "I(I(exp(-y^2), y, x, pi), x, 0, pi)" } }
+      ],
+      "indices": [
+        "Les bornes disent : $0 \\leq x \\leq \\pi$ et $x \\leq y \\leq \\pi$. Dessine les droites $y = x$ et $y = \\pi$.",
+        "$e^{-y^2}$ n'a pas de primitive simple en $y$ : **change l'ordre** et intègre d'abord en $x$.",
+        "Dans l'autre ordre : $0 \\leq y \\leq \\pi$ et $0 \\leq x \\leq y$. Puis $\\int_0^\\pi y\\,e^{-y^2}dy$ se calcule avec $u = -y^2$."
+      ],
+      "corrige": "**a)** Les bornes donnent $0 \\leq x \\leq \\pi$ et, pour chaque $x$, $x \\leq y \\leq \\pi$. C'est le **triangle** $\\mathcal{D} = \\{0 \\leq x \\leq y \\leq \\pi\\}$, de sommets $(0, 0)$, $(0, \\pi)$, $(\\pi, \\pi)$.\n\n**b)** On trace la droite $y = x$ et la droite horizontale $y = \\pi$ : $\\mathcal{D}$ est la partie au-dessus de $y = x$, sous $y = \\pi$, à droite de l'axe $x = 0$.\n\n**c)** Dans l'ordre donné, il faudrait une primitive de $e^{-y^2}$ : impossible avec les fonctions usuelles. **On change l'ordre** : pour $y$ fixé entre 0 et $\\pi$, $x$ va de 0 à $y$.\n\n$$\nI = \\int_0^{\\pi}\\left(\\int_0^{y} e^{-y^2}\\,dx\\right)dy = \\int_0^{\\pi} y\\,e^{-y^2}\\,dy = \\left[-\\frac{1}{2}e^{-y^2}\\right]_0^{\\pi} = \\frac{1 - e^{-\\pi^2}}{2} \\approx 0{,}49997\n$$",
+      "tags": ["ordre", "fubini"]
+    },
+    {
+      "id": "ws-ex9",
+      "titre": "Volume d'un tétraèdre",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Workshop Fonctions à plusieurs variables – Ex. 9", "corrigeFourni": false },
+      "enonce": "Calculer le volume du domaine $\\mathcal{E}$ de l'espace compris entre le plan d'équation $\\dfrac{x}{a} + \\dfrac{y}{b} + \\dfrac{z}{c} = 1$ et les trois plans $x = 0$, $y = 0$ et $z = 0$ (c'est un tétraèdre). $a$, $b$ et $c$ sont des réels positifs fixés.\n\nDonne le volume en fonction de $a$, $b$, $c$.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "expression", "attendus": ["a*b*c/6"], "noms": ["V"], "variables": ["a", "b", "c"], "domaine": { "a": [0.5, 3], "b": [0.5, 3], "c": [0.5, 3] } },
+          "verif": { "type": "analyse", "variables": { "a": [0.5, 3], "b": [0.5, 3], "c": [0.5, 3] }, "zeros": ["R - I(I(c*(1 - x/a - y/b), y, 0, b*(1 - x/a)), x, 0, a)"] }
+        }
+      ],
+      "indices": [
+        "Le volume sous la surface $z = c\\left(1 - \\frac{x}{a} - \\frac{y}{b}\\right)$, au-dessus du triangle du plan $z = 0$.",
+        "Ce triangle : $0 \\leq x \\leq a$ et $0 \\leq y \\leq b\\left(1 - \\frac{x}{a}\\right)$.",
+        "Pose $u = 1 - \\frac{x}{a}$ pour simplifier les calculs."
+      ],
+      "corrige": "Le plan donne la hauteur $z = c\\left(1 - \\frac{x}{a} - \\frac{y}{b}\\right)$. Le « pied » du tétraèdre dans le plan $z = 0$ est le triangle $0 \\leq x \\leq a$, $0 \\leq y \\leq b\\left(1 - \\frac{x}{a}\\right)$. Le volume est l'intégrale double de la hauteur :\n\n$$\nV = \\int_0^a \\left(\\int_0^{b(1 - x/a)} c\\left(1 - \\frac{x}{a} - \\frac{y}{b}\\right)dy\\right)dx\n$$\n\nOn note $u = 1 - \\frac{x}{a}$ (constant dans l'intégrale intérieure) :\n\n$$\n\\int_0^{bu} c\\left(u - \\frac{y}{b}\\right)dy = c\\left[uy - \\frac{y^2}{2b}\\right]_0^{bu} = c\\left(bu^2 - \\frac{bu^2}{2}\\right) = \\frac{bc}{2}u^2\n$$\n\nPuis $V = \\dfrac{bc}{2}\\displaystyle\\int_0^a \\left(1 - \\frac{x}{a}\\right)^2 dx = \\dfrac{bc}{2} \\times \\dfrac{a}{3} = \\dfrac{abc}{6}$.\n\n(On retrouve la formule d'une pyramide : $\\frac{1}{3} \\times \\text{aire de la base} \\times \\text{hauteur} = \\frac{1}{3} \\times \\frac{ab}{2} \\times c$.)",
+      "tags": ["volume"]
+    },
+    {
+      "id": "fubini-aire",
+      "titre": "Aire du domaine entre deux paraboles",
+      "niveau": 1,
+      "provenance": { "type": "prof", "source": "Intégrales doubles – Théorème de Fubini, exercice 3.1", "corrigeFourni": false },
+      "enonce": "Calculer l'aire du domaine $\\mathcal{D}$ compris entre les droites $x = 1$, $x = 4$ et les paraboles $y = (x - 2)^2 - 4$ et $y = -(x - 3)^2 + 4$ (domaine de l'exemple 3.12 de la leçon).",
+      "questions": [
+        { "id": "q1", "reponse": { "type": "numerique", "valeur": "18" }, "verif": { "type": "analyse", "valeur": "I(I(1, y, (x-2)^2 - 4, -(x-3)^2 + 4), x, 1, 4)" } }
+      ],
+      "indices": [
+        "Aire $= \\int_1^4 (v(x) - u(x))\\,dx$ avec $u$ la courbe du bas et $v$ celle du haut.",
+        "$u(x) = x^2 - 4x$ et $v(x) = -x^2 + 6x - 5$, donc $v - u = -2x^2 + 10x - 5$."
+      ],
+      "corrige": "Avec $u(x) = x^2 - 4x$ (en bas) et $v(x) = -x^2 + 6x - 5$ (en haut) :\n\n$$\n\\mathcal{A} = \\int_1^4 \\left(\\int_{u(x)}^{v(x)} dy\\right)dx = \\int_1^4 (-2x^2 + 10x - 5)\\,dx = \\left[-\\frac{2x^3}{3} + 5x^2 - 5x\\right]_1^4\n$$\n\n$$\n= \\left(-\\frac{128}{3} + 80 - 20\\right) - \\left(-\\frac{2}{3} + 5 - 5\\right) = -42 + 60 = 18\n$$",
+      "tags": ["aire"]
+    },
+    {
+      "id": "examen-ex1",
+      "titre": "Intégrale de $e^{x/y^2}$",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Intégrales multiples – Examen corrigé, Ex. 1", "corrigeFourni": true },
+      "enonce": "Avec $\\mathcal{D} = \\{(x, y) \\in \\mathbb{R}^2 \\,;\\, 1 \\leq y \\leq 2,\\ 0 \\leq x \\leq y^2\\}$, calculer\n\n$$\nI = \\iint_{\\mathcal{D}} e^{x/y^2}\\,dx\\,dy\n$$",
+      "questions": [
+        { "id": "q1", "reponse": { "type": "numerique", "expr": "7*(e - 1)/3" }, "verif": { "type": "analyse", "valeur": "I(I(exp(x/y^2), x, 0, y^2), y, 1, 2)" } }
+      ],
+      "indices": [
+        "Le domaine est régulier selon $x$ : intègre d'abord par rapport à $x$, de 0 à $y^2$.",
+        "Pour $y$ fixé, une primitive de $e^{x/y^2}$ en $x$ est $y^2\\,e^{x/y^2}$."
+      ],
+      "corrige": "D'abord $x$ (avec $y$ fixé), puis $y$ :\n\n$$\nI = \\int_1^2\\left(\\int_0^{y^2} e^{x/y^2}dx\\right)dy = \\int_1^2 \\Big[y^2 e^{x/y^2}\\Big]_{x=0}^{x=y^2} dy = \\int_1^2 \\left(y^2 e^1 - y^2 e^0\\right)dy\n$$\n\n$$\n= (e - 1)\\int_1^2 y^2\\,dy = (e - 1)\\left[\\frac{y^3}{3}\\right]_1^2 = (e - 1)\\left(\\frac{8}{3} - \\frac{1}{3}\\right) = \\frac{7}{3}(e - 1) \\approx 4{,}01\n$$",
+      "tags": ["fubini"]
+    },
+    {
+      "id": "examen-ex2",
+      "titre": "Le « disque transpercé » et la limite $\\varepsilon \\to 0$",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Intégrales multiples – Examen corrigé, Ex. 2", "corrigeFourni": true },
+      "enonce": "Pour $\\varepsilon > 0$, on pose $A_\\varepsilon = \\{(x, y) \\,;\\, \\varepsilon^2 \\leq x^2 + y^2 \\leq 1\\}$ et, pour $\\alpha > 0$,\n\n$$\nI_\\varepsilon(\\alpha) = \\iint_{A_\\varepsilon} \\frac{dx\\,dy}{(x^2 + y^2)^\\alpha}\n$$",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Montrer en polaires que, pour $\\alpha \\neq 1$, $I_\\varepsilon(\\alpha) = \\dfrac{\\pi}{1 - \\alpha}\\left(1 - \\varepsilon^{2 - 2\\alpha}\\right)$.",
+          "reponse": { "type": "redige" },
+          "verif": { "type": "analyse", "variables": { "al": [0.1, 0.9], "ep": [0.2, 0.9] }, "zeros": ["pi/(1 - al)*(1 - ep^(2 - 2*al)) - I(I(r^(1 - 2*al), r, ep, 1), t, 0, 2*pi)"] }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Calculer $I_\\varepsilon(1)$ pour $\\varepsilon = \\frac{1}{2}$.",
+          "reponse": { "type": "numerique", "expr": "2*pi*ln(2)" },
+          "verif": { "type": "analyse", "valeur": "I(I(r/r^2, r, 1/2, 1), t, 0, 2*pi)" }
+        },
+        {
+          "id": "c",
+          "enonce": "c) Pour $\\alpha = \\frac{1}{2}$, vers quelle valeur tend $I_\\varepsilon(\\alpha)$ quand $\\varepsilon \\to 0$ ?",
+          "reponse": { "type": "numerique", "expr": "2*pi" },
+          "verif": { "type": "analyse", "valeur": "I(I(r/sqrt(r^2), r, 0, 1), t, 0, 2*pi)" }
+        },
+        {
+          "id": "d",
+          "enonce": "d) Et pour $\\alpha = 2$ ?",
+          "reponse": { "type": "choix", "options": [ { "texte": "Elle tend vers $+\\infty$" }, { "texte": "Elle tend vers $\\pi$" }, { "texte": "Elle tend vers $-\\pi$" }, { "texte": "Elle tend vers 0" } ], "bonne": 0 },
+          "verif": { "type": "manuelle", "note": "α = 2 : I = (π/(α−1))(ε^(2−2α) − 1) = π(1/ε² − 1) → +∞ ; calcul fait à la main." }
+        }
+      ],
+      "indices": [
+        "$A_\\varepsilon$ est une couronne : $\\varepsilon \\leq r \\leq 1$, $0 \\leq \\theta \\leq 2\\pi$, et $x^2 + y^2 = r^2$.",
+        "$\\frac{1}{(r^2)^\\alpha} \\times r = r^{1 - 2\\alpha}$. Pour $\\alpha = 1$, c'est $\\frac{1}{r}$ : primitive $\\ln r$.",
+        "Pour $\\alpha < 1$, l'exposant $2 - 2\\alpha$ est positif : $\\varepsilon^{2 - 2\\alpha} \\to 0$."
+      ],
+      "corrige": "$A_\\varepsilon$ est un **disque transpercé** (une couronne) : entre le cercle de rayon $\\varepsilon$ et celui de rayon 1.\n\n**a)** En polaires, $\\varepsilon \\leq r \\leq 1$, $0 \\leq \\theta \\leq 2\\pi$, $dx\\,dy = r\\,dr\\,d\\theta$ :\n\n$$\nI_\\varepsilon(\\alpha) = \\int_0^{2\\pi}\\left(\\int_\\varepsilon^1 \\frac{r\\,dr}{r^{2\\alpha}}\\right)d\\theta = 2\\pi\\int_\\varepsilon^1 r^{1 - 2\\alpha}\\,dr\n$$\n\nPour $\\alpha \\neq 1$ : $2\\pi\\left[\\dfrac{r^{2 - 2\\alpha}}{2 - 2\\alpha}\\right]_\\varepsilon^1 = \\dfrac{2\\pi}{2 - 2\\alpha}\\left(1 - \\varepsilon^{2 - 2\\alpha}\\right) = \\dfrac{\\pi}{1 - \\alpha}\\left(1 - \\varepsilon^{2 - 2\\alpha}\\right)$.\n\n**b)** Pour $\\alpha = 1$ : $I_\\varepsilon(1) = 2\\pi\\int_\\varepsilon^1 \\frac{dr}{r} = 2\\pi\\big[\\ln r\\big]_\\varepsilon^1 = -2\\pi\\ln\\varepsilon$. Avec $\\varepsilon = \\frac{1}{2}$ : $-2\\pi\\ln\\frac{1}{2} = 2\\pi\\ln 2 \\approx 4{,}36$.\n\n**c)** Pour $\\alpha = \\frac{1}{2}$ : $I_\\varepsilon = \\dfrac{\\pi}{1/2}(1 - \\varepsilon^1) = 2\\pi(1 - \\varepsilon) \\to 2\\pi$.\nPlus généralement, pour $0 < \\alpha < 1$, $\\varepsilon^{2 - 2\\alpha} \\to 0$ et la limite vaut $\\frac{\\pi}{1 - \\alpha}$.\n\n**d)** Pour $\\alpha = 2$ : $I_\\varepsilon = \\dfrac{\\pi}{-1}\\left(1 - \\varepsilon^{-2}\\right) = \\pi\\left(\\dfrac{1}{\\varepsilon^2} - 1\\right) \\to +\\infty$. (Même chose pour $\\alpha = 1$ : $-2\\pi\\ln\\varepsilon \\to +\\infty$.)",
+      "tags": ["polaires"]
+    },
+    {
+      "id": "examen-ex3",
+      "titre": "Intégrales triples : un cube et une pyramide",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Intégrales multiples – Examen corrigé, Ex. 3", "corrigeFourni": true },
+      "enonce": "Soient $A = [0, 1] \\times [0, 1] \\times [1, 2]$ et $B = \\{(x, y, z) \\,;\\, 0 \\leq z \\leq 1,\\ -z \\leq x \\leq z,\\ -z \\leq y \\leq z\\}$.\n\n(Intégrales triples : voir le complément de la leçon.)",
+      "questions": [
+        { "id": "a", "enonce": "a) Calculer $\\iiint_A \\dfrac{xy}{z^2}\\,dx\\,dy\\,dz$.", "reponse": { "type": "numerique", "valeur": "1/8" }, "verif": { "type": "analyse", "valeur": "I(I(I(x*y/z^2, x, 0, 1, 2), y, 0, 1, 2), z, 1, 2, 2)" } },
+        { "id": "b", "enonce": "b) Calculer le volume de $B$.", "reponse": { "type": "numerique", "valeur": "4/3" }, "verif": { "type": "analyse", "valeur": "I(I(I(1, x, -z, z, 2), y, -z, z, 2), z, 0, 1, 2)" } },
+        { "id": "c", "enonce": "c) Calculer $\\iiint_B z\\,dx\\,dy\\,dz$.", "reponse": { "type": "numerique", "valeur": "1" }, "verif": { "type": "analyse", "valeur": "I(I(I(z, x, -z, z, 2), y, -z, z, 2), z, 0, 1, 2)" } }
+      ],
+      "indices": [
+        "a) $A$ est un pavé et $\\frac{xy}{z^2} = x \\times y \\times \\frac{1}{z^2}$ : variables séparées.",
+        "b) À la hauteur $z$, la tranche de $B$ est le carré $[-z, z] \\times [-z, z]$, de côté $2z$.",
+        "Volume par tranches : $\\int_0^1 \\text{Aire}(B_z)\\,dz$."
+      ],
+      "corrige": "**a)** $A$ est un cube de côté 1 (posé entre $z = 1$ et $z = 2$). Variables séparées :\n\n$$\n\\iiint_A \\frac{xy}{z^2} = \\int_0^1 x\\,dx \\int_0^1 y\\,dy \\int_1^2 \\frac{dz}{z^2} = \\frac{1}{2} \\times \\frac{1}{2} \\times \\left[-\\frac{1}{z}\\right]_1^2 = \\frac{1}{4} \\times \\left(-\\frac{1}{2} + 1\\right) = \\frac{1}{8}\n$$\n\n**b)** Pour chaque hauteur $z \\in [0, 1]$, la tranche $B_z = [-z, z] \\times [-z, z]$ est un carré de côté $2z$ : $B$ est une **pyramide à l'envers** (pointe en bas). Par tranches :\n\n$$\n\\text{Vol}(B) = \\int_0^1 \\text{Aire}(B_z)\\,dz = \\int_0^1 (2z)^2\\,dz = \\left[\\frac{4}{3}z^3\\right]_0^1 = \\frac{4}{3}\n$$\n\n**c)** De la même façon : $\\iiint_B z = \\int_0^1 z \\times \\text{Aire}(B_z)\\,dz = \\int_0^1 4z^3\\,dz = \\big[z^4\\big]_0^1 = 1$.",
+      "tags": ["triple"]
+    },
+    {
+      "id": "controle-ex1",
+      "titre": "Volume d'un cône",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Outils mathématiques – Contrôle n°1, Ex. 1", "corrigeFourni": true },
+      "enonce": "Représenter et calculer le volume de\n\n$$\nD = \\{(x, y, z) \\in \\mathbb{R}^3 \\,;\\, (x - 1)^2 + y^2 \\leq z^2,\\ 0 \\leq z \\leq 1\\}\n$$",
+      "questions": [
+        { "id": "q1", "reponse": { "type": "numerique", "expr": "pi/3" }, "verif": { "type": "analyse", "valeur": "I(I(I(r, r, 0, z, 2), t, 0, 2*pi, 2), z, 0, 1, 2)" } }
+      ],
+      "indices": [
+        "À la hauteur $z$, la tranche est l'ensemble des $(x, y)$ tels que $(x - 1)^2 + y^2 \\leq z^2$ : un disque.",
+        "Ce disque a pour centre $(1, 0)$ et pour rayon $z$ : son aire vaut $\\pi z^2$."
+      ],
+      "corrige": "Pour $z \\in [0, 1]$, la tranche horizontale $D_z$ est le **disque de centre $(1, 0)$ et de rayon $z$**. Le rayon grandit avec $z$ : $D$ est un **cône** de sommet $(1, 0, 0)$, posé sur sa pointe, de base le disque de rayon 1 à la hauteur $z = 1$.\n\nPar tranches :\n\n$$\n\\text{Vol}(D) = \\int_0^1 \\text{Aire}(D_z)\\,dz = \\int_0^1 \\pi z^2\\,dz = \\pi\\left[\\frac{z^3}{3}\\right]_0^1 = \\frac{\\pi}{3}\n$$\n\n(On retrouve la formule du cône : $\\frac{1}{3} \\times \\pi R^2 \\times h$ avec $R = h = 1$.)",
+      "tags": ["triple", "volume"]
+    },
+    {
+      "id": "controle-ex2",
+      "titre": "Masse et centre de gravité d'un cube",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Outils mathématiques – Contrôle n°1, Ex. 2", "corrigeFourni": true },
+      "enonce": "Soit le cube $D = [-1, 1] \\times [-1, 1] \\times [-1, 1]$ de densité volumique $\\mu(x, y, z) = x^2y + z^2$.",
+      "questions": [
+        { "id": "a", "enonce": "a) Calculer sa masse $M(D) = \\iiint_D \\mu\\,dx\\,dy\\,dz$.", "reponse": { "type": "numerique", "valeur": "8/3" }, "verif": { "type": "analyse", "valeur": "I(I(I(x^2*y + z^2, x, -1, 1, 2), y, -1, 1, 2), z, -1, 1, 2)" } },
+        {
+          "id": "b",
+          "enonce": "b) Déterminer son centre de gravité $G = (x_G, y_G, z_G)$, avec $x_G = \\frac{1}{M}\\iiint_D x\\,\\mu$ (idem pour $y_G$, $z_G$).",
+          "reponse": { "type": "vecteur", "noms": ["x_G", "y_G", "z_G"], "valeurs": ["0", "1/3", "0"] },
+          "verif": {
+            "type": "analyse",
+            "definitions": { "mu": "x^2*y + z^2", "M": "I(I(I(mu, x, -1, 1, 2), y, -1, 1, 2), z, -1, 1, 2)" },
+            "zeros": ["R1 - I(I(I(x*mu, x, -1, 1, 2), y, -1, 1, 2), z, -1, 1, 2)/M", "R2 - I(I(I(y*mu, x, -1, 1, 2), y, -1, 1, 2), z, -1, 1, 2)/M", "R3 - I(I(I(z*mu, x, -1, 1, 2), y, -1, 1, 2), z, -1, 1, 2)/M"]
+          }
+        }
+      ],
+      "indices": [
+        "Sépare : $\\iiint x^2y + \\iiint z^2$. Sur $[-1, 1]$, l'intégrale d'une fonction **impaire** (comme $y$ ou $y^3$) vaut 0.",
+        "$\\int_{-1}^1 z^2\\,dz = \\frac{2}{3}$ et $\\int_{-1}^1 dx = 2$.",
+        "Pour $y_G$ : $\\iiint y\\mu = \\iiint x^2y^2 + \\iiint yz^2$, et le 2e morceau est nul."
+      ],
+      "corrige": "**a)** On sépare en deux intégrales à variables séparées :\n\n$$\nM = \\int_{-1}^1 x^2dx\\int_{-1}^1 y\\,dy\\int_{-1}^1 dz + \\int_{-1}^1 dx\\int_{-1}^1 dy\\int_{-1}^1 z^2dz = 0 + 2 \\times 2 \\times \\frac{2}{3} = \\frac{8}{3}\n$$\n\n(car $\\int_{-1}^1 y\\,dy = 0$ : fonction impaire sur un intervalle symétrique).\n\n**b)**\n\n$$\nx_G = \\frac{3}{8}\\left(\\int_{-1}^1 x^3dx\\int_{-1}^1 y\\,dy\\int_{-1}^1 dz + \\int_{-1}^1 x\\,dx\\int_{-1}^1 dy\\int_{-1}^1 z^2dz\\right) = 0\n$$\n\n$$\ny_G = \\frac{3}{8}\\left(\\int_{-1}^1 x^2dx\\int_{-1}^1 y^2dy\\int_{-1}^1 dz + 0\\right) = \\frac{3}{8} \\times \\frac{2}{3} \\times \\frac{2}{3} \\times 2 = \\frac{1}{3}\n$$\n\n$$\nz_G = \\frac{3}{8}\\left(\\int x^2\\int y\\int z + \\int dx\\int dy\\int_{-1}^1 z^3dz\\right) = 0\n$$\n\n$G = \\left(0 ; \\frac{1}{3} ; 0\\right)$ : à l'intérieur du cube, du côté $y > 0$ (là où la densité $x^2y$ est positive).\n\nAstuce : le domaine est symétrique et $x\\mu$, $z\\mu$ sont impaires en $x$ (resp. $z$), donc $x_G = z_G = 0$ sans calcul.",
+      "tags": ["triple", "masse"]
+    },
+    {
+      "id": "controle-ex3",
+      "titre": "Intégrale triple sur une pyramide",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Outils mathématiques – Contrôle n°1, Ex. 3", "corrigeFourni": true },
+      "enonce": "Soit $D = \\{(x, y, z) \\,;\\, 0 \\leq z \\leq 1,\\ -z \\leq x \\leq z,\\ -z \\leq y \\leq z\\}$.\n\nReprésenter $D$ (on pourra considérer ses tranches de hauteur $z$), puis calculer $\\iiint_D (x^2 + y^2)\\,dx\\,dy\\,dz$.\n\n(Dans le corrigé du contrôle, la question est posée comme le **moment d'inertie** de $D$ homogène par rapport à l'axe $Oz$ : c'est la même intégrale.)",
+      "questions": [
+        { "id": "q1", "reponse": { "type": "numerique", "valeur": "8/15" }, "verif": { "type": "analyse", "valeur": "I(I(I(x^2 + y^2, x, -z, z, 2), y, -z, z, 2), z, 0, 1, 2)" } }
+      ],
+      "indices": [
+        "Tranche à la hauteur $z$ : le carré $[-z, z] \\times [-z, z]$ (pyramide à l'envers).",
+        "Sur la tranche : $\\iint (x^2 + y^2) = \\left(\\int_{-z}^z x^2dx\\right)(2z) + (2z)\\left(\\int_{-z}^z y^2dy\\right)$.",
+        "$\\int_{-z}^z x^2\\,dx = \\frac{2z^3}{3}$."
+      ],
+      "corrige": "Pour $z \\in [0, 1]$, la tranche $D_z$ est le carré $[-z, z] \\times [-z, z]$ de côté $2z$ : $D$ est une **pyramide à l'envers** de base le carré $[-1, 1]^2$ (à la hauteur 1) et de sommet l'origine.\n\nPar tranches :\n\n$$\n\\iiint_D (x^2 + y^2) = \\int_0^1 \\left(\\left[\\frac{x^3}{3}\\right]_{-z}^{z}\\big[y\\big]_{-z}^{z} + \\big[x\\big]_{-z}^{z}\\left[\\frac{y^3}{3}\\right]_{-z}^{z}\\right)dz = \\int_0^1 \\left(\\frac{2z^3}{3} \\times 2z + 2z \\times \\frac{2z^3}{3}\\right)dz\n$$\n\n$$\n= \\int_0^1 \\frac{8z^4}{3}\\,dz = 8\\left[\\frac{z^5}{15}\\right]_0^1 = \\frac{8}{15}\n$$",
+      "tags": ["triple"]
+    },
+    {
+      "id": "controle-bonus",
+      "titre": "Coordonnées sphériques sur un quart de boule",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Outils mathématiques – Contrôle n°1, question bonus", "corrigeFourni": true },
+      "enonce": "Calculer, en utilisant les coordonnées sphériques :\n\n$$\n\\int_{-2}^{2}\\int_0^{\\sqrt{4 - x^2}}\\int_0^{\\sqrt{4 - x^2 - y^2}} y\\sqrt{x^2 + y^2 + z^2}\\,dz\\,dy\\,dx\n$$",
+      "questions": [
+        { "id": "q1", "reponse": { "type": "numerique", "expr": "16*pi/5" }, "verif": { "type": "analyse", "valeur": "I(I(I(r*sin(p)*sin(t) * r * r^2*sin(p), r, 0, 2, 2), p, 0, pi/2, 2), t, 0, pi, 2)" } }
+      ],
+      "indices": [
+        "Les bornes décrivent la partie de la boule de rayon 2 où $y \\geq 0$ et $z \\geq 0$ : un **quart de boule**.",
+        "Convention du cours : $x = \\rho\\cos\\theta\\cos\\varphi$, $y = \\rho\\sin\\theta\\cos\\varphi$, $z = \\rho\\sin\\varphi$ et $dx\\,dy\\,dz = \\rho^2\\cos\\varphi\\,d\\rho\\,d\\theta\\,d\\varphi$.",
+        "$z \\geq 0$ donne $\\varphi \\in [0, \\frac{\\pi}{2}]$ ; $y \\geq 0$ donne $\\theta \\in [0, \\pi]$."
+      ],
+      "corrige": "**Domaine.** $0 \\leq z \\leq \\sqrt{4 - x^2 - y^2}$ donne $x^2 + y^2 + z^2 \\leq 4$ avec $z \\geq 0$ ; $0 \\leq y$ et $-2 \\leq x \\leq 2$ : c'est un **quart de boule** de rayon 2.\n\nEn sphériques ($x = \\rho\\cos\\theta\\cos\\varphi$, $y = \\rho\\sin\\theta\\cos\\varphi$, $z = \\rho\\sin\\varphi$) : $\\rho \\in [0, 2]$, $\\varphi \\in [0, \\frac{\\pi}{2}]$ (car $z \\geq 0$), $\\theta \\in [0, \\pi]$ (car $y \\geq 0$).\nLa fonction devient $y\\sqrt{x^2 + y^2 + z^2} = \\rho\\sin\\theta\\cos\\varphi \\times \\rho$, et $dx\\,dy\\,dz = \\rho^2\\cos\\varphi\\,d\\rho\\,d\\theta\\,d\\varphi$ :\n\n$$\nI = \\int_0^\\pi \\sin\\theta\\,d\\theta \\int_0^{\\pi/2} \\cos^2\\varphi\\,d\\varphi \\int_0^2 \\rho^4\\,d\\rho = \\big[-\\cos\\theta\\big]_0^\\pi \\times \\left[\\frac{\\varphi}{2} + \\frac{\\sin 2\\varphi}{4}\\right]_0^{\\pi/2} \\times \\left[\\frac{\\rho^5}{5}\\right]_0^2\n$$\n\n$$\n= 2 \\times \\frac{\\pi}{4} \\times \\frac{32}{5} = \\frac{16\\pi}{5} \\approx 10{,}05\n$$",
+      "tags": ["triple", "spheriques"]
+    }
+  ]
+}

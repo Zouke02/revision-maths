@@ -1,0 +1,148 @@
+{
+  "qcm": [
+    {
+      "id": "ordre",
+      "niveau": 1,
+      "question": "Quel est l'ordre de l'équation $y'' + 3y' = x$ ?",
+      "options": [
+        { "texte": "2", "correct": true, "explication": "L'ordre est la plus grande dérivée présente : ici $y''$, donc ordre 2." },
+        { "texte": "1", "explication": "Il y a une dérivée seconde $y''$ : l'ordre est 2." },
+        { "texte": "3", "explication": "Le 3 est un coefficient, pas un ordre de dérivation." },
+        { "texte": "0", "explication": "Une équation différentielle contient au moins une dérivée." }
+      ]
+    },
+    {
+      "id": "homogene-1",
+      "niveau": 1,
+      "question": "Quelles sont les solutions de $y' - 2y = 0$ ?",
+      "options": [
+        { "texte": "$y = K\\,e^{2x}$, $K \\in \\mathbb{R}$", "correct": true, "explication": "Équation caractéristique $r - 2 = 0$, donc $r_0 = 2$ et $y_0 = K\\,e^{2x}$." },
+        { "texte": "$y = K\\,e^{-2x}$", "explication": "Erreur de signe : $r - 2 = 0$ donne $r = +2$. (Vérifie : $(e^{-2x})' - 2e^{-2x} = -4e^{-2x} \\neq 0$.)" },
+        { "texte": "$y = e^{2x}$ seulement", "explication": "Il y a une infinité de solutions : toute constante $K$ convient." },
+        { "texte": "$y = 2x + K$", "explication": "La dérivée de $2x + K$ vaut 2, et $2 - 2(2x + K) \\neq 0$." }
+      ]
+    },
+    {
+      "id": "homogene-demi",
+      "niveau": 1,
+      "question": "Quelles sont les solutions de $2y' - y = 0$ ?",
+      "options": [
+        { "texte": "$y = K\\,e^{x/2}$", "correct": true, "explication": "$2r - 1 = 0$ donne $r_0 = \\frac{1}{2}$, donc $y_0 = K\\,e^{x/2}$." },
+        { "texte": "$y = K\\,e^{2x}$", "explication": "$r_0 = -\\frac{b}{a} = -\\frac{-1}{2} = \\frac{1}{2}$, pas 2." },
+        { "texte": "$y = K\\,e^{-x/2}$", "explication": "Erreur de signe : $2r - 1 = 0 \\iff r = +\\frac{1}{2}$." },
+        { "texte": "$y = K\\,e^{-2x}$", "explication": "Il faut résoudre $2r - 1 = 0$." }
+      ]
+    },
+    {
+      "id": "forme-poly",
+      "niveau": 1,
+      "question": "Pour $y' - 2y = 2x$, sous quelle forme cherche-t-on la solution particulière ?",
+      "options": [
+        { "texte": "$y_1 = cx + d$", "correct": true, "explication": "Le second membre est un polynôme de degré 1 et $b = -2 \\neq 0$ : on cherche un polynôme de degré 1." },
+        { "texte": "$y_1 = cx$", "explication": "Il faut un polynôme **complet** de degré 1 : $cx + d$ (ici on trouve $d = -\\frac{1}{2} \\neq 0$)." },
+        { "texte": "$y_1 = x(cx + d)$", "explication": "On multiplie par $x$ seulement si $b = 0$." },
+        { "texte": "$y_1 = K\\,e^{2x}$", "explication": "C'est la solution de l'équation **homogène**, pas une solution particulière." }
+      ]
+    },
+    {
+      "id": "forme-resonance",
+      "niveau": 2,
+      "question": "Pour $y' + y = 2x\\,e^{-x}$, sous quelle forme cherche-t-on $y_1$ ?",
+      "options": [
+        { "texte": "$x(cx + d)\\,e^{-x}$", "correct": true, "explication": "$\\lambda = -1$ est égal à $r_0 = -1$ : la forme $(cx + d)e^{-x}$ « tombe » sur l'homogène, on la multiplie par $x$." },
+        { "texte": "$(cx + d)\\,e^{-x}$", "explication": "Avec $\\lambda = r_0$, une partie de cette forme est solution de l'homogène : il faut multiplier par $x$." },
+        { "texte": "$(cx + d)\\,e^{x}$", "explication": "L'exponentielle doit être celle du second membre : $e^{-x}$." },
+        { "texte": "$cx + d$", "explication": "Le second membre contient $e^{-x}$ : la solution particulière aussi." }
+      ]
+    },
+    {
+      "id": "delta-positif",
+      "niveau": 1,
+      "question": "Pour $y'' + y' = 0$, les solutions sont :",
+      "options": [
+        { "texte": "$A + B\\,e^{-x}$", "correct": true, "explication": "$r^2 + r = r(r + 1) = 0$ : racines $0$ et $-1$ ($\\Delta = 1 > 0$). $A\\,e^{0x} + B\\,e^{-x} = A + B\\,e^{-x}$." },
+        { "texte": "$(Ax + B)\\,e^{-x}$", "explication": "Cette forme sert pour une racine **double**. Ici les deux racines sont différentes." },
+        { "texte": "$A\\cos x + B\\sin x$", "explication": "Ce serait pour $r^2 + 1 = 0$ (racines $\\pm i$)." },
+        { "texte": "$B\\,e^{-x}$", "explication": "Il manque la solution associée à la racine $r = 0$ : la constante $A$." }
+      ]
+    },
+    {
+      "id": "delta-nul",
+      "niveau": 1,
+      "question": "Pour $y'' - 2y' + y = 0$ ($\\Delta = 0$, racine double $r = 1$), les solutions sont :",
+      "options": [
+        { "texte": "$(Ax + B)\\,e^{x}$", "correct": true, "explication": "Racine double : $y_0 = (Ax + B)\\,e^{rx}$." },
+        { "texte": "$A\\,e^{x} + B\\,e^{x}$", "explication": "C'est seulement $(A + B)e^x$ : une seule constante. Pour une racine double, il faut le facteur $x$." },
+        { "texte": "$A\\,e^{x} + B\\,e^{-x}$", "explication": "$-1$ n'est pas racine de $r^2 - 2r + 1$." },
+        { "texte": "$e^{x}(A\\cos x + B\\sin x)$", "explication": "Forme pour $\\Delta < 0$. Ici $\\Delta = 4 - 4 = 0$." }
+      ]
+    },
+    {
+      "id": "delta-negatif",
+      "niveau": 2,
+      "question": "Quelles sont les solutions de $y'' + 2y' + 5y = 0$ ?",
+      "options": [
+        { "texte": "$e^{-x}\\big(A\\cos(2x) + B\\sin(2x)\\big)$", "correct": true, "explication": "$\\Delta = 4 - 20 = -16$, racines $\\frac{-2 \\pm 4i}{2} = -1 \\pm 2i$ : $\\alpha = -1$, $\\beta = 2$." },
+        { "texte": "$e^{2x}\\big(A\\cos x + B\\sin x\\big)$", "explication": "Tu as échangé $\\alpha$ et $\\beta$ : la partie **réelle** $-1$ va dans l'exponentielle." },
+        { "texte": "$A\\cos(2x) + B\\sin(2x)$", "explication": "Il manque $e^{\\alpha x} = e^{-x}$ : la partie réelle n'est pas nulle." },
+        { "texte": "$A\\,e^{-x} + B\\,e^{2x}$", "explication": "Les racines sont complexes ($\\Delta < 0$) : il faut des cosinus et sinus." }
+      ]
+    },
+    {
+      "id": "forme-double",
+      "niveau": 2,
+      "question": "Pour $y'' - 2y' + y = 2e^{x}$, sous quelle forme cherche-t-on $y_1$ ?",
+      "options": [
+        { "texte": "$C\\,x^2e^{x}$", "correct": true, "explication": "$\\lambda = 1$ est racine **double** de $r^2 - 2r + 1$ : on multiplie par $x^2$." },
+        { "texte": "$C\\,e^{x}$", "explication": "$e^x$ est solution de l'homogène : en remplaçant on trouverait $0 = 2e^x$, impossible." },
+        { "texte": "$C\\,x\\,e^{x}$", "explication": "$x\\,e^x$ est aussi solution de l'homogène (racine double) : il faut aller jusqu'à $x^2$." },
+        { "texte": "$C\\,e^{-x}$", "explication": "L'exponentielle doit être celle du second membre, $e^x$." }
+      ]
+    },
+    {
+      "id": "forme-trigo",
+      "niveau": 3,
+      "question": "Pour $y'' + y = \\cos x$, sous quelle forme cherche-t-on $y_1$ ?",
+      "options": [
+        { "texte": "$x\\,(C\\cos x + D\\sin x)$", "correct": true, "explication": "Ici $p = 1$ et $ip = i$ **est** racine de $r^2 + 1 = 0$ : on multiplie par $x$ (phénomène de résonance)." },
+        { "texte": "$C\\cos x + D\\sin x$", "explication": "Cette forme est solution de l'homogène $y'' + y = 0$ : il faut multiplier par $x$." },
+        { "texte": "$C\\cos x$", "explication": "On met toujours $\\cos$ **et** $\\sin$, et ici il faut en plus multiplier par $x$." },
+        { "texte": "$C\\,x^2\\cos x$", "explication": "$i$ est une racine simple de $r^2 + 1$ : on multiplie par $x$, pas $x^2$." }
+      ]
+    },
+    {
+      "id": "conditions",
+      "niveau": 1,
+      "question": "Pour trouver **la** solution unique d'une équation du 2e ordre, il faut connaître :",
+      "options": [
+        { "texte": "$y(x_0)$ et $y'(x_0)$", "correct": true, "explication": "Deux constantes ($A$ et $B$) : il faut deux conditions, la valeur et la dérivée en un point." },
+        { "texte": "$y(x_0)$ seulement", "explication": "Une seule condition suffit au 1er ordre (une constante $K$). Au 2e ordre il y en a deux." },
+        { "texte": "$y''(x_0)$", "explication": "On donne habituellement $y(x_0)$ et $y'(x_0)$ (position et vitesse initiales pour un ressort)." },
+        { "texte": "rien : la solution est toujours unique", "explication": "Sans condition, il y a une infinité de solutions (les constantes $A$ et $B$ sont libres)." }
+      ]
+    },
+    {
+      "id": "lagrange",
+      "niveau": 2,
+      "question": "La méthode de Lagrange (variation de la constante) consiste à chercher la solution sous la forme :",
+      "options": [
+        { "texte": "$y(x) = K(x)\\,y_0(x)$, où $y_0$ est une solution de l'homogène", "correct": true, "explication": "La constante $K$ devient une fonction $K(x)$ ; en remplaçant, on obtient une équation simple en $K'(x)$." },
+        { "texte": "$y(x) = K\\,y_0(x) + C$", "explication": "Ajouter une constante ne donne pas une solution en général." },
+        { "texte": "$y(x) = K(x) + y_0(x)$", "explication": "On **multiplie** $y_0$ par $K(x)$, on ne l'additionne pas." },
+        { "texte": "un polynôme de même degré que $h(x)$", "explication": "Ça, c'est la méthode d'identification pour un second membre polynomial." }
+      ]
+    },
+    {
+      "id": "solution-ci",
+      "niveau": 2,
+      "question": "La solution générale de $y' + y = x^2$ est $y = K\\,e^{-x} + x^2 - 2x + 2$. Que vaut $K$ si $y(0) = 1$ ?",
+      "options": [
+        { "valeur": -1, "correct": true, "explication": "$y(0) = K + 0 - 0 + 2 = K + 2 = 1$, donc $K = -1$." },
+        { "valeur": 1, "explication": "On applique la condition à la solution **complète** $y_0 + y_1$, pas seulement à $K\\,e^{-x}$." },
+        { "valeur": 3, "explication": "Erreur de signe : $K + 2 = 1 \\iff K = 1 - 2 = -1$." },
+        { "valeur": 0, "explication": "$K = 0$ donnerait $y(0) = 2$, pas 1." }
+      ],
+      "verif": { "type": "analyse", "valeur": "1 - at(x^2 - 2*x + 2, x, 0)" }
+    }
+  ]
+}

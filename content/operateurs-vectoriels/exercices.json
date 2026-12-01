@@ -1,0 +1,213 @@
+{
+  "exercices": [
+    {
+      "id": "ws-ex1",
+      "titre": "L'équation $\\frac{\\partial f}{\\partial x} + \\frac{\\partial f}{\\partial y} = 0$",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Workshop Opérateurs vectoriels – Ex. 1", "corrigeFourni": false },
+      "enonce": "Soit $f : \\mathbb{R}^2 \\to \\mathbb{R}$ différentiable. On s'intéresse à l'équation aux dérivées partielles\n\n$$\n(E) : \\frac{\\partial f}{\\partial x}(x, y) + \\frac{\\partial f}{\\partial y}(x, y) = 0\n$$",
+      "questions": [
+        { "id": "a", "enonce": "a) On suppose que $f(x + t, y + t) = f(x, y)$ pour tous $t$, $x$, $y$. Montrer que $f$ vérifie $(E)$.", "reponse": { "type": "redige" } },
+        { "id": "b", "enonce": "b) Établir la réciproque.", "reponse": { "type": "redige" } },
+        {
+          "id": "c",
+          "enonce": "c) En déduire la solution générale de $(E)$ ($g$ désigne une fonction dérivable quelconque d'une variable).",
+          "reponse": { "type": "choix", "options": [ { "texte": "$f(x, y) = g(x - y)$" }, { "texte": "$f(x, y) = g(x + y)$" }, { "texte": "$f(x, y) = g(x)\\,g(y)$" }, { "texte": "$f$ est constante" } ], "bonne": 0 },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2], "y": [-2, 2] }, "zeros": ["D(sin(x - y) + (x - y)^3, x) + D(sin(x - y) + (x - y)^3, y)"] }
+        }
+      ],
+      "indices": [
+        "a) Dérive $t \\mapsto f(x + t, y + t)$ par rapport à $t$ avec la dérivation en chaîne, puis prends $t = 0$.",
+        "b) Pose $\\varphi(t) = f(x + t, y + t)$ et montre que $\\varphi'(t) = 0$ : $\\varphi$ est constante.",
+        "c) $f$ est constante le long des droites $y = x + c$, donc ne dépend que de $x - y$."
+      ],
+      "corrige": "**a)** Pour $x$, $y$ fixés, posons $\\varphi(t) = f(x + t, y + t)$. Par hypothèse, $\\varphi(t) = f(x, y)$ pour tout $t$ : $\\varphi$ est constante, donc $\\varphi'(t) = 0$. Par la dérivation en chaîne (cas 1, avec $X = x + t$ et $Y = y + t$, $\\frac{dX}{dt} = \\frac{dY}{dt} = 1$) :\n\n$$\n\\varphi'(t) = \\frac{\\partial f}{\\partial x}(x + t, y + t) \\times 1 + \\frac{\\partial f}{\\partial y}(x + t, y + t) \\times 1\n$$\n\nEn $t = 0$ : $\\frac{\\partial f}{\\partial x}(x, y) + \\frac{\\partial f}{\\partial y}(x, y) = 0$. C'est $(E)$.\n\n**b)** Réciproquement, si $f$ vérifie $(E)$ en tout point, le même calcul donne $\\varphi'(t) = \\left(\\frac{\\partial f}{\\partial x} + \\frac{\\partial f}{\\partial y}\\right)(x + t, y + t) = 0$ pour tout $t$. Donc $\\varphi$ est constante : $\\varphi(t) = \\varphi(0)$, soit $f(x + t, y + t) = f(x, y)$.\n\n**c)** D'après b), $f$ ne change pas quand on ajoute la même quantité à $x$ et à $y$. Avec $t = -y$ : $f(x, y) = f(x - y, 0)$. En posant $g(u) = f(u, 0)$, on obtient $f(x, y) = g(x - y)$.\nInversement, toute fonction $g(x - y)$ convient : $\\frac{\\partial}{\\partial x}g(x - y) = g'(x - y)$ et $\\frac{\\partial}{\\partial y}g(x - y) = -g'(x - y)$, de somme nulle.\n\n**Solution générale : $f(x, y) = g(x - y)$**, avec $g$ dérivable quelconque.",
+      "tags": ["chaine", "edp"]
+    },
+    {
+      "id": "ws-ex2",
+      "titre": "Le gradient en coordonnées polaires",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Workshop Opérateurs vectoriels – Ex. 2", "corrigeFourni": false },
+      "enonce": "Trouver la formule du gradient en coordonnées polaires : si $\\varphi(r, \\theta) = f(r\\cos\\theta, r\\sin\\theta)$, exprimer $\\overrightarrow{\\text{grad}}\\,f$ dans la base polaire $(\\vec e_r, \\vec e_\\theta)$, avec $\\vec e_r = (\\cos\\theta, \\sin\\theta)$ et $\\vec e_\\theta = (-\\sin\\theta, \\cos\\theta)$.",
+      "questions": [ { "id": "q1", "reponse": { "type": "redige" } } ],
+      "indices": [
+        "Dérivation en chaîne : $\\frac{\\partial \\varphi}{\\partial r} = \\cos\\theta\\,\\frac{\\partial f}{\\partial x} + \\sin\\theta\\,\\frac{\\partial f}{\\partial y}$.",
+        "De même $\\frac{\\partial \\varphi}{\\partial \\theta} = -r\\sin\\theta\\,\\frac{\\partial f}{\\partial x} + r\\cos\\theta\\,\\frac{\\partial f}{\\partial y}$.",
+        "Compare avec $\\overrightarrow{\\text{grad}}\\,f \\cdot \\vec e_r$ et $\\overrightarrow{\\text{grad}}\\,f \\cdot \\vec e_\\theta$."
+      ],
+      "corrige": "Avec $x = r\\cos\\theta$, $y = r\\sin\\theta$ et la dérivation en chaîne (cas 2) :\n\n$$\n\\frac{\\partial \\varphi}{\\partial r} = \\frac{\\partial f}{\\partial x}\\cos\\theta + \\frac{\\partial f}{\\partial y}\\sin\\theta = \\overrightarrow{\\text{grad}}\\,f \\cdot \\vec e_r\n\\qquad\n\\frac{\\partial \\varphi}{\\partial \\theta} = -\\frac{\\partial f}{\\partial x}r\\sin\\theta + \\frac{\\partial f}{\\partial y}r\\cos\\theta = r\\,\\overrightarrow{\\text{grad}}\\,f \\cdot \\vec e_\\theta\n$$\n\nComme $(\\vec e_r, \\vec e_\\theta)$ est une base orthonormée, les composantes du gradient dans cette base sont ces produits scalaires :\n\n$$\n\\overrightarrow{\\text{grad}}\\,f = \\frac{\\partial \\varphi}{\\partial r}\\,\\vec e_r + \\frac{1}{r}\\frac{\\partial \\varphi}{\\partial \\theta}\\,\\vec e_\\theta\n$$\n\nExemple de contrôle : $f = x^2 + y^2$ donne $\\varphi = r^2$, donc $\\overrightarrow{\\text{grad}}\\,f = 2r\\,\\vec e_r = (2x, 2y)$. ✔",
+      "tags": ["polaires", "gradient"]
+    },
+    {
+      "id": "ws-ex3",
+      "titre": "Laplacien de $\\frac{1}{\\sqrt{x^2 + y^2}}$",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Opérateurs vectoriels – Ex. 3", "corrigeFourni": false },
+      "enonce": "Dans le plan, on définit pour $(x, y) \\neq (0, 0)$ :\n\n$$\nf(x, y) = \\frac{1}{\\sqrt{x^2 + y^2}}\n$$\n\na) Calculer le laplacien $\\Delta f = \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2}$ en coordonnées cartésiennes.\nb) Le retrouver en coordonnées polaires (formule de l'exercice 9).",
+      "questions": [
+        {
+          "id": "q1",
+          "enonce": "Donner $\\Delta f$ en fonction de $x$ et $y$.",
+          "reponse": { "type": "expression", "attendus": ["1/(x^2 + y^2)^(3/2)"], "noms": ["\\Delta f"], "variables": ["x", "y"], "domaine": { "x": [0.5, 2], "y": [0.5, 2] } },
+          "verif": { "type": "analyse", "definitions": { "f": "1/sqrt(x^2 + y^2)" }, "variables": { "x": [0.5, 2], "y": [0.5, 2] }, "zeros": ["R - (D(D(f, x), x) + D(D(f, y), y))"], "tolerance": 1e-5 }
+        }
+      ],
+      "indices": [
+        "Écris $f = (x^2 + y^2)^{-1/2}$. Alors $\\frac{\\partial f}{\\partial x} = -x(x^2 + y^2)^{-3/2}$.",
+        "Dérive encore avec la règle du produit : $\\frac{\\partial^2 f}{\\partial x^2} = -(x^2 + y^2)^{-3/2} + 3x^2(x^2 + y^2)^{-5/2}$.",
+        "En polaires, $f = \\frac{1}{r}$ : $\\Delta f = \\varphi'' + \\frac{1}{r}\\varphi'$."
+      ],
+      "corrige": "**a) En cartésiennes.** On pose $s = x^2 + y^2$, donc $f = s^{-1/2}$.\n\n$$\n\\frac{\\partial f}{\\partial x} = -\\frac{1}{2}s^{-3/2} \\times 2x = -x\\,s^{-3/2}\n\\qquad\n\\frac{\\partial^2 f}{\\partial x^2} = -s^{-3/2} + (-x) \\times \\left(-\\frac{3}{2}\\right)s^{-5/2} \\times 2x = -s^{-3/2} + 3x^2 s^{-5/2}\n$$\n\nDe même $\\frac{\\partial^2 f}{\\partial y^2} = -s^{-3/2} + 3y^2 s^{-5/2}$. En additionnant :\n\n$$\n\\Delta f = -2s^{-3/2} + 3(x^2 + y^2)s^{-5/2} = -2s^{-3/2} + 3s^{-3/2} = s^{-3/2} = \\frac{1}{(x^2 + y^2)^{3/2}}\n$$\n\n**b) En polaires.** $f = \\frac{1}{r}$ ne dépend que de $r$ : $\\varphi(r) = r^{-1}$, $\\varphi' = -r^{-2}$, $\\varphi'' = 2r^{-3}$, et $\\frac{\\partial^2 \\varphi}{\\partial \\theta^2} = 0$. Donc\n\n$$\n\\Delta f = \\varphi'' + \\frac{1}{r}\\varphi' + \\frac{1}{r^2} \\times 0 = \\frac{2}{r^3} - \\frac{1}{r^3} = \\frac{1}{r^3}\n$$\n\nC'est bien le même résultat, puisque $r^3 = (x^2 + y^2)^{3/2}$. Les polaires sont beaucoup plus rapides ici !",
+      "tags": ["laplacien", "polaires"]
+    },
+    {
+      "id": "ws-ex4",
+      "titre": "Deux divergences",
+      "niveau": 1,
+      "provenance": { "type": "prof", "source": "Workshop Opérateurs vectoriels – Ex. 4", "corrigeFourni": false },
+      "enonce": "Déterminer $\\text{div}\\,\\vec f$ pour les champs de vecteurs suivants.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) $\\vec f(x, y, z) = (2x^2y,\\ 2xy^2,\\ xy)$",
+          "reponse": { "type": "expression", "attendus": ["8*x*y"], "noms": ["\\text{div}\\,\\vec f"], "variables": ["x", "y", "z"] },
+          "verif": { "type": "analyse", "definitions": { "P": "2*x^2*y", "Q": "2*x*y^2", "W": "x*y" }, "variables": { "x": [-2, 2], "y": [-2, 2], "z": [-2, 2] }, "zeros": ["R - (D(P, x) + D(Q, y) + D(W, z))"] }
+        },
+        {
+          "id": "b",
+          "enonce": "b) $\\vec f(x, y, z) = \\big(x(2y + z),\\ -y(x + z),\\ z(x - 2y)\\big)$",
+          "reponse": { "type": "expression", "attendus": ["0"], "noms": ["\\text{div}\\,\\vec f"], "variables": ["x", "y", "z"] },
+          "verif": { "type": "analyse", "definitions": { "P": "x*(2*y + z)", "Q": "-y*(x + z)", "W": "z*(x - 2*y)" }, "variables": { "x": [-2, 2], "y": [-2, 2], "z": [-2, 2] }, "zeros": ["R - (D(P, x) + D(Q, y) + D(W, z))"] }
+        }
+      ],
+      "indices": [
+        "$\\text{div}\\,\\vec f = \\frac{\\partial \\mathbf{P}}{\\partial x} + \\frac{\\partial \\mathbf{Q}}{\\partial y} + \\frac{\\partial \\mathbf{R}}{\\partial z}$ : chaque composante par rapport à **sa** variable.",
+        "b) Développe d'abord : $\\mathbf{P} = 2xy + xz$, $\\mathbf{Q} = -xy - yz$, $\\mathbf{R} = xz - 2yz$."
+      ],
+      "corrige": "**a)** $\\dfrac{\\partial}{\\partial x}(2x^2y) + \\dfrac{\\partial}{\\partial y}(2xy^2) + \\dfrac{\\partial}{\\partial z}(xy) = 4xy + 4xy + 0 = 8xy$.\n\n**b)** On développe : $\\mathbf{P} = 2xy + xz$, $\\mathbf{Q} = -xy - yz$, $\\mathbf{R} = xz - 2yz$.\n\n$$\n\\text{div}\\,\\vec f = (2y + z) + (-x - z) + (x - 2y) = 0\n$$\n\nLa divergence est nulle partout : ce qui entre et ce qui sort se compensent.",
+      "tags": ["divergence"]
+    },
+    {
+      "id": "ws-ex5",
+      "titre": "Laplacien vectoriel : $\\vec\\Delta\\vec V = \\overrightarrow{\\text{grad}}(\\text{div}\\,\\vec V) - \\overrightarrow{\\text{rot}}\\,\\overrightarrow{\\text{rot}}\\,\\vec V$",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Workshop Opérateurs vectoriels – Ex. 5", "corrigeFourni": false },
+      "enonce": "Soit $\\vec V = (\\mathbf{P}, \\mathbf{Q}, \\mathbf{R})$. On note $\\vec\\Delta\\vec V = (\\Delta \\mathbf{P}, \\Delta \\mathbf{Q}, \\Delta \\mathbf{R})$ (le laplacien de chaque composante).\n\nDémontrer que\n\n$$\n\\vec\\Delta\\vec V = \\overrightarrow{\\text{grad}}\\left(\\text{div}\\,\\vec V\\right) - \\overrightarrow{\\text{rot}}\\left(\\overrightarrow{\\text{rot}}\\,\\vec V\\right)\n$$",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "redige" },
+          "verif": {
+            "type": "analyse",
+            "definitions": {
+              "P": "x^2*y + sin(z)", "Q": "y*z^3 - x", "W": "exp(x)*y + x*z",
+              "dv": "D(P, x) + D(Q, y) + D(W, z)",
+              "rx": "D(W, y) - D(Q, z)", "ry": "D(P, z) - D(W, x)", "rz": "D(Q, x) - D(P, y)"
+            },
+            "variables": { "x": [-1, 1], "y": [-1, 1], "z": [-1, 1] },
+            "zeros": [
+              "D(D(P, x), x) + D(D(P, y), y) + D(D(P, z), z) - (D(dv, x) - (D(rz, y) - D(ry, z)))",
+              "D(D(Q, x), x) + D(D(Q, y), y) + D(D(Q, z), z) - (D(dv, y) - (D(rx, z) - D(rz, x)))",
+              "D(D(W, x), x) + D(D(W, y), y) + D(D(W, z), z) - (D(dv, z) - (D(ry, x) - D(rx, y)))"
+            ],
+            "tolerance": 1e-5
+          }
+        }
+      ],
+      "indices": [
+        "Il suffit de vérifier l'égalité sur la 1re composante ; les deux autres se traitent de la même façon (permutation $x \\to y \\to z$).",
+        "Note $\\overrightarrow{\\text{rot}}\\,\\vec V = (A, B, C)$ avec $A = \\partial_y\\mathbf{R} - \\partial_z\\mathbf{Q}$, $B = \\partial_z\\mathbf{P} - \\partial_x\\mathbf{R}$, $C = \\partial_x\\mathbf{Q} - \\partial_y\\mathbf{P}$.",
+        "1re composante de $\\overrightarrow{\\text{rot}}(A, B, C)$ : $\\partial_y C - \\partial_z B$. Utilise Schwarz pour simplifier les dérivées croisées."
+      ],
+      "corrige": "On compare les **1res composantes** (les autres s'obtiennent en permutant $x \\to y \\to z$).\n\n**Côté gauche :** $\\Delta \\mathbf{P} = \\partial_{xx}\\mathbf{P} + \\partial_{yy}\\mathbf{P} + \\partial_{zz}\\mathbf{P}$.\n\n**Gradient de la divergence**, 1re composante :\n\n$$\n\\partial_x\\left(\\partial_x\\mathbf{P} + \\partial_y\\mathbf{Q} + \\partial_z\\mathbf{R}\\right) = \\partial_{xx}\\mathbf{P} + \\partial_{xy}\\mathbf{Q} + \\partial_{xz}\\mathbf{R}\n$$\n\n**Rotationnel du rotationnel.** Avec $\\overrightarrow{\\text{rot}}\\,\\vec V = (A, B, C)$, $B = \\partial_z\\mathbf{P} - \\partial_x\\mathbf{R}$ et $C = \\partial_x\\mathbf{Q} - \\partial_y\\mathbf{P}$, la 1re composante de $\\overrightarrow{\\text{rot}}(A, B, C)$ est\n\n$$\n\\partial_y C - \\partial_z B = \\partial_{yx}\\mathbf{Q} - \\partial_{yy}\\mathbf{P} - \\partial_{zz}\\mathbf{P} + \\partial_{zx}\\mathbf{R}\n$$\n\n**Différence** (Schwarz : $\\partial_{xy} = \\partial_{yx}$, $\\partial_{xz} = \\partial_{zx}$) :\n\n$$\n\\left(\\partial_{xx}\\mathbf{P} + \\partial_{xy}\\mathbf{Q} + \\partial_{xz}\\mathbf{R}\\right) - \\left(\\partial_{xy}\\mathbf{Q} - \\partial_{yy}\\mathbf{P} - \\partial_{zz}\\mathbf{P} + \\partial_{xz}\\mathbf{R}\\right) = \\partial_{xx}\\mathbf{P} + \\partial_{yy}\\mathbf{P} + \\partial_{zz}\\mathbf{P} = \\Delta\\mathbf{P}\n$$\n\nLes termes croisés s'annulent : on retrouve $\\Delta\\mathbf{P}$. Même chose pour les deux autres composantes, d'où $\\vec\\Delta\\vec V = \\overrightarrow{\\text{grad}}(\\text{div}\\,\\vec V) - \\overrightarrow{\\text{rot}}(\\overrightarrow{\\text{rot}}\\,\\vec V)$.",
+      "tags": ["rotationnel", "laplacien"]
+    },
+    {
+      "id": "ws-ex6",
+      "titre": "Équations de Maxwell et équation des ondes",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Workshop Opérateurs vectoriels – Ex. 6", "corrigeFourni": false },
+      "enonce": "Les équations de Maxwell dans un milieu isotrope non conducteur sans charge sont données (dans le support) par :\n\n$$\n\\overrightarrow{\\text{rot}}\\,\\vec E = -\\mu\\frac{\\partial \\vec H}{\\partial t}, \\quad \\text{div}\\,\\vec E = 0, \\qquad \\overrightarrow{\\text{rot}}\\,\\vec H = -\\epsilon\\frac{\\partial \\vec E}{\\partial t}, \\quad \\text{div}\\,\\vec H = 0\n$$\n\noù $\\mu$ est la perméabilité magnétique, $\\epsilon$ la permittivité, $\\vec E$ le champ électrique et $\\vec H$ le champ magnétique.\n\nEn utilisant $\\overrightarrow{\\text{rot}}\\,\\overrightarrow{\\text{rot}}\\,\\vec E$, montrer que l'on obtient $\\dfrac{\\partial^2 \\vec E}{\\partial t^2} + \\dfrac{1}{\\mu\\epsilon}\\vec\\Delta\\vec E = \\vec 0$.\n\n:::remarque[Signe dans le support]\nEn physique, la loi de Maxwell-Ampère s'écrit $\\overrightarrow{\\text{rot}}\\,\\vec H = +\\epsilon\\frac{\\partial \\vec E}{\\partial t}$ (sans le signe moins). Avec ce signe, on obtient l'équation des ondes $\\frac{\\partial^2 \\vec E}{\\partial t^2} - \\frac{1}{\\mu\\epsilon}\\vec\\Delta\\vec E = \\vec 0$. L'exercice est fait ici avec les équations du support.\n:::",
+      "questions": [ { "id": "q1", "reponse": { "type": "redige" } } ],
+      "indices": [
+        "Applique l'identité de l'exercice 5 à $\\vec E$ : $\\overrightarrow{\\text{rot}}\\,\\overrightarrow{\\text{rot}}\\,\\vec E = \\overrightarrow{\\text{grad}}(\\text{div}\\,\\vec E) - \\vec\\Delta\\vec E$.",
+        "D'autre part, $\\overrightarrow{\\text{rot}}\\,\\overrightarrow{\\text{rot}}\\,\\vec E = \\overrightarrow{\\text{rot}}\\left(-\\mu\\frac{\\partial \\vec H}{\\partial t}\\right) = -\\mu\\frac{\\partial}{\\partial t}\\overrightarrow{\\text{rot}}\\,\\vec H$ (on peut échanger les dérivées en temps et en espace)."
+      ],
+      "corrige": "**Première expression** (exercice 5, avec $\\text{div}\\,\\vec E = 0$) :\n\n$$\n\\overrightarrow{\\text{rot}}\\,\\overrightarrow{\\text{rot}}\\,\\vec E = \\overrightarrow{\\text{grad}}(\\underbrace{\\text{div}\\,\\vec E}_{= 0}) - \\vec\\Delta\\vec E = -\\vec\\Delta\\vec E\n$$\n\n**Deuxième expression** (avec les deux équations en rot) :\n\n$$\n\\overrightarrow{\\text{rot}}\\,\\overrightarrow{\\text{rot}}\\,\\vec E = \\overrightarrow{\\text{rot}}\\left(-\\mu\\frac{\\partial \\vec H}{\\partial t}\\right) = -\\mu\\frac{\\partial}{\\partial t}\\left(\\overrightarrow{\\text{rot}}\\,\\vec H\\right) = -\\mu\\frac{\\partial}{\\partial t}\\left(-\\epsilon\\frac{\\partial \\vec E}{\\partial t}\\right) = \\mu\\epsilon\\frac{\\partial^2 \\vec E}{\\partial t^2}\n$$\n\n**On égale** : $\\mu\\epsilon\\frac{\\partial^2 \\vec E}{\\partial t^2} = -\\vec\\Delta\\vec E$, puis on divise par $\\mu\\epsilon$ :\n\n$$\n\\frac{\\partial^2 \\vec E}{\\partial t^2} + \\frac{1}{\\mu\\epsilon}\\vec\\Delta\\vec E = \\vec 0\n$$\n\n(Avec le signe physique $+\\epsilon$ dans Maxwell-Ampère, on trouverait $\\frac{\\partial^2 \\vec E}{\\partial t^2} - \\frac{1}{\\mu\\epsilon}\\vec\\Delta\\vec E = \\vec 0$ : l'équation des ondes, de vitesse $\\frac{1}{\\sqrt{\\mu\\epsilon}}$.)",
+      "tags": ["rotationnel", "physique"]
+    },
+    {
+      "id": "ws-ex7",
+      "titre": "Potentiel de $\\vec V = (y,\\ x + z,\\ y + 2z)$",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Opérateurs vectoriels – Ex. 7", "corrigeFourni": false },
+      "enonce": "Montrer que le champ de vecteurs $\\vec V = (y,\\ x + z,\\ y + 2z)$ dérive d'un potentiel, et calculer ce potentiel.",
+      "questions": [
+        { "id": "a", "enonce": "a) Montrer que $\\overrightarrow{\\text{rot}}\\,\\vec V = \\vec 0$.", "reponse": { "type": "redige" }, "verif": { "type": "analyse", "definitions": { "P": "y", "Q": "x + z", "W": "y + 2*z" }, "variables": { "x": [-2, 2], "y": [-2, 2], "z": [-2, 2] }, "zeros": ["D(W, y) - D(Q, z)", "D(P, z) - D(W, x)", "D(Q, x) - D(P, y)"] } },
+        {
+          "id": "b",
+          "enonce": "b) Donner un potentiel $f$ (à une constante près).",
+          "reponse": { "type": "expression", "attendus": ["x*y + y*z + z^2"], "noms": ["f"], "variables": ["x", "y", "z"], "constante": true },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2], "y": [-2, 2], "z": [-2, 2] }, "zeros": ["D(R, x) - y", "D(R, y) - (x + z)", "D(R, z) - (y + 2*z)"] }
+        }
+      ],
+      "indices": [
+        "$\\mathbf{P} = y$, $\\mathbf{Q} = x + z$, $\\mathbf{R} = y + 2z$. Calcule les 6 dérivées croisées du rotationnel.",
+        "$\\frac{\\partial f}{\\partial x} = y$ donne $f = xy + h(y, z)$.",
+        "Puis compare $\\frac{\\partial f}{\\partial y}$ avec $x + z$, et $\\frac{\\partial f}{\\partial z}$ avec $y + 2z$."
+      ],
+      "corrige": "**a)** $\\mathbf{P} = y$, $\\mathbf{Q} = x + z$, $\\mathbf{R} = y + 2z$ :\n\n$$\n\\overrightarrow{\\text{rot}}\\,\\vec V = \\begin{pmatrix} \\partial_y\\mathbf{R} - \\partial_z\\mathbf{Q} \\\\ \\partial_z\\mathbf{P} - \\partial_x\\mathbf{R} \\\\ \\partial_x\\mathbf{Q} - \\partial_y\\mathbf{P} \\end{pmatrix} = \\begin{pmatrix} 1 - 1 \\\\ 0 - 0 \\\\ 1 - 1 \\end{pmatrix} = \\vec 0\n$$\n\nLe champ est défini sur tout $\\mathbb{R}^3$ : il dérive d'un potentiel.\n\n**b)** On cherche $f$ avec $\\frac{\\partial f}{\\partial x} = y$, $\\frac{\\partial f}{\\partial y} = x + z$, $\\frac{\\partial f}{\\partial z} = y + 2z$.\n- 1re équation : $f = xy + h(y, z)$.\n- $\\frac{\\partial f}{\\partial y} = x + \\frac{\\partial h}{\\partial y} = x + z$, donc $\\frac{\\partial h}{\\partial y} = z$ et $h = yz + k(z)$.\n- $\\frac{\\partial f}{\\partial z} = y + k'(z) = y + 2z$, donc $k'(z) = 2z$ et $k = z^2 + C$.\n\n$$\nf(x, y, z) = xy + yz + z^2 + C\n$$\n\nVérification : $\\overrightarrow{\\text{grad}}\\,f = (y,\\ x + z,\\ y + 2z) = \\vec V$. ✔",
+      "tags": ["potentiel", "rotationnel"]
+    },
+    {
+      "id": "ws-ex8",
+      "titre": "Calcul d'un rotationnel",
+      "niveau": 1,
+      "provenance": { "type": "prof", "source": "Workshop Opérateurs vectoriels – Ex. 8", "corrigeFourni": false },
+      "enonce": "Calculer $\\overrightarrow{\\text{rot}}\\,\\vec V$ avec $\\vec V = (3xy - 5z,\\ xz^2 - 2y^3,\\ x + 3e^z)$.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "expression", "attendus": ["-2*x*z", "-6", "z^2 - 3*x"], "noms": ["(\\overrightarrow{\\text{rot}}\\,\\vec V)_x", "(\\overrightarrow{\\text{rot}}\\,\\vec V)_y", "(\\overrightarrow{\\text{rot}}\\,\\vec V)_z"], "variables": ["x", "y", "z"] },
+          "verif": { "type": "analyse", "definitions": { "P": "3*x*y - 5*z", "Q": "x*z^2 - 2*y^3", "W": "x + 3*exp(z)" }, "variables": { "x": [-2, 2], "y": [-2, 2], "z": [-1, 1] }, "zeros": ["R1 - (D(W, y) - D(Q, z))", "R2 - (D(P, z) - D(W, x))", "R3 - (D(Q, x) - D(P, y))"] }
+        }
+      ],
+      "indices": [
+        "$\\mathbf{P} = 3xy - 5z$, $\\mathbf{Q} = xz^2 - 2y^3$, $\\mathbf{R} = x + 3e^z$.",
+        "1re composante : $\\partial_y\\mathbf{R} - \\partial_z\\mathbf{Q}$ ; 2e : $\\partial_z\\mathbf{P} - \\partial_x\\mathbf{R}$ ; 3e : $\\partial_x\\mathbf{Q} - \\partial_y\\mathbf{P}$."
+      ],
+      "corrige": "Les dérivées utiles :\n\n$$\n\\partial_y\\mathbf{R} = 0,\\ \\partial_z\\mathbf{Q} = 2xz,\\ \\partial_z\\mathbf{P} = -5,\\ \\partial_x\\mathbf{R} = 1,\\ \\partial_x\\mathbf{Q} = z^2,\\ \\partial_y\\mathbf{P} = 3x\n$$\n\n$$\n\\overrightarrow{\\text{rot}}\\,\\vec V = \\begin{pmatrix} 0 - 2xz \\\\ -5 - 1 \\\\ z^2 - 3x \\end{pmatrix} = \\begin{pmatrix} -2xz \\\\ -6 \\\\ z^2 - 3x \\end{pmatrix}\n$$",
+      "tags": ["rotationnel"]
+    },
+    {
+      "id": "ws-ex9",
+      "titre": "Le laplacien en coordonnées polaires",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Workshop Opérateurs vectoriels – Ex. 9", "corrigeFourni": false },
+      "enonce": "Soit $f : \\mathbb{R}^2 \\to \\mathbb{R}$ de classe $C^2$ et $\\varphi(r, \\theta) = f(r\\cos\\theta, r\\sin\\theta)$ la fonction associée en coordonnées polaires.\n\na) Exprimer $\\dfrac{\\partial \\varphi}{\\partial r}$ et $\\dfrac{\\partial \\varphi}{\\partial \\theta}$ en fonction de $\\dfrac{\\partial f}{\\partial x}$, $\\dfrac{\\partial f}{\\partial y}$, $r$ et $\\theta$.\n\nb) Montrer que $\\Delta f = \\dfrac{\\partial^2 \\varphi}{\\partial r^2} + \\dfrac{1}{r}\\dfrac{\\partial \\varphi}{\\partial r} + \\dfrac{1}{r^2}\\dfrac{\\partial^2 \\varphi}{\\partial \\theta^2}$.\n\n(Le support commence par une fonction $\\varphi(x, y) = (e^x\\cos y, e^x\\sin y)$ qui n'intervient pas dans les questions : elle a été retirée.)",
+      "questions": [
+        { "id": "a", "enonce": "a) Dérivées de $\\varphi$.", "reponse": { "type": "redige" } },
+        {
+          "id": "b",
+          "enonce": "b) Formule du laplacien en polaires.",
+          "reponse": { "type": "redige" },
+          "verif": {
+            "type": "analyse",
+            "definitions": { "g": "x^3*y + exp(x)*cos(y)", "phi": "at(at(g, x, r*cos(t)), y, r*sin(t))", "lap": "D(D(g, x), x) + D(D(g, y), y)" },
+            "variables": { "r": [0.5, 1.5], "t": [0, 6] },
+            "zeros": ["D(D(phi, r), r) + D(phi, r)/r + D(D(phi, t), t)/r^2 - at(at(lap, x, r*cos(t)), y, r*sin(t))"],
+            "tolerance": 1e-4
+          }
+        }
+      ],
+      "indices": [
+        "a) Dérivation en chaîne, cas 2, avec $x = r\\cos\\theta$ et $y = r\\sin\\theta$.",
+        "b) Dérive encore $\\frac{\\partial \\varphi}{\\partial r}$ par rapport à $r$, et $\\frac{\\partial \\varphi}{\\partial \\theta}$ par rapport à $\\theta$ (attention : $\\frac{\\partial f}{\\partial x}$ dépend aussi de $r$ et $\\theta$).",
+        "Utilise Schwarz et $\\cos^2 + \\sin^2 = 1$ pour regrouper."
+      ],
+      "corrige": "Notons $f_x$, $f_y$, $f_{xx}$, $f_{xy}$, $f_{yy}$ les dérivées de $f$, prises au point $(r\\cos\\theta, r\\sin\\theta)$.\n\n**a)** Dérivation en chaîne ($\\frac{\\partial x}{\\partial r} = \\cos\\theta$, $\\frac{\\partial y}{\\partial r} = \\sin\\theta$, $\\frac{\\partial x}{\\partial \\theta} = -r\\sin\\theta$, $\\frac{\\partial y}{\\partial \\theta} = r\\cos\\theta$) :\n\n$$\n\\frac{\\partial \\varphi}{\\partial r} = \\cos\\theta\\,f_x + \\sin\\theta\\,f_y \\qquad \\frac{\\partial \\varphi}{\\partial \\theta} = -r\\sin\\theta\\,f_x + r\\cos\\theta\\,f_y\n$$\n\n**b)** On dérive encore (chaîne + produit) :\n\n$$\n\\frac{\\partial^2 \\varphi}{\\partial r^2} = \\cos^2\\theta\\,f_{xx} + 2\\sin\\theta\\cos\\theta\\,f_{xy} + \\sin^2\\theta\\,f_{yy}\n$$\n\n$$\n\\frac{\\partial^2 \\varphi}{\\partial \\theta^2} = r^2\\left(\\sin^2\\theta\\,f_{xx} - 2\\sin\\theta\\cos\\theta\\,f_{xy} + \\cos^2\\theta\\,f_{yy}\\right) - r\\left(\\cos\\theta\\,f_x + \\sin\\theta\\,f_y\\right)\n$$\n\nLe dernier terme vaut $-r\\frac{\\partial \\varphi}{\\partial r}$. Donc\n\n$$\n\\frac{\\partial^2 \\varphi}{\\partial r^2} + \\frac{1}{r^2}\\frac{\\partial^2 \\varphi}{\\partial \\theta^2} = (\\cos^2\\theta + \\sin^2\\theta)(f_{xx} + f_{yy}) - \\frac{1}{r}\\frac{\\partial \\varphi}{\\partial r} = \\Delta f - \\frac{1}{r}\\frac{\\partial \\varphi}{\\partial r}\n$$\n\n(les termes en $f_{xy}$ s'annulent). On obtient bien $\\Delta f = \\dfrac{\\partial^2 \\varphi}{\\partial r^2} + \\dfrac{1}{r}\\dfrac{\\partial \\varphi}{\\partial r} + \\dfrac{1}{r^2}\\dfrac{\\partial^2 \\varphi}{\\partial \\theta^2}$.",
+      "tags": ["laplacien", "polaires", "chaine"]
+    }
+  ]
+}

@@ -1,0 +1,723 @@
+{
+  "exercices": [
+    {
+      "id": "ws-ex1",
+      "titre": "Trapèzes avec 3 sous-intervalles : $\\int_0^{1/2} e^{-x^2}\\,dx$",
+      "niveau": 1,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Méthodes numériques – Ex. 1"
+      },
+      "enonce": "Calculer par la méthode des trapèzes avec trois sous-intervalles l'intégrale suivante, et évaluer l'erreur commise.\n\n$$\nI = \\int_0^{1/2} e^{-x^2}\\,dx\n$$",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Valeur approchée $J$ (au moins 4 décimales).",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 0.45947,
+            "tolerance": 0.0002
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "trapezes(exp(-x^2), x, 0, 1/2, 3)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Que vaut $M_2 = \\sup_{[0, 1/2]} |f''(x)|$ ?",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 2
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "abs(at(D(D(exp(-x^2), x), x), x, 0))",
+            "tolerance": 0.001
+          }
+        },
+        {
+          "id": "c",
+          "enonce": "c) Majoration de l'erreur $|I - J|$.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": "1/432",
+            "tolerance": 0.00005
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "(1/2)^3/(12*3^2)*2"
+          }
+        }
+      ],
+      "indices": [
+        "$h = \\frac{1/2 - 0}{3} = \\frac{1}{6}$ : les points sont $0$, $\\frac{1}{6}$, $\\frac{1}{3}$, $\\frac{1}{2}$.",
+        "$J = \\frac{h}{2}\\big(f(x_0) + f(x_3) + 2f(x_1) + 2f(x_2)\\big)$.",
+        "$f''(x) = (4x^2 - 2)\\,e^{-x^2}$. Sur $[0, \\frac{1}{2}]$, $|f''|$ est maximal en $x = 0$."
+      ],
+      "corrige": "**a)** $h = \\dfrac{1/2 - 0}{3} = \\dfrac{1}{6}$.\n\n| $x_i$ | $0$ | $\\frac{1}{6}$ | $\\frac{1}{3}$ | $\\frac{1}{2}$ |\n|---|---|---|---|---|\n| $f(x_i) = e^{-x_i^2}$ | 1 | 0,972604 | 0,894839 | 0,778801 |\n\n$$\nJ = \\frac{1}{12}\\Big(1 + 0{,}778801 + 2\\,(0{,}972604 + 0{,}894839)\\Big) = \\frac{5{,}513687}{12} \\approx 0{,}45947\n$$\n\n**b)** $f'(x) = -2x\\,e^{-x^2}$ et $f''(x) = (4x^2 - 2)\\,e^{-x^2}$. Sur $[0, \\frac{1}{2}]$, $|f''(x)| = (2 - 4x^2)\\,e^{-x^2}$ est un produit de deux facteurs positifs qui diminuent : le maximum est en $x = 0$, $M_2 = 2$.\n\n**c)**\n\n$$\n|I - J| \\leq \\frac{(b-a)^3}{12\\,n^2}\\,M_2 = \\frac{(1/2)^3}{12 \\times 3^2} \\times 2 = \\frac{1}{432} \\approx 0{,}0023\n$$\n\nPour comparer : avec un très grand nombre de points, on trouve $I \\approx 0{,}461281$. L'erreur réelle, $0{,}0018$, est bien sous la majoration.",
+      "tags": [
+        "trapezes",
+        "erreur"
+      ]
+    },
+    {
+      "id": "ws-ex2",
+      "titre": "Simpson : $\\int_0^{1/2} e^{-x^2}\\,dx$",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Méthodes numériques – Ex. 2"
+      },
+      "enonce": "Calculer par la méthode de Simpson l'intégrale suivante, et évaluer l'erreur commise.\n\n$$\nI = \\int_0^{1/2} e^{-x^2}\\,dx\n$$\n\n:::attention\nLe sujet demande « trois sous-intervalles » : c'est **impossible** avec Simpson, qui demande un nombre **pair** de sous-intervalles. On prend ici $n = 4$.\n:::",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Pourquoi ne peut-on pas utiliser 3 sous-intervalles ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Simpson regroupe les sous-intervalles deux par deux : il en faut un nombre pair"
+              },
+              {
+                "texte": "Avec 3 sous-intervalles, le pas serait trop grand"
+              },
+              {
+                "texte": "Simpson demande au moins 5 points"
+              },
+              {
+                "texte": "Il faut un multiple de 3"
+              }
+            ],
+            "bonne": 0
+          },
+          "verif": {
+            "type": "manuelle",
+            "note": "Propriété du cours (diapo 20) : Simpson regroupe les sous-intervalles par paires, n = 2m doit être pair."
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Valeur approchée $J$ avec $n = 4$ (au moins 5 décimales).",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 0.461286,
+            "tolerance": 0.00002
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "simpson(exp(-x^2), x, 0, 1/2, 4)"
+          }
+        },
+        {
+          "id": "c",
+          "enonce": "c) Que vaut $M_4 = \\sup_{[0, 1/2]} |f^{(4)}(x)|$ ?",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 12
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "abs(at(D(D(D(D(exp(-x^2), x), x), x), x), x, 0))",
+            "tolerance": 0.01
+          }
+        },
+        {
+          "id": "d",
+          "enonce": "d) Majoration de l'erreur $|I - J|$.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": "1/122880",
+            "tolerance": 5e-7
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "(1/2)^5/(180*4^4)*12"
+          }
+        }
+      ],
+      "indices": [
+        "Avec $n = 4$ : $h = \\frac{1}{8}$, points $0, \\frac{1}{8}, \\frac{1}{4}, \\frac{3}{8}, \\frac{1}{2}$ et coefficients $1, 4, 2, 4, 1$.",
+        "$f^{(4)}(x) = (16x^4 - 48x^2 + 12)\\,e^{-x^2}$.",
+        "Majoration : $\\frac{(b-a)^5}{180\\,n^4}\\,M_4$."
+      ],
+      "corrige": "**a)** La méthode de Simpson remplace $f$ par une parabole sur chaque **paire** de sous-intervalles $[x_{2i-2}, x_{2i}]$ : il faut $n = 2m$ pair. On prend $n = 4$.\n\n**b)** $h = \\dfrac{1/2}{4} = \\dfrac{1}{8}$.\n\n| $x_i$ | $0$ | $\\frac{1}{8}$ | $\\frac{1}{4}$ | $\\frac{3}{8}$ | $\\frac{1}{2}$ |\n|---|---|---|---|---|---|\n| $f(x_i)$ | 1 | 0,984496 | 0,939413 | 0,868815 | 0,778801 |\n| coefficient | 1 | 4 | 2 | 4 | 1 |\n\n$$\nJ = \\frac{1/8}{3}\\Big(1 + 0{,}778801 + 4\\,(0{,}984496 + 0{,}868815) + 2 \\times 0{,}939413\\Big) = \\frac{11{,}070871}{24} \\approx 0{,}461286\n$$\n\n**c)** $f^{(4)}(x) = (16x^4 - 48x^2 + 12)\\,e^{-x^2}$. Sur $[0, \\frac{1}{2}]$, le polynôme diminue de $12$ à $1$ (il reste positif) et $e^{-x^2}$ diminue aussi : le maximum est en $0$, $M_4 = 12$.\n\n**d)**\n\n$$\n|I - J| \\leq \\frac{(1/2)^5}{180 \\times 4^4} \\times 12 = \\frac{1}{122\\,880} \\approx 8{,}1 \\times 10^{-6}\n$$\n\nPour comparer : $I \\approx 0{,}461281$, l'erreur réelle est d'environ $5 \\times 10^{-6}$. Avec seulement 4 sous-intervalles, Simpson fait bien mieux que les trapèzes de l'exercice 1.",
+      "tags": [
+        "simpson",
+        "erreur"
+      ]
+    },
+    {
+      "id": "ws-ex3",
+      "titre": "Nombre de subdivisions pour Simpson : $\\int_{-\\pi}^{\\pi} \\cos x\\,dx$",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Méthodes numériques – Ex. 3"
+      },
+      "enonce": "Trouver le nombre $n$ de subdivisions nécessaires de l'intervalle d'intégration $[-\\pi ; \\pi]$ pour évaluer à $0{,}5 \\times 10^{-3}$ près, grâce à la méthode de Simpson, l'intégrale $\\displaystyle\\int_{-\\pi}^{\\pi} \\cos x\\,dx$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Que vaut $M_4$ ?",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 1
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "abs(at(cos(x), x, 0))"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Plus petit nombre $n$ de subdivisions qui convient.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 20
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "2*ceil(((2*pi)^5*1/(180*0.0005))^(1/4)/2)"
+          }
+        }
+      ],
+      "indices": [
+        "La dérivée 4e de $\\cos$ est $\\cos$ : $M_4 = 1$.",
+        "Résoudre $\\frac{(2\\pi)^5}{180\\,n^4} \\times 1 \\leq 0{,}5 \\times 10^{-3}$.",
+        "N'oublie pas : pour Simpson, $n$ doit être **pair**."
+      ],
+      "corrige": "**a)** $(\\cos x)'''' = \\cos x$, et $|\\cos x| \\leq 1$ avec égalité en $x = 0$ : $M_4 = 1$.\n\n**b)** Ici $b - a = 2\\pi$. On veut\n\n$$\n\\frac{(2\\pi)^5}{180\\,n^4} \\times 1 \\leq 0{,}5 \\times 10^{-3} \\iff n^4 \\geq \\frac{(2\\pi)^5}{180 \\times 0{,}5 \\times 10^{-3}} \\approx 108\\,807 \\iff n \\geq 18{,}16\n$$\n\nLe premier entier **pair** supérieur ou égal à $18{,}16$ est $n = 20$ ($18$ est trop petit).\n\n(Avec $n = 20$, Simpson donne $\\approx 0$, et c'est bien la valeur exacte : $\\int_{-\\pi}^{\\pi} \\cos x\\,dx = [\\sin x]_{-\\pi}^{\\pi} = 0$.)",
+      "tags": [
+        "simpson",
+        "precision"
+      ]
+    },
+    {
+      "id": "ws-ex4",
+      "titre": "Simpson sur un tableau de valeurs",
+      "niveau": 1,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Méthodes numériques – Ex. 4"
+      },
+      "enonce": "Soit la fonction $y(x)$ donnée par le tableau suivant :\n\n| $x_i$ | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| $y_i = y(x_i)$ | 0,6 | 0,75 | 1 | 1,5 | 3 |\n\nCalculer par la méthode de Simpson :",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) $I_1 = \\displaystyle\\int_1^5 y(x)\\,dx$",
+          "reponse": {
+            "type": "numerique",
+            "valeur": "73/15"
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "(1/3)*(0.6 + 4*0.75 + 2*1 + 4*1.5 + 3)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) $I_2 = \\displaystyle\\int_2^4 y(x)\\,e^{1/x}\\,dx$ (au moins 3 décimales)",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 2.91501,
+            "tolerance": 0.0005
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "(1/3)*(0.75*exp(1/2) + 4*1*exp(1/3) + 1.5*exp(1/4))"
+          }
+        }
+      ],
+      "indices": [
+        "a) De 1 à 5 : $n = 4$ (pair), $h = 1$, coefficients $1, 4, 2, 4, 1$.",
+        "b) De 2 à 4 : $n = 2$, $h = 1$. La fonction à intégrer est $g(x) = y(x)\\,e^{1/x}$ : calcule $g(2)$, $g(3)$, $g(4)$.",
+        "b) $J = \\frac{1}{3}\\big(g(2) + 4g(3) + g(4)\\big)$."
+      ],
+      "corrige": "**a)** $n = 4$ (pair), $h = 1$ :\n\n$$\nI_1 \\approx \\frac{1}{3}\\Big(0{,}6 + 3 + 4\\,(0{,}75 + 1{,}5) + 2 \\times 1\\Big) = \\frac{14{,}6}{3} = \\frac{73}{15} \\approx 4{,}8667\n$$\n\n**b)** On intègre $g(x) = y(x)\\,e^{1/x}$ de 2 à 4 : $n = 2$, $h = 1$.\n\n| $x_i$ | 2 | 3 | 4 |\n|---|---|---|---|\n| $g(x_i)$ | $0{,}75\\,e^{1/2} \\approx 1{,}236541$ | $e^{1/3} \\approx 1{,}395612$ | $1{,}5\\,e^{1/4} \\approx 1{,}926038$ |\n\n$$\nI_2 \\approx \\frac{1}{3}\\big(1{,}236541 + 4 \\times 1{,}395612 + 1{,}926038\\big) = \\frac{8{,}745027}{3} \\approx 2{,}9150\n$$",
+      "tags": [
+        "simpson",
+        "tableau"
+      ]
+    },
+    {
+      "id": "ws-ex5",
+      "titre": "Trapèzes ($n = 4$) : $\\int_1^2 \\frac{e^{x^2}}{\\sin x}\\,dx$",
+      "niveau": 1,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Méthodes numériques – Ex. 5"
+      },
+      "enonce": "Calculer par la méthode des trapèzes ($n = 4$) l'intégrale :\n\n$$\nI = \\int_1^2 \\frac{1}{\\sin(x)}\\,e^{x^2}\\,dx\n$$",
+      "questions": [
+        {
+          "id": "q1",
+          "enonce": "Valeur approchée (au moins 2 décimales).",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 16.9763,
+            "tolerance": 0.003
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "trapezes(exp(x^2)/sin(x), x, 1, 2, 4)"
+          }
+        }
+      ],
+      "indices": [
+        "$h = \\frac{2 - 1}{4} = 0{,}25$ : points $1 ; 1{,}25 ; 1{,}5 ; 1{,}75 ; 2$.",
+        "Calculatrice en **radians** pour $\\sin$.",
+        "$J = \\frac{h}{2}\\big(f(1) + f(2) + 2\\,(f(1{,}25) + f(1{,}5) + f(1{,}75))\\big)$."
+      ],
+      "corrige": "$h = 0{,}25$. Avec $f(x) = \\dfrac{e^{x^2}}{\\sin x}$ (calculatrice en radians) :\n\n| $x_i$ | 1 | 1,25 | 1,5 | 1,75 | 2 |\n|---|---|---|---|---|---|\n| $f(x_i)$ | 3,2304 | 5,0272 | 9,5116 | 21,7289 | 60,0443 |\n\n$$\nJ = \\frac{0{,}25}{2}\\Big(3{,}2304 + 60{,}0443 + 2\\,(5{,}0272 + 9{,}5116 + 21{,}7289)\\Big) = 0{,}125 \\times 135{,}8101 \\approx 16{,}976\n$$\n\nRemarque : la valeur exacte est environ $15{,}645$. L'écart est grand car $e^{x^2}$ grandit très vite près de $2$ ($f''$ est grande, donc $M_2$ aussi) : il faudrait beaucoup plus de points.",
+      "tags": [
+        "trapezes"
+      ]
+    },
+    {
+      "id": "ws-ex6",
+      "titre": "Euler : $y' = y + x$, $y(0) = 1$, valeur en $x = 1$",
+      "niveau": 1,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Méthodes numériques – Ex. 6"
+      },
+      "enonce": "Calculer la solution approximative de l'équation différentielle suivante en $x = 1$ à l'aide de la méthode d'Euler :\n\n$$\n\\begin{cases} y' = y + x \\\\ y(0) = 1 \\end{cases}\n$$\n\n:::attention\nLe sujet ne donne pas le pas. On prend $h = 0{,}1$ (donc 10 pas pour aller de 0 à 1).\n:::",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Valeur approchée $y_{10} \\approx y(1)$ avec $h = 0{,}1$ (au moins 3 décimales).",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 3.187485,
+            "tolerance": 0.0005
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "euler(y + x, x, y, 0, 1, 0.1, 10)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) (Question ajoutée) La solution exacte est $y = 2e^x - x - 1$. Quelle est l'erreur commise en $x = 1$ ?",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 0.249079,
+            "tolerance": 0.0005
+          },
+          "verif": {
+            "type": "analyse",
+            "variables": {
+              "x": [
+                0,
+                1
+              ]
+            },
+            "valeur": "(2*exp(1) - 2) - euler(y + x, x, y, 0, 1, 0.1, 10)",
+            "zeros": [
+              "D(2*exp(x) - x - 1, x) - ((2*exp(x) - x - 1) + x)",
+              "at(2*exp(x) - x - 1, x, 0) - 1"
+            ]
+          }
+        }
+      ],
+      "indices": [
+        "$f(x, y) = y + x$, donc $y_{k+1} = y_k + 0{,}1\\,(y_k + x_k) = 1{,}1\\,y_k + 0{,}1\\,x_k$.",
+        "Premier pas : $y_1 = 1 + 0{,}1 \\times (1 + 0) = 1{,}1$.",
+        "Valeur exacte : $y(1) = 2e - 2 \\approx 3{,}4366$."
+      ],
+      "corrige": "**a)** $f(x, y) = y + x$, $x_0 = 0$, $y_0 = 1$, $h = 0{,}1$ : $y_{k+1} = y_k + 0{,}1\\,(y_k + x_k) = 1{,}1\\,y_k + 0{,}1\\,x_k$.\n\n| $k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| $x_k$ | 0,1 | 0,2 | 0,3 | 0,4 | 0,5 | 0,6 | 0,7 | 0,8 | 0,9 | 1 |\n| $y_k$ | 1,1 | 1,22 | 1,362 | 1,5282 | 1,72102 | 1,943122 | 2,197434 | 2,487178 | 2,815895 | 3,187485 |\n\nDonc $y(1) \\approx 3{,}1875$.\n\n**b)** Vérification : $y = 2e^x - x - 1$ donne $y' = 2e^x - 1$ et $y + x = 2e^x - 1$ ; et $y(0) = 2 - 1 = 1$. Donc $y(1) = 2e - 2 \\approx 3{,}4366$, et l'erreur vaut $3{,}4366 - 3{,}1875 \\approx 0{,}249$.\n\nEuler est d'ordre 1 : avec $h = 0{,}05$, l'erreur serait environ deux fois plus petite.",
+      "tags": [
+        "euler"
+      ]
+    },
+    {
+      "id": "ws-ex7",
+      "titre": "Euler et RK4, trois itérations avec $h = 0{,}1$",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Méthodes numériques – Ex. 7"
+      },
+      "enonce": "Faire trois itérations avec $h = 0{,}1$ des méthodes d'Euler explicite et de Runge-Kutta d'ordre 4 pour les équations différentielles suivantes :\n\na) $y'(t) = t^2 + \\big(y(t)\\big)^2 + 1$, $y(1) = 0$ ;\n\nb) $y'(t) = y(t)\\,e^{t}$, $y(0) = 2$.\n\nDonner à chaque fois $y_3$ (au moins 4 décimales).",
+      "questions": [
+        {
+          "id": "a1",
+          "enonce": "a) Euler : $y_3 \\approx y(1{,}3)$",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 0.6870625
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "euler(t^2 + y^2 + 1, t, y, 1, 0, 0.1, 3)"
+          }
+        },
+        {
+          "id": "a2",
+          "enonce": "a) RK4 : $y_3 \\approx y(1{,}3)$",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 0.7482,
+            "tolerance": 0.0002
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "rk4(t^2 + y^2 + 1, t, y, 1, 0, 0.1, 3)"
+          }
+        },
+        {
+          "id": "b1",
+          "enonce": "b) Euler : $y_3 \\approx y(0{,}3)$",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 2.741543,
+            "tolerance": 0.0002
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "euler(y*exp(t), t, y, 0, 2, 0.1, 3)"
+          }
+        },
+        {
+          "id": "b2",
+          "enonce": "b) RK4 : $y_3 \\approx y(0{,}3)$",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 2.837733,
+            "tolerance": 0.0002
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "rk4(y*exp(t), t, y, 0, 2, 0.1, 3)"
+          }
+        }
+      ],
+      "indices": [
+        "a) Attention, on part de $t_0 = 1$ : $t_1 = 1{,}1$, $t_2 = 1{,}2$, $t_3 = 1{,}3$.",
+        "Euler a) : $y_1 = 0 + 0{,}1 \\times (1^2 + 0^2 + 1) = 0{,}2$.",
+        "RK4 : à chaque pas, calcule $p_1, p_2, p_3, p_4$ dans un tableau, puis $p = \\frac{p_1 + 2p_2 + 2p_3 + p_4}{6}$ et $y_{k+1} = y_k + 0{,}1\\,p$."
+      ],
+      "corrige": "**a) $f(t, y) = t^2 + y^2 + 1$, $t_0 = 1$, $y_0 = 0$.**\n\nEuler, $y_{k+1} = y_k + 0{,}1\\,f(t_k, y_k)$ :\n\n| $k$ | $t_k$ | $y_k$ | $f(t_k, y_k)$ | $y_{k+1}$ |\n|---|---|---|---|---|\n| 0 | 1 | 0 | 2 | 0,2 |\n| 1 | 1,1 | 0,2 | 2,25 | 0,425 |\n| 2 | 1,2 | 0,425 | 2,620625 | 0,6870625 |\n\nRK4 :\n\n| $k$ | $p_1$ | $p_2$ | $p_3$ | $p_4$ | $p$ | $y_{k+1}$ |\n|---|---|---|---|---|---|---|\n| 0 | 2 | 2,1125 | 2,113657 | 2,254675 | 2,117831 | 0,211783 |\n| 1 | 2,254852 | 2,427817 | 2,433505 | 2,647147 | 2,437440 | 0,455527 |\n| 2 | 2,647505 | 2,908129 | 2,923621 | 3,249338 | 2,926724 | 0,748200 |\n\n**b) $f(t, y) = y\\,e^t$, $t_0 = 0$, $y_0 = 2$.**\n\nEuler :\n\n| $k$ | $t_k$ | $y_k$ | $f(t_k, y_k)$ | $y_{k+1}$ |\n|---|---|---|---|---|\n| 0 | 0 | 2 | 2 | 2,2 |\n| 1 | 0,1 | 2,2 | 2,431376 | 2,443138 |\n| 2 | 0,2 | 2,443138 | 2,984055 | 2,741543 |\n\nRK4 :\n\n| $k$ | $p_1$ | $p_2$ | $p_3$ | $p_4$ | $p$ | $y_{k+1}$ |\n|---|---|---|---|---|---|---|\n| 0 | 2 | 2,207669 | 2,218585 | 2,455533 | 2,218007 | 2,221801 |\n| 1 | 2,455470 | 2,724007 | 2,739606 | 3,048330 | 2,738504 | 2,495651 |\n| 2 | 3,048195 | 3,400177 | 3,422775 | 3,830803 | 3,420817 | 2,837733 |\n\nRemarque : la solution exacte de b) est $y = 2\\,e^{e^t - 1}$ (vérifier : $y' = 2\\,e^{e^t - 1} \\times e^t = y\\,e^t$), donc $y(0{,}3) \\approx 2{,}837734$. RK4 se trompe d'environ $0{,}000002$, Euler d'environ $0{,}096$.",
+      "tags": [
+        "euler",
+        "rk4"
+      ]
+    },
+    {
+      "id": "ws-ex8",
+      "titre": "Euler modifiée et ordre de la méthode",
+      "niveau": 3,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Méthodes numériques – Ex. 8"
+      },
+      "enonce": "L'équation différentielle $y'(t) = y(t) + e^{2t}$, $y(0) = 2$, possède la solution analytique $y(t) = e^t + e^{2t}$ (à vérifier).\n\n:::complement\nLa méthode d'« Euler modifiée » n'est pas dans le cours. On prend la définition habituelle (méthode de Heun, voir la leçon) :\n$\\hat{y} = y_k + h\\,f(t_k, y_k)$ puis $y_{k+1} = y_k + \\frac{h}{2}\\big(f(t_k, y_k) + f(t_{k+1}, \\hat{y})\\big)$.\n:::",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Avec $h = 0{,}1$, faire 3 itérations : $y_3 \\approx$ ?",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 3.17,
+            "tolerance": 0.0002
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "heun(y + exp(2*t), t, y, 0, 2, 0.1, 3)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "a) (suite) Erreur commise sur $y_3$ : $y(0{,}3) - y_3$.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 0.001977,
+            "tolerance": 0.0001
+          },
+          "verif": {
+            "type": "analyse",
+            "variables": {
+              "t": [
+                0,
+                1
+              ]
+            },
+            "valeur": "exp(0.3) + exp(0.6) - heun(y + exp(2*t), t, y, 0, 2, 0.1, 3)",
+            "zeros": [
+              "D(exp(t) + exp(2*t), t) - (exp(t) + exp(2*t)) - exp(2*t)",
+              "at(exp(t) + exp(2*t), t, 0) - 2"
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "enonce": "b) Avec $h = 0{,}05$, faire 6 itérations : $y_6 \\approx$ ?",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 3.17145,
+            "tolerance": 0.0002
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "heun(y + exp(2*t), t, y, 0, 2, 0.05, 6)"
+          }
+        },
+        {
+          "id": "d",
+          "enonce": "b) (suite) Erreur commise sur $y_6$.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 0.000527,
+            "tolerance": 0.00005
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "exp(0.3) + exp(0.6) - heun(y + exp(2*t), t, y, 0, 2, 0.05, 6)"
+          }
+        },
+        {
+          "id": "e",
+          "enonce": "c) Rapport des erreurs (erreur de a) divisée par erreur de b)).",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 3.75,
+            "tolerance": 0.1
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "(exp(0.3) + exp(0.6) - heun(y + exp(2*t), t, y, 0, 2, 0.1, 3))/(exp(0.3) + exp(0.6) - heun(y + exp(2*t), t, y, 0, 2, 0.05, 6))",
+            "tolerance": 0.1
+          }
+        },
+        {
+          "id": "f",
+          "enonce": "c) (suite) Ce rapport proche de 4 montre que la méthode est d'ordre :",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "1 (erreur totale en $h$)",
+                "valeur": 1
+              },
+              {
+                "texte": "2 (erreur totale en $h^2$, erreur locale en $h^3$)",
+                "valeur": 2
+              },
+              {
+                "texte": "4 (erreur totale en $h^4$)",
+                "valeur": 4
+              }
+            ],
+            "bonne": 1
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "floor(ln((exp(0.3) + exp(0.6) - heun(y + exp(2*t), t, y, 0, 2, 0.1, 3))/(exp(0.3) + exp(0.6) - heun(y + exp(2*t), t, y, 0, 2, 0.05, 6)))/ln(2) + 0.5)"
+          }
+        }
+      ],
+      "indices": [
+        "Vérifier la solution : $(e^t + e^{2t})' = e^t + 2e^{2t}$ et $y + e^{2t} = e^t + 2e^{2t}$.",
+        "Premier pas ($h = 0{,}1$) : $f(0, 2) = 3$, $\\hat{y} = 2{,}3$, $f(0{,}1 ; 2{,}3) = 2{,}3 + e^{0{,}2}$, puis $y_1 = 2 + 0{,}05\\,(3 + 3{,}521403)$.",
+        "Pas divisé par 2 → erreur divisée par $2^p$ pour une méthode d'ordre $p$."
+      ],
+      "corrige": "**Vérification.** $y = e^t + e^{2t}$ : $y' = e^t + 2e^{2t}$ et $y + e^{2t} = e^t + 2e^{2t}$ ; $y(0) = 1 + 1 = 2$. Donc $y(0{,}3) = e^{0{,}3} + e^{0{,}6} \\approx 3{,}171978$.\n\n**a)** $f(t, y) = y + e^{2t}$, $h = 0{,}1$. On note $k_1 = f(t_k, y_k)$ et $k_2 = f(t_{k+1}, \\hat{y})$ :\n\n| $k$ | $t_k$ | $y_k$ | $k_1$ | $\\hat{y}$ | $k_2$ | $y_{k+1}$ |\n|---|---|---|---|---|---|---|\n| 0 | 0 | 2 | 3 | 2,3 | 3,521403 | 2,326070 |\n| 1 | 0,1 | 2,326070 | 3,547473 | 2,680817 | 4,172642 | 2,712076 |\n| 2 | 0,2 | 2,712076 | 4,203901 | 3,132466 | 4,954585 | 3,170000 |\n\nErreur : $3{,}171978 - 3{,}170000 \\approx 0{,}001977$.\n\n**b)** Même calcul avec $h = 0{,}05$ (6 pas) : $y_1 \\approx 2{,}156379$, $y_2 \\approx 2{,}326440$, $y_3 \\approx 2{,}511478$, $y_4 \\approx 2{,}712920$, $y_5 \\approx 2{,}932336$, $y_6 \\approx 3{,}171450$.\n\nErreur : $3{,}171978 - 3{,}171450 \\approx 0{,}000527$.\n\n**c)** Rapport : $\\dfrac{0{,}001977}{0{,}000527} \\approx 3{,}75 \\approx 4 = 2^2$.\n\nQuand le pas est divisé par 2, l'erreur est divisée par environ 4 : l'erreur totale est en $h^2$, la méthode est **d'ordre 2**. Son erreur de troncature **locale** (sur un pas) est en $h^3$ ; on fait deux fois plus de pas, d'où $\\frac{2^3}{2} = 4$.",
+      "tags": [
+        "heun",
+        "ordre",
+        "complement"
+      ]
+    },
+    {
+      "id": "ws-ex9",
+      "titre": "Runge-Kutta d'ordre 2 : $y' = y - \\frac{2t}{y}$, $y(0) = 1$",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Méthodes numériques – Ex. 9"
+      },
+      "enonce": "Soit le problème de Cauchy\n\n$$\n\\begin{cases} y'(t) = y(t) - \\dfrac{2t}{y} \\\\ y(0) = 1 \\end{cases}\n$$\n\na) Calculer la solution approximative de cette équation en $t = 0{,}2$ à l'aide de la méthode de Runge-Kutta d'ordre 2 avec un pas $h = 0{,}2$.\n\nb) Montrer que la solution exacte est $y(t) = \\sqrt{2t + 1}$ et comparer avec le résultat de a).\n\n:::remarque\nLa méthode de Runge-Kutta d'ordre 2 du cours est la **méthode du point milieu**.\n:::",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Valeur approchée $y_1 \\approx y(0{,}2)$ (au moins 4 décimales).",
+          "reponse": {
+            "type": "numerique",
+            "valeur": "651/550"
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "pointmilieu(y - 2*t/y, t, y, 0, 1, 0.2, 1)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Valeur exacte $y(0{,}2)$.",
+          "reponse": {
+            "type": "numerique",
+            "expr": "sqrt(7/5)"
+          },
+          "verif": {
+            "type": "analyse",
+            "variables": {
+              "t": [
+                0,
+                1
+              ]
+            },
+            "valeur": "sqrt(2*0.2 + 1)",
+            "zeros": [
+              "D(sqrt(2*t + 1), t) - (sqrt(2*t + 1) - 2*t/sqrt(2*t + 1))",
+              "at(sqrt(2*t + 1), t, 0) - 1"
+            ]
+          }
+        },
+        {
+          "id": "c",
+          "enonce": "b) (suite) Erreur commise $|y_1 - y(0{,}2)|$.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 0.00042,
+            "tolerance": 0.00002
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "abs(pointmilieu(y - 2*t/y, t, y, 0, 1, 0.2, 1) - sqrt(1.4))",
+            "tolerance": 0.00002
+          }
+        }
+      ],
+      "indices": [
+        "$f(t, y) = y - \\frac{2t}{y}$. Pente au départ : $f(0, 1) = 1$.",
+        "Point milieu : $t = 0{,}1$, $y = 1 + 0{,}1 \\times 1 = 1{,}1$. Calcule la pente $f(0{,}1 ; 1{,}1)$.",
+        "Pour b), calcule $y'$ pour $y = \\sqrt{2t + 1}$, puis $y - \\frac{2t}{y}$ en réduisant au même dénominateur."
+      ],
+      "corrige": "**a)** $f(t, y) = y - \\dfrac{2t}{y}$, $t_0 = 0$, $y_0 = 1$, $h = 0{,}2$.\n\n- Pente au départ : $f(0, 1) = 1$.\n- Point milieu : $t_M = 0{,}1$, $y_M = 1 + 0{,}1 \\times 1 = 1{,}1$.\n- Pente au milieu : $f(0{,}1 ; 1{,}1) = 1{,}1 - \\dfrac{0{,}2}{1{,}1} = \\dfrac{101}{110} \\approx 0{,}918182$.\n\n$$\ny_1 = 1 + 0{,}2 \\times \\frac{101}{110} = \\frac{651}{550} \\approx 1{,}183636\n$$\n\n**b)** Avec $y = \\sqrt{2t + 1}$ : $y' = \\dfrac{2}{2\\sqrt{2t + 1}} = \\dfrac{1}{\\sqrt{2t + 1}}$, et\n\n$$\ny - \\frac{2t}{y} = \\frac{y^2 - 2t}{y} = \\frac{2t + 1 - 2t}{\\sqrt{2t + 1}} = \\frac{1}{\\sqrt{2t + 1}} = y'\n$$\n\nDe plus $y(0) = 1$. Donc $y(0{,}2) = \\sqrt{1{,}4} \\approx 1{,}183216$.\n\nErreur : $1{,}183636 - 1{,}183216 \\approx 0{,}00042$ : très bon résultat en un seul pas.\n\n(Avec l'autre méthode de Runge-Kutta d'ordre 2, Euler modifiée, on trouverait $1{,}186667$, soit une erreur d'environ $0{,}0035$.)",
+      "tags": [
+        "point-milieu",
+        "ordre2"
+      ]
+    },
+    {
+      "id": "aj-rectangles",
+      "titre": "Rectangles (point milieu) : une valeur approchée de $\\pi$",
+      "niveau": 1,
+      "provenance": {
+        "type": "ajoute"
+      },
+      "enonce": "On sait que $\\displaystyle\\int_0^1 \\frac{1}{1 + x^2}\\,dx = \\arctan 1 = \\frac{\\pi}{4}$.\n\nOn approche cette intégrale par la méthode des rectangles (point milieu) avec $n = 4$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Valeur approchée $J$ (au moins 4 décimales).",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 0.7867,
+            "tolerance": 0.0002
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "rectangles(1/(1 + x^2), x, 0, 1, 4)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Valeur approchée de $\\pi$ qu'on en déduit ($4J$).",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 3.1468,
+            "tolerance": 0.0008
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "4*rectangles(1/(1 + x^2), x, 0, 1, 4)",
+            "tolerance": 0.0008
+          }
+        },
+        {
+          "id": "c",
+          "enonce": "c) Majoration de l'erreur sur $J$, sachant que $M_2 = 2$.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": "1/192",
+            "tolerance": 0.00005
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "1^3/(24*4^2)*abs(at(D(D(1/(1 + x^2), x), x), x, 0))",
+            "tolerance": 0.00005
+          }
+        }
+      ],
+      "indices": [
+        "$h = \\frac{1}{4}$ : les milieux sont $\\frac{1}{8}, \\frac{3}{8}, \\frac{5}{8}, \\frac{7}{8}$.",
+        "$J = \\frac{1}{4}\\big(f(\\tfrac{1}{8}) + f(\\tfrac{3}{8}) + f(\\tfrac{5}{8}) + f(\\tfrac{7}{8})\\big)$.",
+        "Majoration : $\\frac{(b-a)^3}{24\\,n^2}\\,M_2$."
+      ],
+      "corrige": "**a)** $h = \\dfrac{1}{4}$, milieux $\\alpha_i = \\dfrac{1}{8}, \\dfrac{3}{8}, \\dfrac{5}{8}, \\dfrac{7}{8}$ :\n\n| $\\alpha_i$ | 0,125 | 0,375 | 0,625 | 0,875 |\n|---|---|---|---|---|\n| $f(\\alpha_i) = \\frac{1}{1 + \\alpha_i^2}$ | 0,984615 | 0,876712 | 0,719101 | 0,566372 |\n\n$$\nJ = \\frac{1}{4}\\,(0{,}984615 + 0{,}876712 + 0{,}719101 + 0{,}566372) = \\frac{3{,}146800}{4} \\approx 0{,}7867\n$$\n\n**b)** $\\pi = 4 \\times \\dfrac{\\pi}{4} \\approx 4J \\approx 3{,}1468$ (le vrai $\\pi$ vaut $3{,}1416$).\n\n**c)** $f''(x) = \\dfrac{6x^2 - 2}{(1 + x^2)^3}$, dont la plus grande valeur absolue sur $[0, 1]$ est $|f''(0)| = 2$. Donc\n\n$$\n|I - J| \\leq \\frac{1^3}{24 \\times 4^2} \\times 2 = \\frac{1}{192} \\approx 0{,}0052\n$$\n\nL'erreur réelle est $0{,}7867 - 0{,}7854 \\approx 0{,}0013$.",
+      "tags": [
+        "rectangles",
+        "erreur"
+      ]
+    },
+    {
+      "id": "aj-trapezes-simpson",
+      "titre": "Trapèzes ou Simpson : $\\int_0^4 (x^3 - 2x)\\,dx$",
+      "niveau": 1,
+      "provenance": {
+        "type": "ajoute"
+      },
+      "enonce": "On considère $I = \\displaystyle\\int_0^4 (x^3 - 2x)\\,dx$. On prend $n = 2$ sous-intervalles.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Valeur donnée par la méthode des trapèzes.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 64
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "trapezes(x^3 - 2*x, x, 0, 4, 2)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Valeur donnée par la méthode de Simpson.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 48
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "simpson(x^3 - 2*x, x, 0, 4, 2)"
+          }
+        },
+        {
+          "id": "c",
+          "enonce": "c) Valeur exacte de $I$.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": 48
+          },
+          "verif": {
+            "type": "analyse",
+            "valeur": "I(x^3 - 2*x, x, 0, 4)"
+          }
+        }
+      ],
+      "indices": [
+        "$h = 2$ : les points sont $0$, $2$, $4$. Calcule $f(0)$, $f(2)$, $f(4)$.",
+        "Trapèzes : $\\frac{h}{2}\\big(f(0) + f(4) + 2f(2)\\big)$ ; Simpson : $\\frac{h}{3}\\big(f(0) + 4f(2) + f(4)\\big)$.",
+        "Une primitive de $x^3 - 2x$ est $\\frac{x^4}{4} - x^2$."
+      ],
+      "corrige": "$h = 2$ et $f(0) = 0$, $f(2) = 8 - 4 = 4$, $f(4) = 64 - 8 = 56$.\n\n**a)** Trapèzes : $\\dfrac{2}{2}\\big(0 + 56 + 2 \\times 4\\big) = 64$.\n\n**b)** Simpson : $\\dfrac{2}{3}\\big(0 + 4 \\times 4 + 56\\big) = \\dfrac{2}{3} \\times 72 = 48$.\n\n**c)** $I = \\left[\\dfrac{x^4}{4} - x^2\\right]_0^4 = 64 - 16 = 48$.\n\nSimpson tombe **juste** : $f$ est un polynôme de degré 3, donc $f^{(4)} = 0$ et $M_4 = 0$. Les trapèzes se trompent de $16$ ; la majoration du cours donne $\\dfrac{4^3}{12 \\times 2^2} \\times M_2 = \\dfrac{64}{48} \\times 24 = 32$ (avec $f''(x) = 6x$, $M_2 = 24$) : l'erreur réelle est bien en dessous.",
+      "tags": [
+        "trapezes",
+        "simpson"
+      ]
+    }
+  ]
+}

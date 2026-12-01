@@ -1,0 +1,279 @@
+{
+  "exercices": [
+    {
+      "id": "ws-ex1",
+      "titre": "$y' + y = x^2$ avec $y(0) = 1$",
+      "niveau": 1,
+      "provenance": { "type": "prof", "source": "Workshop Équations différentielles – Ex. 1", "corrigeFourni": true },
+      "enonce": "Résoudre $y'(x) + y(x) = x^2$, puis déterminer la solution $y$ qui vérifie $y(0) = 1$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Solution particulière, de la forme $y_1 = ax^2 + bx + c$.",
+          "reponse": { "type": "expression", "attendus": ["x^2 - 2*x + 2"], "noms": ["y_1(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(R, x) + R - x^2"] }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Solution vérifiant $y(0) = 1$.",
+          "reponse": { "type": "expression", "attendus": ["-exp(-x) + x^2 - 2*x + 2"], "noms": ["y(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(R, x) + R - x^2", "at(R, x, 0) - 1"] }
+        }
+      ],
+      "indices": [
+        "Homogène : $r + 1 = 0$, donc $y_0 = K\\,e^{-x}$.",
+        "Avec $y_1 = ax^2 + bx + c$ : $y_1' = 2ax + b$. Remplace et identifie les coefficients de $x^2$, $x$ et la constante.",
+        "Applique $y(0) = 1$ à la solution complète $y = K\\,e^{-x} + y_1$."
+      ],
+      "corrige": "**a) Homogène** $y' + y = 0$ : $r + 1 = 0$, $r = -1$, donc $y_0 = K\\,e^{-x}$.\n\n**Particulière** $y_1 = ax^2 + bx + c$, $y_1' = 2ax + b$ :\n\n$$\ny_1' + y_1 = ax^2 + (2a + b)x + (b + c) = x^2 \\iff \\begin{cases} a = 1 \\\\ 2a + b = 0 \\\\ b + c = 0 \\end{cases} \\iff a = 1,\\ b = -2,\\ c = 2\n$$\n\n$y_1(x) = x^2 - 2x + 2$.\n\n**Générale :** $y(x) = K\\,e^{-x} + x^2 - 2x + 2$.\n\n**b)** $y(0) = 1 \\iff K + 2 = 1 \\iff K = -1$, donc\n\n$$\ny(x) = -e^{-x} + x^2 - 2x + 2\n$$",
+      "tags": ["ordre1"]
+    },
+    {
+      "id": "ws-ex2",
+      "titre": "$y' = 1 - e^{-x}$ passant par $(0 ; 2)$",
+      "niveau": 1,
+      "provenance": { "type": "prof", "source": "Workshop Équations différentielles – Ex. 2", "corrigeFourni": true },
+      "enonce": "Résoudre $y'(x) = 1 - e^{-x}$ et déterminer la solution dont la courbe passe par le point $(0 ; 2)$.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "expression", "attendus": ["exp(-x) + x + 1"], "noms": ["y(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(R, x) - (1 - exp(-x))", "at(R, x, 0) - 2"] }
+        }
+      ],
+      "indices": [
+        "Ici, pas de $y$ dans l'équation : on intègre directement $y'$.",
+        "Une primitive de $-e^{-x}$ est $e^{-x}$.",
+        "« Passe par $(0 ; 2)$ » veut dire $y(0) = 2$."
+      ],
+      "corrige": "On intègre directement : $y(x) = x + e^{-x} + C$ (car $(e^{-x})' = -e^{-x}$).\n\n$y(0) = 2 \\iff 0 + 1 + C = 2 \\iff C = 1$.\n\n$$\ny(x) = e^{-x} + x + 1\n$$",
+      "tags": ["ordre1"]
+    },
+    {
+      "id": "ws-ex3",
+      "titre": "$y' - 2y = 4\\sin(2x)$ avec $y(0) = 0$",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Équations différentielles – Ex. 3", "corrigeFourni": true },
+      "enonce": "Résoudre $y'(x) - 2y(x) = 4\\sin(2x)$, puis déterminer la solution qui vérifie $y(0) = 0$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Solution particulière, de la forme $y_1 = A\\cos(2x) + B\\sin(2x)$.",
+          "reponse": { "type": "expression", "attendus": ["-cos(2*x) - sin(2*x)"], "noms": ["y_1(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(R, x) - 2*R - 4*sin(2*x)"] }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Solution vérifiant $y(0) = 0$.",
+          "reponse": { "type": "expression", "attendus": ["exp(2*x) - cos(2*x) - sin(2*x)"], "noms": ["y(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(R, x) - 2*R - 4*sin(2*x)", "at(R, x, 0)"] }
+        }
+      ],
+      "indices": [
+        "Homogène : $r - 2 = 0$, $y_0 = K\\,e^{2x}$.",
+        "$y_1' = -2A\\sin(2x) + 2B\\cos(2x)$. Identifie les coefficients de $\\cos(2x)$ et de $\\sin(2x)$.",
+        "$\\cos(0) = 1$ et $\\sin(0) = 0$."
+      ],
+      "corrige": "**Homogène :** $r - 2 = 0$, $r = 2$, $y_0 = K\\,e^{2x}$.\n\n**Particulière :** $y_1 = A\\cos(2x) + B\\sin(2x)$, $y_1' = -2A\\sin(2x) + 2B\\cos(2x)$.\n\n$$\ny_1' - 2y_1 = (2B - 2A)\\cos(2x) + (-2A - 2B)\\sin(2x) = 4\\sin(2x) \\iff \\begin{cases} 2B - 2A = 0 \\\\ -2A - 2B = 4 \\end{cases} \\iff A = B = -1\n$$\n\n$y_1(x) = -\\cos(2x) - \\sin(2x)$.\n\n**Générale :** $y(x) = K\\,e^{2x} - \\cos(2x) - \\sin(2x)$.\n\n**Condition :** $y(0) = K - 1 = 0 \\iff K = 1$ :\n\n$$\ny(x) = e^{2x} - \\cos(2x) - \\sin(2x)\n$$",
+      "tags": ["ordre1", "trigo"]
+    },
+    {
+      "id": "ws-ex4",
+      "titre": "$y'' - 4y' = 4$ avec $y(0) = 1$, $y'(0) = 0$",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Équations différentielles – Ex. 4", "corrigeFourni": true },
+      "enonce": "Résoudre $y''(x) - 4y'(x) = 4$, puis déterminer la solution qui vérifie $y(0) = 1$ et $y'(0) = 0$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Solution particulière, de la forme $y_1 = Cx$.",
+          "reponse": { "type": "expression", "attendus": ["-x"], "noms": ["y_1(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(D(R, x), x) - 4*D(R, x) - 4"], "tolerance": 1e-5 }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Solution vérifiant les conditions initiales.",
+          "reponse": { "type": "expression", "attendus": ["3/4 + exp(4*x)/4 - x"], "noms": ["y(x)"], "variables": ["x"], "domaine": { "x": [-1, 1] } },
+          "verif": { "type": "analyse", "variables": { "x": [-1, 1] }, "zeros": ["D(D(R, x), x) - 4*D(R, x) - 4", "at(R, x, 0) - 1", "at(D(R, x), x, 0)"], "tolerance": 1e-4 }
+        }
+      ],
+      "indices": [
+        "$r^2 - 4r = r(r - 4) = 0$ : racines $0$ et $4$.",
+        "Le second membre est une constante (degré 0), mais $c = 0$ : on multiplie par $x$, d'où $y_1 = Cx$.",
+        "$y = A + B\\,e^{4x} - x$ : écris $y(0)$ et $y'(0)$."
+      ],
+      "corrige": "**Homogène :** $r^2 - 4r = r(r - 4) = 0$, racines $r_1 = 0$, $r_2 = 4$ : $y_0 = A + B\\,e^{4x}$.\n\n**Particulière :** le second membre est un polynôme de degré 0, $b = -4 \\neq 0$ mais $c = 0$ : $y_1 = Cx$, $y_1' = C$, $y_1'' = 0$.\n$0 - 4C = 4 \\iff C = -1$ : $y_1(x) = -x$.\n\n**Générale :** $y(x) = A + B\\,e^{4x} - x$.\n\n**Conditions :** $y(0) = A + B = 1$ ; $y'(x) = 4B\\,e^{4x} - 1$, donc $y'(0) = 4B - 1 = 0$, $B = \\frac{1}{4}$ et $A = \\frac{3}{4}$.\n\n$$\ny(x) = \\frac{3}{4} + \\frac{1}{4}e^{4x} - x\n$$",
+      "tags": ["ordre2"]
+    },
+    {
+      "id": "ws-ex5",
+      "titre": "$y'' - 4y' + 4y = e^{2x}$ (racine double)",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Équations différentielles – Ex. 5", "corrigeFourni": true },
+      "enonce": "Résoudre $y''(x) - 4y'(x) + 4y(x) = e^{2x}$.\n\n(Le support écrit « $4y''x)$ » au milieu : il faut lire $4y'(x)$.)",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Solution particulière, de la forme $y_1 = Cx^2e^{2x}$.",
+          "reponse": { "type": "expression", "attendus": ["x^2*exp(2*x)/2"], "noms": ["y_1(x)"], "variables": ["x"], "domaine": { "x": [-1, 1] } },
+          "verif": { "type": "analyse", "variables": { "x": [-1, 1] }, "zeros": ["D(D(R, x), x) - 4*D(R, x) + 4*R - exp(2*x)"], "tolerance": 1e-5 }
+        },
+        { "id": "b", "enonce": "b) Solution générale.", "reponse": { "type": "redige" } }
+      ],
+      "indices": [
+        "$r^2 - 4r + 4 = (r - 2)^2$ : racine **double** $r = 2$.",
+        "$\\lambda = 2$ est racine double : on multiplie par $x^2$.",
+        "$y_1' = (2Cx + 2Cx^2)e^{2x}$ et $y_1'' = (2C + 8Cx + 4Cx^2)e^{2x}$."
+      ],
+      "corrige": "**Homogène :** $r^2 - 4r + 4 = (r - 2)^2 = 0$, racine double $r = 2$ : $y_0 = (Ax + B)\\,e^{2x}$.\n\n**Particulière :** le second membre est $P_0(x)\\,e^{\\lambda x}$ avec $P_0 = 1$ et $\\lambda = 2$ = racine double : $y_1 = Cx^2e^{2x}$.\n\n$$\ny_1' = (2Cx + 2Cx^2)\\,e^{2x} \\qquad y_1'' = (2C + 8Cx + 4Cx^2)\\,e^{2x}\n$$\n\nEn remplaçant (et en divisant par $e^{2x}$) : $(2C + 8Cx + 4Cx^2) - 4(2Cx + 2Cx^2) + 4Cx^2 = 2C = 1$, donc $C = \\frac{1}{2}$ et $y_1 = \\frac{1}{2}x^2e^{2x}$.\n\n**Solution générale :**\n\n$$\ny(x) = \\left(\\frac{1}{2}x^2 + Ax + B\\right)e^{2x}, \\qquad A, B \\in \\mathbb{R}\n$$",
+      "tags": ["ordre2", "racine-double"]
+    },
+    {
+      "id": "ws-ex6",
+      "titre": "$y'' + y = \\cos x$ (résonance)",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Workshop Équations différentielles – Ex. 6", "corrigeFourni": true },
+      "enonce": "Résoudre $y''(x) + y(x) = \\cos(x)$, puis déterminer la solution qui vérifie $y(0) = 1$ et $y'(0) = 0$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Solution particulière, de la forme $y_1 = x\\big(C\\cos x + D\\sin x\\big)$.",
+          "reponse": { "type": "expression", "attendus": ["x*sin(x)/2"], "noms": ["y_1(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(D(R, x), x) + R - cos(x)"], "tolerance": 1e-5 }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Solution vérifiant les conditions initiales.",
+          "reponse": { "type": "expression", "attendus": ["cos(x) + x*sin(x)/2"], "noms": ["y(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(D(R, x), x) + R - cos(x)", "at(R, x, 0) - 1", "at(D(R, x), x, 0)"], "tolerance": 1e-5 }
+        }
+      ],
+      "indices": [
+        "$r^2 + 1 = 0$ : $r = \\pm i$, donc $y_0 = A\\cos x + B\\sin x$.",
+        "$ip = i$ est racine : la forme $C\\cos x + D\\sin x$ ne marche pas, on multiplie par $x$.",
+        "En remplaçant, il reste $2D\\cos x - 2C\\sin x = \\cos x$."
+      ],
+      "corrige": "**Homogène :** $r^2 + 1 = 0 \\iff r = \\pm i$ ($\\alpha = 0$, $\\beta = 1$) : $y_0 = A\\cos x + B\\sin x$.\n\n**Particulière :** $ip = i$ est solution de l'équation caractéristique, donc $y_1 = x\\big[C\\cos x + D\\sin x\\big]$.\n\n$$\ny_1' = C(\\cos x - x\\sin x) + D(x\\cos x + \\sin x) \\qquad y_1'' = C(-2\\sin x - x\\cos x) + D(2\\cos x - x\\sin x)\n$$\n\n$y_1'' + y_1 = 2D\\cos x - 2C\\sin x = \\cos x$, donc $D = \\frac{1}{2}$ et $C = 0$ : $y_1 = \\frac{1}{2}x\\sin x$.\n\n**Générale :** $y(x) = A\\cos x + \\left(\\frac{1}{2}x + B\\right)\\sin x$.\n\n**Conditions :** $y(0) = A = 1$ ; $y'(x) = -A\\sin x + \\frac{1}{2}\\sin x + \\left(\\frac{1}{2}x + B\\right)\\cos x$, donc $y'(0) = B = 0$.\n\n$$\ny(x) = \\cos x + \\frac{1}{2}x\\sin x\n$$\n\n(Le terme $x\\sin x$ grandit sans limite : c'est la **résonance**, le danger des structures excitées à leur fréquence propre.)",
+      "tags": ["ordre2", "resonance"]
+    },
+    {
+      "id": "ws-ex7",
+      "titre": "$y'' + 2y' + y = x + 1$ avec conditions initiales",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Équations différentielles – Ex. 7", "corrigeFourni": true },
+      "enonce": "Résoudre $y''(x) + 2y'(x) + y(x) = x + 1$, puis déterminer la solution qui vérifie $y(0) = 1$ et $y'(0) = 0$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Solution particulière, de la forme $y_1 = Cx + D$.",
+          "reponse": { "type": "expression", "attendus": ["x - 1"], "noms": ["y_1(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(D(R, x), x) + 2*D(R, x) + R - (x + 1)"], "tolerance": 1e-5 }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Solution vérifiant les conditions initiales.",
+          "reponse": { "type": "expression", "attendus": ["(x + 2)*exp(-x) + x - 1"], "noms": ["y(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(D(R, x), x) + 2*D(R, x) + R - (x + 1)", "at(R, x, 0) - 1", "at(D(R, x), x, 0)"], "tolerance": 1e-5 }
+        }
+      ],
+      "indices": [
+        "$r^2 + 2r + 1 = (r + 1)^2$ : racine double $r = -1$.",
+        "$b \\neq 0$ et $c \\neq 0$ : $y_1 = Cx + D$ suffit.",
+        "$y'(x) = (-Ax + A - B)e^{-x} + 1$."
+      ],
+      "corrige": "**Homogène :** $r^2 + 2r + 1 = (r + 1)^2 = 0$, racine double $r = -1$ : $y_0 = (Ax + B)\\,e^{-x}$.\n\n**Particulière :** $b = 2 \\neq 0$ et $c = 1 \\neq 0$ : $y_1 = Cx + D$, $y_1' = C$, $y_1'' = 0$.\n$2C + Cx + D = x + 1 \\iff C = 1$ et $2C + D = 1$, donc $D = -1$ : $y_1 = x - 1$.\n\n**Générale :** $y(x) = (Ax + B)\\,e^{-x} + x - 1$.\n\n**Conditions :** $y(0) = B - 1 = 1 \\iff B = 2$ ; $y'(x) = (-Ax + A - B)\\,e^{-x} + 1$, donc $y'(0) = A - B + 1 = 0 \\iff A = 1$.\n\n$$\ny(x) = (x + 2)\\,e^{-x} + x - 1\n$$",
+      "tags": ["ordre2", "racine-double"]
+    },
+    {
+      "id": "aj-ordre1-resonance",
+      "titre": "$y' - 3y = e^{3x}$ avec $y(0) = 2$",
+      "niveau": 2,
+      "provenance": { "type": "ajoute" },
+      "enonce": "Résoudre $y' - 3y = e^{3x}$ et donner la solution qui vérifie $y(0) = 2$.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "expression", "attendus": ["(x + 2)*exp(3*x)"], "noms": ["y(x)"], "variables": ["x"], "domaine": { "x": [-1, 1] } },
+          "verif": { "type": "analyse", "variables": { "x": [-1, 1] }, "zeros": ["D(R, x) - 3*R - exp(3*x)", "at(R, x, 0) - 2"], "tolerance": 1e-5 }
+        }
+      ],
+      "indices": [
+        "Homogène : $r_0 = 3$, $y_0 = K\\,e^{3x}$.",
+        "Le second membre est $e^{3x}$ avec $\\lambda = 3 = r_0$ : cherche $y_1 = Cx\\,e^{3x}$.",
+        "$y_1' = C(1 + 3x)e^{3x}$."
+      ],
+      "corrige": "**Homogène :** $r - 3 = 0$, $y_0 = K\\,e^{3x}$.\n\n**Particulière :** $\\lambda = 3 = r_0$, donc on multiplie par $x$ : $y_1 = Cx\\,e^{3x}$, $y_1' = C(1 + 3x)\\,e^{3x}$.\n$y_1' - 3y_1 = C\\,e^{3x} = e^{3x}$, donc $C = 1$ et $y_1 = x\\,e^{3x}$.\n\n**Générale :** $y = (K + x)\\,e^{3x}$. **Condition :** $y(0) = K = 2$.\n\n$$\ny(x) = (x + 2)\\,e^{3x}\n$$",
+      "tags": ["ordre1"]
+    },
+    {
+      "id": "aj-lagrange",
+      "titre": "Variation de la constante : $y' + y = \\frac{e^{-x}}{1 + x^2}$",
+      "niveau": 3,
+      "provenance": { "type": "ajoute" },
+      "enonce": "Résoudre par la méthode de Lagrange $y' + y = \\dfrac{e^{-x}}{1 + x^2}$, puis donner la solution qui vérifie $y(0) = 0$.\n\n(Rappel : une primitive de $\\frac{1}{1 + x^2}$ est $\\arctan x$ ; tape `arctan(x)`.)",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "expression", "attendus": ["arctan(x)*exp(-x)"], "noms": ["y(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(R, x) + R - exp(-x)/(1 + x^2)", "at(R, x, 0)"] }
+        }
+      ],
+      "indices": [
+        "Homogène : $y_0 = K\\,e^{-x}$. Cherche $y = K(x)\\,e^{-x}$.",
+        "En remplaçant, les termes en $K(x)$ s'éliminent : $K'(x)\\,e^{-x} = \\frac{e^{-x}}{1 + x^2}$.",
+        "$K'(x) = \\frac{1}{1 + x^2}$ donne $K(x) = \\arctan x + C$."
+      ],
+      "corrige": "**Homogène :** $y_0 = K\\,e^{-x}$.\n\n**Lagrange :** $y = K(x)\\,e^{-x}$, $y' = K'(x)\\,e^{-x} - K(x)\\,e^{-x}$. En remplaçant :\n\n$$\nK'(x)\\,e^{-x} - K(x)\\,e^{-x} + K(x)\\,e^{-x} = \\frac{e^{-x}}{1 + x^2} \\iff K'(x) = \\frac{1}{1 + x^2} \\iff K(x) = \\arctan x + C\n$$\n\n**Générale :** $y(x) = (\\arctan x + C)\\,e^{-x}$. **Condition :** $y(0) = C = 0$.\n\n$$\ny(x) = \\arctan(x)\\,e^{-x}\n$$\n\nIci, deviner une forme de $y_1$ aurait été très difficile : c'est exactement le cas où Lagrange est utile.",
+      "tags": ["ordre1", "lagrange"]
+    },
+    {
+      "id": "aj-ressort",
+      "titre": "Oscillations d'une masse au bout d'un ressort",
+      "niveau": 2,
+      "provenance": { "type": "ajoute" },
+      "enonce": "Une masse $m = 2$ kg est suspendue à un ressort de raideur $k = 8$ N/m. Son élongation $x(t)$ (en m) vérifie $m\\,x''(t) + k\\,x(t) = 0$. À $t = 0$, on la lâche sans vitesse depuis $x(0) = 0{,}1$ m.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Donner $x(t)$.",
+          "reponse": { "type": "expression", "attendus": ["0.1*cos(2*t)"], "noms": ["x(t)"], "variables": ["t"] },
+          "verif": { "type": "analyse", "variables": { "t": [0, 5] }, "zeros": ["2*D(D(R, t), t) + 8*R", "at(R, t, 0) - 0.1", "at(D(R, t), t, 0)"], "tolerance": 1e-6 }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Période des oscillations (en secondes).",
+          "reponse": { "type": "numerique", "expr": "pi", "unite": "s" },
+          "verif": { "type": "analyse", "valeur": "2*pi/sqrt(8/2)" }
+        }
+      ],
+      "indices": [
+        "Divise par $m$ : $x'' + 4x = 0$. Équation caractéristique $r^2 + 4 = 0$.",
+        "$r = \\pm 2i$ donne $x(t) = A\\cos(2t) + B\\sin(2t)$.",
+        "La période d'un $\\cos(\\omega t)$ est $T = \\frac{2\\pi}{\\omega}$."
+      ],
+      "corrige": "**a)** $2x'' + 8x = 0 \\iff x'' + 4x = 0$. Équation caractéristique $r^2 + 4 = 0$, $r = \\pm 2i$ ($\\alpha = 0$, $\\beta = 2$) :\n\n$$\nx(t) = A\\cos(2t) + B\\sin(2t)\n$$\n\n$x(0) = A = 0{,}1$ ; $x'(t) = -2A\\sin(2t) + 2B\\cos(2t)$, donc $x'(0) = 2B = 0$, $B = 0$.\n\n$$\nx(t) = 0{,}1\\cos(2t)\n$$\n\n**b)** La pulsation est $\\omega = 2$ rad/s (c'est $\\sqrt{k/m}$), donc la période vaut $T = \\dfrac{2\\pi}{\\omega} = \\pi \\approx 3{,}14$ s.",
+      "tags": ["ordre2", "physique"]
+    },
+    {
+      "id": "aj-complexe",
+      "titre": "$y'' + 2y' + 5y = 0$ avec $y(0) = 1$, $y'(0) = 1$",
+      "niveau": 2,
+      "provenance": { "type": "ajoute" },
+      "enonce": "Résoudre $y'' + 2y' + 5y = 0$ avec $y(0) = 1$ et $y'(0) = 1$.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "expression", "attendus": ["exp(-x)*(cos(2*x) + sin(2*x))"], "noms": ["y(x)"], "variables": ["x"] },
+          "verif": { "type": "analyse", "variables": { "x": [-2, 2] }, "zeros": ["D(D(R, x), x) + 2*D(R, x) + 5*R", "at(R, x, 0) - 1", "at(D(R, x), x, 0) - 1"], "tolerance": 1e-5 }
+        }
+      ],
+      "indices": [
+        "$\\Delta = 4 - 20 = -16 < 0$ : racines complexes $-1 \\pm 2i$.",
+        "$y = e^{-x}\\big(A\\cos(2x) + B\\sin(2x)\\big)$.",
+        "$y'(0) = -A + 2B$."
+      ],
+      "corrige": "$r^2 + 2r + 5 = 0$ : $\\Delta = -16$, $r = \\frac{-2 \\pm 4i}{2} = -1 \\pm 2i$ ($\\alpha = -1$, $\\beta = 2$) :\n\n$$\ny(x) = e^{-x}\\big(A\\cos(2x) + B\\sin(2x)\\big)\n$$\n\n$y(0) = A = 1$. En dérivant (produit) : $y'(x) = e^{-x}\\big[(-A + 2B)\\cos(2x) + (-B - 2A)\\sin(2x)\\big]$, donc $y'(0) = -A + 2B = 1$, $B = 1$.\n\n$$\ny(x) = e^{-x}\\big(\\cos(2x) + \\sin(2x)\\big)\n$$\n\n(Une oscillation qui s'amortit : c'est le comportement d'un système avec frottement.)",
+      "tags": ["ordre2"]
+    }
+  ]
+}

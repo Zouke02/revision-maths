@@ -1,0 +1,13 @@
+node_modules
+dist
+*.local
+.vite
+coverage
+tsconfig.tsbuildinfo
+
+# Documents du prof : gardés sur l'ordinateur, jamais publiés
+sources/
+a-integrer/
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json

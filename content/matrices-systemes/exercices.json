@@ -1,0 +1,2073 @@
+{
+  "exercices": [
+    {
+      "id": "d30-systeme-1",
+      "titre": "Système 3×3 n°1 (diapo « Exercices »)",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Matrices SAM – diapo 30, système 1 (réponse donnée)",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre le système :\n$$\n\\begin{cases} x + y + 2z = 3 \\\\ x + 2y + z = 1 \\\\ 2x + y + z = 0 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "q1",
+          "enonce": "Donner la solution $(x ; y ; z)$.",
+          "reponse": {
+            "type": "vecteur",
+            "noms": [
+              "x",
+              "y",
+              "z"
+            ],
+            "valeurs": [
+              "-1",
+              "0",
+              "2"
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ],
+              "B": [
+                [
+                  3
+                ],
+                [
+                  1
+                ],
+                [
+                  0
+                ]
+              ]
+            },
+            "expr": "solve(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Méthode conseillée : le **pivot de Gauss**. Écris la matrice augmentée $(A \\mid B)$.",
+        "Fais apparaître des zéros sous le 1er coefficient avec $L_2 \\leftarrow L_2 - k\\,L_1$ et $L_3 \\leftarrow L_3 - k\\,L_1$.",
+        "Quand le système est triangulaire, trouve $z$ avec la dernière ligne, puis remonte."
+      ],
+      "corrige": "**Méthode : pivot de Gauss.**\n\n**Matrice augmentée** (coefficients | second membre) :\n\n\n$$\n\\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 3 \\\\ 1 & 2 & 1 & 1 \\\\ 2 & 1 & 1 & 0 \\end{array}\\right)\n$$\n\n\n**Étape 1 — zéros dans la 1re colonne** (pivot $1$) : $L_2 \\leftarrow L_2 - L_1$ et $L_3 \\leftarrow L_3 - 2L_1$.\n\n\n$$\n\\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 3 \\\\ 0 & 1 & -1 & -2 \\\\ 0 & -1 & -3 & -6 \\end{array}\\right)\n$$\n\n\n**Étape 2 — zéro sous le 2e pivot** ($1$) : $L_3 \\leftarrow L_3 + L_2$.\n\n\n$$\n\\left(\\begin{array}{ccc|c} 1 & 1 & 2 & 3 \\\\ 0 & 1 & -1 & -2 \\\\ 0 & 0 & -4 & -8 \\end{array}\\right)\n$$\n\n\n**Étape 3 — on remonte** (de la dernière ligne vers la première) :\n\n\n$$\n\\begin{aligned} &-4z = -8 \\;\\Rightarrow\\; z = 2 \\\\ &y + (-1) \\times 2 = -2 \\;\\Rightarrow\\; y = 0 \\\\ &x + 1 \\times 0 + 2 \\times 2 = 3 \\;\\Rightarrow\\; x = -1 \\end{aligned}\n$$\n\n\n\n$$\nS = \\{(-1 \\,;\\, 0 \\,;\\, 2)\\}\n$$\n\n\nOn retrouve la réponse donnée sur la diapo : $(-1 ; 0 ; 2)$. ✔",
+      "tags": [
+        "systeme",
+        "gauss"
+      ]
+    },
+    {
+      "id": "d30-systeme-2",
+      "titre": "Système 3×3 n°2 (diapo « Exercices »)",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Matrices SAM – diapo 30, système 2 (réponse donnée)",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre le système :\n$$\n\\begin{cases} x + 2z = 1 \\\\ -y + z = 2 \\\\ x - 2y = 1 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "q1",
+          "enonce": "Donner la solution $(x ; y ; z)$.",
+          "reponse": {
+            "type": "vecteur",
+            "noms": [
+              "x",
+              "y",
+              "z"
+            ],
+            "valeurs": [
+              "-1",
+              "-1",
+              "1"
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  0
+                ]
+              ],
+              "B": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  1
+                ]
+              ]
+            },
+            "expr": "solve(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Méthode conseillée : le **pivot de Gauss**. Écris la matrice augmentée $(A \\mid B)$.",
+        "Fais apparaître des zéros sous le 1er coefficient avec $L_2 \\leftarrow L_2 - k\\,L_1$ et $L_3 \\leftarrow L_3 - k\\,L_1$.",
+        "Quand le système est triangulaire, trouve $z$ avec la dernière ligne, puis remonte."
+      ],
+      "corrige": "**Méthode : pivot de Gauss.**\n\n**Matrice augmentée** (coefficients | second membre) :\n\n\n$$\n\\left(\\begin{array}{ccc|c} 1 & 0 & 2 & 1 \\\\ 0 & -1 & 1 & 2 \\\\ 1 & -2 & 0 & 1 \\end{array}\\right)\n$$\n\n\n**Étape 1 — zéros dans la 1re colonne** (pivot $1$) : $L_2\\ \\text{inchangée}$ et $L_3 \\leftarrow L_3 - L_1$.\n\n\n$$\n\\left(\\begin{array}{ccc|c} 1 & 0 & 2 & 1 \\\\ 0 & -1 & 1 & 2 \\\\ 0 & -2 & -2 & 0 \\end{array}\\right)\n$$\n\n\n**Étape 2 — zéro sous le 2e pivot** ($-1$) : $L_3 \\leftarrow L_3 - 2L_2$.\n\n\n$$\n\\left(\\begin{array}{ccc|c} 1 & 0 & 2 & 1 \\\\ 0 & -1 & 1 & 2 \\\\ 0 & 0 & -4 & -4 \\end{array}\\right)\n$$\n\n\n**Étape 3 — on remonte** (de la dernière ligne vers la première) :\n\n\n$$\n\\begin{aligned} &-4z = -4 \\;\\Rightarrow\\; z = 1 \\\\ &-y + 1 \\times 1 = 2 \\;\\Rightarrow\\; -y = 1 \\;\\Rightarrow\\; y = -1 \\\\ &x + 2 \\times 1 = 1 \\;\\Rightarrow\\; x = -1 \\end{aligned}\n$$\n\n\n\n$$\nS = \\{(-1 \\,;\\, -1 \\,;\\, 1)\\}\n$$\n\n\nOn retrouve la réponse donnée sur la diapo : $(-1 ; -1 ; 1)$. ✔",
+      "tags": [
+        "systeme",
+        "gauss"
+      ]
+    },
+    {
+      "id": "d30-systeme-3",
+      "titre": "Système 3×3 n°3 (diapo « Exercices »)",
+      "niveau": 3,
+      "provenance": {
+        "type": "prof",
+        "source": "Matrices SAM – diapo 30, système 3 (réponse donnée)",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre le système :\n$$\n\\begin{cases} x + 5y + 9z = 180 \\\\ 9x + 10y + 5z = 40 \\\\ 10x + 9y + z = -50 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "q1",
+          "enonce": "Donner la solution $(x ; y ; z)$.",
+          "reponse": {
+            "type": "vecteur",
+            "noms": [
+              "x",
+              "y",
+              "z"
+            ],
+            "valeurs": [
+              "10",
+              "-20",
+              "30"
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  5,
+                  9
+                ],
+                [
+                  9,
+                  10,
+                  5
+                ],
+                [
+                  10,
+                  9,
+                  1
+                ]
+              ],
+              "B": [
+                [
+                  180
+                ],
+                [
+                  40
+                ],
+                [
+                  -50
+                ]
+              ]
+            },
+            "expr": "solve(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Les nombres sont grands : la **méthode de Cramer** évite les fractions. Commence par $\\det(A)$ avec la règle de Sarrus.",
+        "Tu dois trouver $\\det(A) = -1$ : c’est très pratique, il suffira de changer le signe des $\\Delta$.",
+        "$\\Delta x$ : remplace la 1re colonne de $A$ par $\\begin{pmatrix} 180 \\\\ 40 \\\\ -50 \\end{pmatrix}$."
+      ],
+      "corrige": "**Méthode : Cramer.**\n\n**Forme matricielle.** Le système s’écrit $AX = B$ avec $A = \\begin{pmatrix} 1 & 5 & 9 \\\\ 9 & 10 & 5 \\\\ 10 & 9 & 1 \\end{pmatrix}$, $X = \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}$ et $B = \\begin{pmatrix} 180 \\\\ 40 \\\\ -50 \\end{pmatrix}$.\n\n**1. Déterminant de $A$.**\n\n\n$$\n\\begin{aligned} |A| &= 1 \\times 10 \\times 1 + 9 \\times 9 \\times 9 + 10 \\times 5 \\times 5 \\\\ &\\quad - 10 \\times 10 \\times 9 - 1 \\times 9 \\times 5 - 9 \\times 5 \\times 1 \\\\ &= 10 + 729 + 250 - 900 - 45 - 45 \\\\ &= -1 \\end{aligned}\n$$\n\n\n$|A| = -1 \\neq 0$ : c’est un **système de Cramer**, il a une solution unique.\n\n**2. Déterminants $\\Delta x$, $\\Delta y$, $\\Delta z$** : on remplace une colonne de $A$ par le second membre $B$.\n\n$\\Delta x = \\begin{vmatrix} 180 & 5 & 9 \\\\ 40 & 10 & 5 \\\\ -50 & 9 & 1 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta x &= 180 \\times 10 \\times 1 + 40 \\times 9 \\times 9 + (-50) \\times 5 \\times 5 \\\\ &\\quad - (-50) \\times 10 \\times 9 - 180 \\times 9 \\times 5 - 40 \\times 5 \\times 1 \\\\ &= 1800 + 3240 - 1250 + 4500 - 8100 - 200 \\\\ &= -10 \\end{aligned}\n$$\n\n\n$\\Delta y = \\begin{vmatrix} 1 & 180 & 9 \\\\ 9 & 40 & 5 \\\\ 10 & -50 & 1 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta y &= 1 \\times 40 \\times 1 + 9 \\times (-50) \\times 9 + 10 \\times 180 \\times 5 \\\\ &\\quad - 10 \\times 40 \\times 9 - 1 \\times (-50) \\times 5 - 9 \\times 180 \\times 1 \\\\ &= 40 - 4050 + 9000 - 3600 + 250 - 1620 \\\\ &= 20 \\end{aligned}\n$$\n\n\n$\\Delta z = \\begin{vmatrix} 1 & 5 & 180 \\\\ 9 & 10 & 40 \\\\ 10 & 9 & -50 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta z &= 1 \\times 10 \\times (-50) + 9 \\times 9 \\times 180 + 10 \\times 5 \\times 40 \\\\ &\\quad - 10 \\times 10 \\times 180 - 1 \\times 9 \\times 40 - 9 \\times 5 \\times (-50) \\\\ &= -500 + 14580 + 2000 - 18000 - 360 + 2250 \\\\ &= -30 \\end{aligned}\n$$\n\n\n**3. Solution** : on divise chaque $\\Delta$ par $|A|$.\n\n\n$$\nx = \\frac{\\Delta x}{|A|} = \\frac{-10}{-1} = 10 \\qquad y = \\frac{\\Delta y}{|A|} = \\frac{20}{-1} = -20 \\qquad z = \\frac{\\Delta z}{|A|} = \\frac{-30}{-1} = 30\n$$\n\n\n**Vérification** dans la 1re équation : $(10) + 5(-20) + 9(30) = 180$. ✔\n\nOn retrouve la réponse donnée sur la diapo : $(10 ; -20 ; 30)$. ✔",
+      "tags": [
+        "systeme",
+        "cramer"
+      ]
+    },
+    {
+      "id": "ws-ex1",
+      "titre": "Calculer $2A - B$",
+      "niveau": 1,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Ex. 1",
+        "corrigeFourni": false
+      },
+      "enonce": "Calculer $2A - B$ avec $A = \\begin{pmatrix} 2 & -1 & 3 \\\\ -3 & 2 & 4 \\end{pmatrix}$ et $B = \\begin{pmatrix} 0 & 1 & 5 \\\\ 4 & 2 & 1 \\end{pmatrix}$.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "4",
+                "-3",
+                "1"
+              ],
+              [
+                "-10",
+                "2",
+                "7"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  2,
+                  -1,
+                  3
+                ],
+                [
+                  -3,
+                  2,
+                  4
+                ]
+              ],
+              "B": [
+                [
+                  0,
+                  1,
+                  5
+                ],
+                [
+                  4,
+                  2,
+                  1
+                ]
+              ]
+            },
+            "expr": "2A - B"
+          }
+        }
+      ],
+      "indices": [
+        "Commence par $2A$ : on multiplie **chaque** coefficient de $A$ par 2.",
+        "Puis on soustrait les coefficients de $B$ **situés à la même place**. Le résultat est une matrice $2 \\times 3$."
+      ],
+      "corrige": "**Étape 1 — multiplier $A$ par 2** (chaque coefficient) :\n\n\n$$\n2A = \\begin{pmatrix} 4 & -2 & 6 \\\\ -6 & 4 & 8 \\end{pmatrix}\n$$\n\n\n**Étape 2 — soustraire $B$ place par place.** Par exemple en haut à gauche : $4 - 0 = 4$ ; à côté : $-2 - 1 = -3$.\n\n\n$$\n2A - B = \\begin{pmatrix} 4 - 0 & -2 - 1 & 6 - 5 \\\\ -6 - 4 & 4 - 2 & 8 - 1 \\end{pmatrix} = \\begin{pmatrix} 4 & -3 & 1 \\\\ -10 & 2 & 7 \\end{pmatrix}\n$$\n",
+      "tags": [
+        "calcul"
+      ]
+    },
+    {
+      "id": "ws-ex2",
+      "titre": "Quatre produits matriciels",
+      "niveau": 1,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Ex. 2",
+        "corrigeFourni": false
+      },
+      "enonce": "Calculer les produits matriciels suivants.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) $\\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix} \\times \\begin{pmatrix} 1 & -2 \\\\ 2 & 0 \\end{pmatrix}$",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "4",
+                "-4"
+              ],
+              [
+                "7",
+                "-2"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ]
+            },
+            "expr": "A*B"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) $\\begin{pmatrix} 3 & -4 \\end{pmatrix} \\times \\begin{pmatrix} 1 & -1 \\\\ -2 & 2 \\end{pmatrix}$",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "11",
+                "-11"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  3,
+                  -4
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  -2,
+                  2
+                ]
+              ]
+            },
+            "expr": "A*B"
+          }
+        },
+        {
+          "id": "c",
+          "enonce": "c) $\\begin{pmatrix} 1 & 2 \\\\ 5 & 4 \\\\ 0 & 1 \\end{pmatrix} \\times \\begin{pmatrix} 2 & 1 & 1 \\\\ 0 & 5 & 1 \\end{pmatrix}$",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "2",
+                "11",
+                "3"
+              ],
+              [
+                "10",
+                "25",
+                "9"
+              ],
+              [
+                "0",
+                "5",
+                "1"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "B": [
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  5,
+                  1
+                ]
+              ]
+            },
+            "expr": "A*B"
+          }
+        },
+        {
+          "id": "d",
+          "enonce": "d) $\\begin{pmatrix} 2 & 1 & 1 \\\\ 0 & 5 & 1 \\end{pmatrix} \\times \\begin{pmatrix} 1 & 2 \\\\ 5 & 4 \\\\ 0 & 1 \\end{pmatrix}$",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "7",
+                "9"
+              ],
+              [
+                "25",
+                "21"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  5,
+                  1
+                ]
+              ],
+              "B": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "expr": "A*B"
+          }
+        }
+      ],
+      "indices": [
+        "Avant de calculer, trouve la **taille** du résultat : $(n \\times p)(p \\times q) \\to n \\times q$.",
+        "Chaque coefficient = ligne de la 1re matrice « fois » colonne de la 2e (on multiplie terme à terme, puis on additionne).",
+        "Les produits c) et d) utilisent les mêmes matrices dans l’ordre inverse : compare les tailles des résultats !"
+      ],
+      "corrige": "**a)** Taille : $(2 \\times 2)(2 \\times 2)$ → résultat $2 \\times 2$.\n\n\n$$\n\\begin{aligned} c_{11} &= 2 \\times 1 + 1 \\times 2 = 2 + 2 = 4 \\\\ c_{12} &= 2 \\times (-2) + 1 \\times 0 = -4 + 0 = -4 \\\\ c_{21} &= 1 \\times 1 + 3 \\times 2 = 1 + 6 = 7 \\\\ c_{22} &= 1 \\times (-2) + 3 \\times 0 = -2 + 0 = -2 \\end{aligned}\n$$\n\n\n\n$$\n\\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix} \\times \\begin{pmatrix} 1 & -2 \\\\ 2 & 0 \\end{pmatrix} = \\begin{pmatrix} 4 & -4 \\\\ 7 & -2 \\end{pmatrix}\n$$\n\n\n**b)** Taille : $(1 \\times 2)(2 \\times 2)$ → résultat $1 \\times 2$.\n\n\n$$\n\\begin{aligned} c_{1} &= 3 \\times 1 + (-4) \\times (-2) = 3 + 8 = 11 \\\\ c_{2} &= 3 \\times (-1) + (-4) \\times 2 = -3 - 8 = -11 \\end{aligned}\n$$\n\n\n\n$$\n\\begin{pmatrix} 3 & -4 \\end{pmatrix} \\times \\begin{pmatrix} 1 & -1 \\\\ -2 & 2 \\end{pmatrix} = \\begin{pmatrix} 11 & -11 \\end{pmatrix}\n$$\n\n\n**c)** Taille : $(3 \\times 2)(2 \\times 3)$ → résultat $3 \\times 3$.\n\n\n$$\n\\begin{aligned} c_{11} &= 1 \\times 2 + 2 \\times 0 = 2 + 0 = 2 \\\\ c_{12} &= 1 \\times 1 + 2 \\times 5 = 1 + 10 = 11 \\\\ c_{13} &= 1 \\times 1 + 2 \\times 1 = 1 + 2 = 3 \\\\ c_{21} &= 5 \\times 2 + 4 \\times 0 = 10 + 0 = 10 \\\\ c_{22} &= 5 \\times 1 + 4 \\times 5 = 5 + 20 = 25 \\\\ c_{23} &= 5 \\times 1 + 4 \\times 1 = 5 + 4 = 9 \\\\ c_{31} &= 0 \\times 2 + 1 \\times 0 = 0 + 0 = 0 \\\\ c_{32} &= 0 \\times 1 + 1 \\times 5 = 0 + 5 = 5 \\\\ c_{33} &= 0 \\times 1 + 1 \\times 1 = 0 + 1 = 1 \\end{aligned}\n$$\n\n\n\n$$\n\\begin{pmatrix} 1 & 2 \\\\ 5 & 4 \\\\ 0 & 1 \\end{pmatrix} \\times \\begin{pmatrix} 2 & 1 & 1 \\\\ 0 & 5 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 11 & 3 \\\\ 10 & 25 & 9 \\\\ 0 & 5 & 1 \\end{pmatrix}\n$$\n\n\n**d)** Taille : $(2 \\times 3)(3 \\times 2)$ → résultat $2 \\times 2$.\n\n\n$$\n\\begin{aligned} c_{11} &= 2 \\times 1 + 1 \\times 5 + 1 \\times 0 = 2 + 5 + 0 = 7 \\\\ c_{12} &= 2 \\times 2 + 1 \\times 4 + 1 \\times 1 = 4 + 4 + 1 = 9 \\\\ c_{21} &= 0 \\times 1 + 5 \\times 5 + 1 \\times 0 = 0 + 25 + 0 = 25 \\\\ c_{22} &= 0 \\times 2 + 5 \\times 4 + 1 \\times 1 = 0 + 20 + 1 = 21 \\end{aligned}\n$$\n\n\n\n$$\n\\begin{pmatrix} 2 & 1 & 1 \\\\ 0 & 5 & 1 \\end{pmatrix} \\times \\begin{pmatrix} 1 & 2 \\\\ 5 & 4 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 7 & 9 \\\\ 25 & 21 \\end{pmatrix}\n$$\n\n\nRemarque : c) donne une matrice $3 \\times 3$ et d) une matrice $2 \\times 2$ avec les **mêmes** matrices. Encore une preuve que l’ordre compte.",
+      "tags": [
+        "calcul",
+        "produit"
+      ]
+    },
+    {
+      "id": "ws-ex3",
+      "titre": "Calculer $A^2 - 5A$",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Ex. 3",
+        "corrigeFourni": false
+      },
+      "enonce": "Soit $A = \\begin{pmatrix} 2 & 5 \\\\ 1 & 3 \\end{pmatrix}$. Calculer $A^2 - 5A$.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "-1",
+                "0"
+              ],
+              [
+                "0",
+                "-1"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  2,
+                  5
+                ],
+                [
+                  1,
+                  3
+                ]
+              ]
+            },
+            "expr": "A^2 - 5A"
+          }
+        }
+      ],
+      "indices": [
+        "$A^2$ veut dire $A \\times A$ (produit matriciel), **pas** le carré de chaque coefficient !",
+        "Calcule $A^2$, puis $5A$, puis soustrais place par place."
+      ],
+      "corrige": "**Étape 1 — $A^2 = A \\times A$** (ligne × colonne) :\n\n\n$$\n\\begin{aligned} c_{11} &= 2 \\times 2 + 5 \\times 1 = 4 + 5 = 9 \\\\ c_{12} &= 2 \\times 5 + 5 \\times 3 = 10 + 15 = 25 \\\\ c_{21} &= 1 \\times 2 + 3 \\times 1 = 2 + 3 = 5 \\\\ c_{22} &= 1 \\times 5 + 3 \\times 3 = 5 + 9 = 14 \\end{aligned}\n$$\n\n\n\n$$\nA^2 = \\begin{pmatrix} 9 & 25 \\\\ 5 & 14 \\end{pmatrix}\n$$\n\n\n**Étape 2 — $5A$** : $5A = \\begin{pmatrix} 10 & 25 \\\\ 5 & 15 \\end{pmatrix}$.\n\n**Étape 3 — soustraction place par place :**\n\n\n$$\nA^2 - 5A = \\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}\n$$\n\n\n:::complement[Pour aller plus loin]\n$A^2 - 5A = -I$ s’écrit $A(5I - A) = I$. Donc $A$ est inversible et $A^{-1} = 5I - A = \\begin{pmatrix} 3 & -5 \\\\ -1 & 2 \\end{pmatrix}$ (on le vérifie avec la formule 2×2 : $|A| = 6 - 5 = 1$).\n:::",
+      "tags": [
+        "calcul",
+        "produit"
+      ]
+    },
+    {
+      "id": "ws-ex4",
+      "titre": "Calculer $A^2 - 2A$",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Ex. 4",
+        "corrigeFourni": false
+      },
+      "enonce": "Soit $A = \\begin{pmatrix} 3 & 3 & 3 \\\\ 0 & 2 & 2 \\\\ 0 & 0 & 1 \\end{pmatrix}$. Calculer $A^2 - 2A$.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "3",
+                "9",
+                "12"
+              ],
+              [
+                "0",
+                "0",
+                "2"
+              ],
+              [
+                "0",
+                "0",
+                "-1"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  3,
+                  3,
+                  3
+                ],
+                [
+                  0,
+                  2,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "expr": "A^2 - 2A"
+          }
+        }
+      ],
+      "indices": [
+        "$A^2$ veut dire $A \\times A$ (produit matriciel), **pas** le carré de chaque coefficient !",
+        "Calcule $A^2$, puis $2A$, puis soustrais place par place."
+      ],
+      "corrige": "**Étape 1 — $A^2 = A \\times A$** (ligne × colonne) :\n\n\n$$\n\\begin{aligned} c_{11} &= 3 \\times 3 + 3 \\times 0 + 3 \\times 0 = 9 + 0 + 0 = 9 \\\\ c_{12} &= 3 \\times 3 + 3 \\times 2 + 3 \\times 0 = 9 + 6 + 0 = 15 \\\\ c_{13} &= 3 \\times 3 + 3 \\times 2 + 3 \\times 1 = 9 + 6 + 3 = 18 \\\\ c_{21} &= 0 \\times 3 + 2 \\times 0 + 2 \\times 0 = 0 + 0 + 0 = 0 \\\\ c_{22} &= 0 \\times 3 + 2 \\times 2 + 2 \\times 0 = 0 + 4 + 0 = 4 \\\\ c_{23} &= 0 \\times 3 + 2 \\times 2 + 2 \\times 1 = 0 + 4 + 2 = 6 \\\\ c_{31} &= 0 \\times 3 + 0 \\times 0 + 1 \\times 0 = 0 + 0 + 0 = 0 \\\\ c_{32} &= 0 \\times 3 + 0 \\times 2 + 1 \\times 0 = 0 + 0 + 0 = 0 \\\\ c_{33} &= 0 \\times 3 + 0 \\times 2 + 1 \\times 1 = 0 + 0 + 1 = 1 \\end{aligned}\n$$\n\n\n\n$$\nA^2 = \\begin{pmatrix} 9 & 15 & 18 \\\\ 0 & 4 & 6 \\\\ 0 & 0 & 1 \\end{pmatrix}\n$$\n\n\n**Étape 2 — $2A$** : $2A = \\begin{pmatrix} 6 & 6 & 6 \\\\ 0 & 4 & 4 \\\\ 0 & 0 & 2 \\end{pmatrix}$.\n\n**Étape 3 — soustraction place par place :**\n\n\n$$\nA^2 - 2A = \\begin{pmatrix} 3 & 9 & 12 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & -1 \\end{pmatrix}\n$$\n",
+      "tags": [
+        "calcul",
+        "produit"
+      ]
+    },
+    {
+      "id": "ws-ex5",
+      "titre": "Relation entre $M^3$ et $M$",
+      "niveau": 3,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Ex. 5",
+        "corrigeFourni": false
+      },
+      "enonce": "On considère la matrice $M = \\begin{pmatrix} 0 & \\gamma & -\\beta \\\\ -\\gamma & 0 & \\alpha \\\\ \\beta & -\\alpha & 0 \\end{pmatrix}$, où $\\alpha, \\beta, \\gamma \\in \\mathbb{R}$.\n\nÉtablir une relation simple entre $M^3$ et $M$.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": {
+            "type": "redige"
+          },
+          "verif": {
+            "type": "identite",
+            "donnees": {
+              "M": [
+                [
+                  0,
+                  "c",
+                  "-b"
+                ],
+                [
+                  "-c",
+                  0,
+                  "a"
+                ],
+                [
+                  "b",
+                  "-a",
+                  0
+                ]
+              ]
+            },
+            "parametres": [
+              "a",
+              "b",
+              "c"
+            ],
+            "expr": "M^3 + (a^2 + b^2 + c^2)*M"
+          }
+        }
+      ],
+      "indices": [
+        "Remarque que $M$ est **antisymétrique** : ${}^tM = -M$.",
+        "Calcule d’abord $M^2 = M \\times M$ (garde les lettres, ce sont des nombres comme les autres).",
+        "Puis calcule $M^3 = M^2 \\times M$ et compare chaque ligne avec celle de $M$. Pose $s = \\alpha^2 + \\beta^2 + \\gamma^2$."
+      ],
+      "corrige": "**Étape 1 — $M^2 = M \\times M$** (ligne × colonne). Par exemple, en haut à gauche : $0 \\times 0 + \\gamma \\times (-\\gamma) + (-\\beta) \\times \\beta = -(\\beta^2 + \\gamma^2)$. On trouve :\n\n\n$$\nM^2 = \\begin{pmatrix} -(\\beta^2+\\gamma^2) & \\alpha\\beta & \\alpha\\gamma \\\\ \\alpha\\beta & -(\\alpha^2+\\gamma^2) & \\beta\\gamma \\\\ \\alpha\\gamma & \\beta\\gamma & -(\\alpha^2+\\beta^2) \\end{pmatrix}\n$$\n\n\n**Étape 2 — $M^3 = M^2 \\times M$.** On pose $s = \\alpha^2 + \\beta^2 + \\gamma^2$. Ligne 1 de $M^2$ × les colonnes de $M$ :\n\n\n$$\n\\begin{aligned} &\\text{col. 1 : } -(\\beta^2+\\gamma^2) \\times 0 + \\alpha\\beta \\times (-\\gamma) + \\alpha\\gamma \\times \\beta = 0 \\\\ &\\text{col. 2 : } -(\\beta^2+\\gamma^2) \\times \\gamma + \\alpha\\beta \\times 0 + \\alpha\\gamma \\times (-\\alpha) = -\\gamma(\\alpha^2+\\beta^2+\\gamma^2) = -s\\gamma \\\\ &\\text{col. 3 : } -(\\beta^2+\\gamma^2) \\times (-\\beta) + \\alpha\\beta \\times \\alpha + \\alpha\\gamma \\times 0 = \\beta(\\alpha^2+\\beta^2+\\gamma^2) = s\\beta \\end{aligned}\n$$\n\n\nLa 1re ligne de $M^3$ est $(0 ;\\ -s\\gamma ;\\ s\\beta) = -s \\times (0 ;\\ \\gamma ;\\ -\\beta)$ : c’est $-s$ fois la 1re ligne de $M$. Les lignes 2 et 3 se calculent de la même façon et donnent aussi $-s$ fois les lignes de $M$.\n\n**Conclusion :**\n\n\n$$\nM^3 = -(\\alpha^2 + \\beta^2 + \\gamma^2)\\,M\n$$\n",
+      "tags": [
+        "calcul",
+        "produit"
+      ]
+    },
+    {
+      "id": "ws-ex6",
+      "titre": "Inverse d’une matrice 2×2",
+      "niveau": 1,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Ex. 6",
+        "corrigeFourni": false
+      },
+      "enonce": "Déterminer l’inverse de la matrice $A = \\begin{pmatrix} 2 & 1 \\\\ 4 & 3 \\end{pmatrix}$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Calculer $|A|$.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": "2"
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  4,
+                  3
+                ]
+              ]
+            },
+            "expr": "det(A)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Donner $A^{-1}$ (fractions acceptées, par ex. 3/2).",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "3/2",
+                "-1/2"
+              ],
+              [
+                "-2",
+                "1"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  4,
+                  3
+                ]
+              ]
+            },
+            "expr": "inv(A)"
+          }
+        }
+      ],
+      "indices": [
+        "$|A| = ad - bc$.",
+        "Formule : $A^{-1} = \\dfrac{1}{|A|}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$."
+      ],
+      "corrige": "**a)** $|A| = 2 \\times 3 - 1 \\times 4 = 6 - 4 = 2 \\neq 0$ : $A$ est inversible.\n\n**b)** On échange $a$ et $d$, on change le signe de $b$ et $c$, puis on divise par $|A| = 2$ :\n\n\n$$\nA^{-1} = \\frac{1}{2}\\begin{pmatrix} 3 & -1 \\\\ -4 & 2 \\end{pmatrix} = \\begin{pmatrix} \\frac{3}{2} & -\\frac{1}{2} \\\\ -2 & 1 \\end{pmatrix}\n$$\n\n\n**Vérification :** $A \\times A^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} = I$. ✔",
+      "tags": [
+        "inverse"
+      ]
+    },
+    {
+      "id": "ws-ex7",
+      "titre": "Inverse d’une matrice 3×3",
+      "niveau": 3,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Ex. 7",
+        "corrigeFourni": false
+      },
+      "enonce": "Soit la matrice $M = \\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ 1 & -3 & 3 \\end{pmatrix}$.\n\nMontrer que $|M| \\neq 0$ et déterminer $M^{-1}$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Calculer $|M|$.",
+          "reponse": {
+            "type": "numerique",
+            "valeur": "1"
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "M": [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  -3,
+                  3
+                ]
+              ]
+            },
+            "expr": "det(M)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Donner $M^{-1}$.",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "3",
+                "-3",
+                "1"
+              ],
+              [
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "M": [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  -3,
+                  3
+                ]
+              ]
+            },
+            "expr": "inv(M)"
+          }
+        }
+      ],
+      "indices": [
+        "Pour $|M|$, développe suivant la **1re colonne** : elle contient deux zéros !",
+        "Pour l’inverse : calcule les 9 cofacteurs $\\Delta_{ij} = (-1)^{i+j}|M_{ij}|$, puis $M^{-1} = \\dfrac{1}{|M|}\\,{}^t\\Delta$.",
+        "Vérifie à la fin que $M \\times M^{-1} = I$."
+      ],
+      "corrige": "**a) Déterminant.** On développe suivant la 1re colonne $(0, 0, 1)$ : seuls les termes non nuls comptent.\n\n\n$$\n|M| = 0 \\times \\Delta_{11} + 0 \\times \\Delta_{21} + 1 \\times \\Delta_{31} = (-1)^{3+1}\\begin{vmatrix} 1 & 0 \\\\ 0 & 1 \\end{vmatrix} = 1 \\neq 0\n$$\n\n\nDonc $M$ est inversible.\n\n**b) Cofacteurs** (signes en damier $+\\,-\\,+$) :\n\n\n$$\n\\begin{aligned} \\Delta_{11} &= +\\begin{vmatrix} 0 & 1 \\\\ -3 & 3 \\end{vmatrix} = (0 \\times 3 - 1 \\times (-3)) = 3 \\\\ \\Delta_{12} &= -\\begin{vmatrix} 0 & 1 \\\\ 1 & 3 \\end{vmatrix} = -(0 \\times 3 - 1 \\times 1) = 1 \\\\ \\Delta_{13} &= +\\begin{vmatrix} 0 & 0 \\\\ 1 & -3 \\end{vmatrix} = (0 \\times (-3) - 0 \\times 1) = 0 \\\\ \\Delta_{21} &= -\\begin{vmatrix} 1 & 0 \\\\ -3 & 3 \\end{vmatrix} = -(1 \\times 3 - 0 \\times (-3)) = -3 \\\\ \\Delta_{22} &= +\\begin{vmatrix} 0 & 0 \\\\ 1 & 3 \\end{vmatrix} = (0 \\times 3 - 0 \\times 1) = 0 \\\\ \\Delta_{23} &= -\\begin{vmatrix} 0 & 1 \\\\ 1 & -3 \\end{vmatrix} = -(0 \\times (-3) - 1 \\times 1) = 1 \\\\ \\Delta_{31} &= +\\begin{vmatrix} 1 & 0 \\\\ 0 & 1 \\end{vmatrix} = (1 \\times 1 - 0 \\times 0) = 1 \\\\ \\Delta_{32} &= -\\begin{vmatrix} 0 & 0 \\\\ 0 & 1 \\end{vmatrix} = -(0 \\times 1 - 0 \\times 0) = 0 \\\\ \\Delta_{33} &= +\\begin{vmatrix} 0 & 1 \\\\ 0 & 0 \\end{vmatrix} = (0 \\times 0 - 1 \\times 0) = 0 \\end{aligned}\n$$\n\n\n\n$$\n\\Delta = \\begin{pmatrix} 3 & 1 & 0 \\\\ -3 & 0 & 1 \\\\ 1 & 0 & 0 \\end{pmatrix} \\qquad {}^t\\Delta = \\begin{pmatrix} 3 & -3 & 1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{pmatrix}\n$$\n\n\n\n$$\nM^{-1} = \\frac{1}{|M|}\\,{}^t\\Delta = \\begin{pmatrix} 3 & -3 & 1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{pmatrix}\n$$\n\n\n**Vérification :** $M \\times M^{-1} = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix} = I$. ✔",
+      "tags": [
+        "inverse",
+        "determinant"
+      ]
+    },
+    {
+      "id": "ws-ex8",
+      "titre": "Calculer $A^3 - A$ et en déduire $A^{-1}$",
+      "niveau": 3,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Ex. 8",
+        "corrigeFourni": false
+      },
+      "enonce": "Soit la matrice $A = \\begin{pmatrix} 1 & 0 & 2 \\\\ 0 & -1 & 1 \\\\ 1 & -2 & 0 \\end{pmatrix}$.\n\nCalculer $A^3 - A$. En déduire que $A$ est inversible puis déterminer $A^{-1}$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Calculer $A^3 - A$.",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "4",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "4",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "4"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  0
+                ]
+              ]
+            },
+            "expr": "A^3 - A"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) En déduire $A^{-1}$.",
+          "reponse": {
+            "type": "matrice",
+            "valeurs": [
+              [
+                "1/2",
+                "-1",
+                "1/2"
+              ],
+              [
+                "1/4",
+                "-1/2",
+                "-1/4"
+              ],
+              [
+                "1/4",
+                "1/2",
+                "-1/4"
+              ]
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  0
+                ]
+              ]
+            },
+            "expr": "inv(A)"
+          }
+        }
+      ],
+      "indices": [
+        "Calcule $A^2 = A \\times A$, puis $A^3 = A^2 \\times A$.",
+        "Tu dois trouver $A^3 - A = 4I$. Factorise : $A^3 - A = A(A^2 - I)$.",
+        "Si $A \\times C = I$, alors $C = A^{-1}$. Ici $C = \\frac{1}{4}(A^2 - I)$."
+      ],
+      "corrige": "**a) Étape 1 — $A^2 = A \\times A$ :**\n\n\n$$\n\\begin{aligned} c_{11} &= 1 \\times 1 + 0 \\times 0 + 2 \\times 1 = 1 + 0 + 2 = 3 \\\\ c_{12} &= 1 \\times 0 + 0 \\times (-1) + 2 \\times (-2) = 0 + 0 - 4 = -4 \\\\ c_{13} &= 1 \\times 2 + 0 \\times 1 + 2 \\times 0 = 2 + 0 + 0 = 2 \\\\ c_{21} &= 0 \\times 1 + (-1) \\times 0 + 1 \\times 1 = 0 + 0 + 1 = 1 \\\\ c_{22} &= 0 \\times 0 + (-1) \\times (-1) + 1 \\times (-2) = 0 + 1 - 2 = -1 \\\\ c_{23} &= 0 \\times 2 + (-1) \\times 1 + 1 \\times 0 = 0 - 1 + 0 = -1 \\\\ c_{31} &= 1 \\times 1 + (-2) \\times 0 + 0 \\times 1 = 1 + 0 + 0 = 1 \\\\ c_{32} &= 1 \\times 0 + (-2) \\times (-1) + 0 \\times (-2) = 0 + 2 + 0 = 2 \\\\ c_{33} &= 1 \\times 2 + (-2) \\times 1 + 0 \\times 0 = 2 - 2 + 0 = 0 \\end{aligned}\n$$\n\n\n\n$$\nA^2 = \\begin{pmatrix} 3 & -4 & 2 \\\\ 1 & -1 & -1 \\\\ 1 & 2 & 0 \\end{pmatrix}\n$$\n\n\n**Étape 2 — $A^3 = A^2 \\times A$ :**\n\n\n$$\n\\begin{aligned} c_{11} &= 3 \\times 1 + (-4) \\times 0 + 2 \\times 1 = 3 + 0 + 2 = 5 \\\\ c_{12} &= 3 \\times 0 + (-4) \\times (-1) + 2 \\times (-2) = 0 + 4 - 4 = 0 \\\\ c_{13} &= 3 \\times 2 + (-4) \\times 1 + 2 \\times 0 = 6 - 4 + 0 = 2 \\\\ c_{21} &= 1 \\times 1 + (-1) \\times 0 + (-1) \\times 1 = 1 + 0 - 1 = 0 \\\\ c_{22} &= 1 \\times 0 + (-1) \\times (-1) + (-1) \\times (-2) = 0 + 1 + 2 = 3 \\\\ c_{23} &= 1 \\times 2 + (-1) \\times 1 + (-1) \\times 0 = 2 - 1 + 0 = 1 \\\\ c_{31} &= 1 \\times 1 + 2 \\times 0 + 0 \\times 1 = 1 + 0 + 0 = 1 \\\\ c_{32} &= 1 \\times 0 + 2 \\times (-1) + 0 \\times (-2) = 0 - 2 + 0 = -2 \\\\ c_{33} &= 1 \\times 2 + 2 \\times 1 + 0 \\times 0 = 2 + 2 + 0 = 4 \\end{aligned}\n$$\n\n\n\n$$\nA^3 = \\begin{pmatrix} 5 & 0 & 2 \\\\ 0 & 3 & 1 \\\\ 1 & -2 & 4 \\end{pmatrix} \\qquad A^3 - A = \\begin{pmatrix} 4 & 0 & 0 \\\\ 0 & 4 & 0 \\\\ 0 & 0 & 4 \\end{pmatrix} = 4I\n$$\n\n\n**b)** $A^3 - A = 4I$ s’écrit $A(A^2 - I) = 4I$, donc $A \\times \\frac{1}{4}(A^2 - I) = I$.\n\nOn a trouvé une matrice qui, multipliée par $A$, donne $I$ : **$A$ est inversible** et $A^{-1} = \\frac{1}{4}(A^2 - I)$.\n\n\n$$\nA^{-1} = \\frac{1}{4}\\begin{pmatrix} 2 & -4 & 2 \\\\ 1 & -2 & -1 \\\\ 1 & 2 & -1 \\end{pmatrix} = \\begin{pmatrix} \\frac{1}{2} & -1 & \\frac{1}{2} \\\\ \\frac{1}{4} & -\\frac{1}{2} & -\\frac{1}{4} \\\\ \\frac{1}{4} & \\frac{1}{2} & -\\frac{1}{4} \\end{pmatrix}\n$$\n\n\n(On peut vérifier avec la méthode des cofacteurs : $|A| = 4$ et on retrouve la même matrice.)",
+      "tags": [
+        "inverse",
+        "produit"
+      ]
+    },
+    {
+      "id": "ws-systeme-1",
+      "titre": "Système n°1 (2×2)",
+      "niveau": 1,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Partie 2, système 1",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre, en utilisant la méthode matricielle, le système :\n$$\n\\begin{cases} 5x - 4y = 19 \\\\ 6x - 15y = 13 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Combien de solutions ce système admet-il ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Une solution unique",
+                "valeur": 1
+              },
+              {
+                "texte": "Aucune solution",
+                "valeur": 0
+              },
+              {
+                "texte": "Une infinité de solutions",
+                "valeur": -1
+              }
+            ],
+            "bonne": 0
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  5,
+                  -4
+                ],
+                [
+                  6,
+                  -15
+                ]
+              ],
+              "B": [
+                [
+                  19
+                ],
+                [
+                  13
+                ]
+              ]
+            },
+            "expr": "nbsol(A, B)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Donner la solution $(x ; y)$ (fractions acceptées).",
+          "reponse": {
+            "type": "vecteur",
+            "noms": [
+              "x",
+              "y"
+            ],
+            "valeurs": [
+              "233/51",
+              "49/51"
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  5,
+                  -4
+                ],
+                [
+                  6,
+                  -15
+                ]
+              ],
+              "B": [
+                [
+                  19
+                ],
+                [
+                  13
+                ]
+              ]
+            },
+            "expr": "solve(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Écris le système sous la forme $AX = B$, puis calcule $\\det(A)$.",
+        "Si $\\det(A) \\neq 0$ : solution unique. Avec Cramer, $x = \\dfrac{\\Delta x}{\\det(A)}$ où $\\Delta x$ est le déterminant de $A$ avec la 1re colonne remplacée par $B$.",
+        "Si $\\det(A) = 0$ : cherche si une équation est une combinaison des autres, puis compare les seconds membres."
+      ],
+      "corrige": "**Méthode de Cramer.** \n\n**Forme matricielle.** Le système s’écrit $AX = B$ avec $A = \\begin{pmatrix} 5 & -4 \\\\ 6 & -15 \\end{pmatrix}$, $X = \\begin{pmatrix} x \\\\ y \\end{pmatrix}$ et $B = \\begin{pmatrix} 19 \\\\ 13 \\end{pmatrix}$.\n\n**1. Déterminant de $A$.**\n\n\n$$\n|A| = 5 \\times (-15) - (-4) \\times 6 = -51\n$$\n\n\n$|A| = -51 \\neq 0$ : c’est un **système de Cramer**, il a une solution unique.\n\n**2. Déterminants $\\Delta x$, $\\Delta y$** : on remplace une colonne de $A$ par le second membre $B$.\n\n\n$$\n\\Delta x = \\begin{vmatrix} 19 & -4 \\\\ 13 & -15 \\end{vmatrix} = 19 \\times (-15) - (-4) \\times 13 = -233\n$$\n\n\n\n$$\n\\Delta y = \\begin{vmatrix} 5 & 19 \\\\ 6 & 13 \\end{vmatrix} = 5 \\times 13 - 19 \\times 6 = -49\n$$\n\n\n**3. Solution** : on divise chaque $\\Delta$ par $|A|$.\n\n\n$$\nx = \\frac{\\Delta x}{|A|} = \\frac{-233}{-51} = \\frac{233}{51} \\qquad y = \\frac{\\Delta y}{|A|} = \\frac{-49}{-51} = \\frac{49}{51}\n$$\n\n\n**Vérification** dans la 1re équation : $5(\\frac{233}{51}) - 4(\\frac{49}{51}) = 19$. ✔",
+      "tags": [
+        "systeme"
+      ]
+    },
+    {
+      "id": "ws-systeme-2",
+      "titre": "Système n°2 (2×2)",
+      "niveau": 1,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Partie 2, système 2",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre, en utilisant la méthode matricielle, le système :\n$$\n\\begin{cases} 8x - 6y = 6 \\\\ -10x + 9y = 9 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Combien de solutions ce système admet-il ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Une solution unique",
+                "valeur": 1
+              },
+              {
+                "texte": "Aucune solution",
+                "valeur": 0
+              },
+              {
+                "texte": "Une infinité de solutions",
+                "valeur": -1
+              }
+            ],
+            "bonne": 0
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  8,
+                  -6
+                ],
+                [
+                  -10,
+                  9
+                ]
+              ],
+              "B": [
+                [
+                  6
+                ],
+                [
+                  9
+                ]
+              ]
+            },
+            "expr": "nbsol(A, B)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Donner la solution $(x ; y)$ (fractions acceptées).",
+          "reponse": {
+            "type": "vecteur",
+            "noms": [
+              "x",
+              "y"
+            ],
+            "valeurs": [
+              "9",
+              "11"
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  8,
+                  -6
+                ],
+                [
+                  -10,
+                  9
+                ]
+              ],
+              "B": [
+                [
+                  6
+                ],
+                [
+                  9
+                ]
+              ]
+            },
+            "expr": "solve(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Écris le système sous la forme $AX = B$, puis calcule $\\det(A)$.",
+        "Si $\\det(A) \\neq 0$ : solution unique. Avec Cramer, $x = \\dfrac{\\Delta x}{\\det(A)}$ où $\\Delta x$ est le déterminant de $A$ avec la 1re colonne remplacée par $B$.",
+        "Si $\\det(A) = 0$ : cherche si une équation est une combinaison des autres, puis compare les seconds membres."
+      ],
+      "corrige": "**Méthode de Cramer.** \n\n**Forme matricielle.** Le système s’écrit $AX = B$ avec $A = \\begin{pmatrix} 8 & -6 \\\\ -10 & 9 \\end{pmatrix}$, $X = \\begin{pmatrix} x \\\\ y \\end{pmatrix}$ et $B = \\begin{pmatrix} 6 \\\\ 9 \\end{pmatrix}$.\n\n**1. Déterminant de $A$.**\n\n\n$$\n|A| = 8 \\times 9 - (-6) \\times (-10) = 12\n$$\n\n\n$|A| = 12 \\neq 0$ : c’est un **système de Cramer**, il a une solution unique.\n\n**2. Déterminants $\\Delta x$, $\\Delta y$** : on remplace une colonne de $A$ par le second membre $B$.\n\n\n$$\n\\Delta x = \\begin{vmatrix} 6 & -6 \\\\ 9 & 9 \\end{vmatrix} = 6 \\times 9 - (-6) \\times 9 = 108\n$$\n\n\n\n$$\n\\Delta y = \\begin{vmatrix} 8 & 6 \\\\ -10 & 9 \\end{vmatrix} = 8 \\times 9 - 6 \\times (-10) = 132\n$$\n\n\n**3. Solution** : on divise chaque $\\Delta$ par $|A|$.\n\n\n$$\nx = \\frac{\\Delta x}{|A|} = \\frac{108}{12} = 9 \\qquad y = \\frac{\\Delta y}{|A|} = \\frac{132}{12} = 11\n$$\n\n\n**Vérification** dans la 1re équation : $8(9) - 6(11) = 6$. ✔",
+      "tags": [
+        "systeme"
+      ]
+    },
+    {
+      "id": "ws-systeme-3",
+      "titre": "Système n°3 (3×3)",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Partie 2, système 3",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre, en utilisant la méthode matricielle, le système :\n$$\n\\begin{cases} x + y + z = 1 \\\\ x + 5z = 2 \\\\ 3x + 2y + 7z = 2 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Combien de solutions ce système admet-il ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Une solution unique",
+                "valeur": 1
+              },
+              {
+                "texte": "Aucune solution",
+                "valeur": 0
+              },
+              {
+                "texte": "Une infinité de solutions",
+                "valeur": -1
+              }
+            ],
+            "bonne": 1
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  5
+                ],
+                [
+                  3,
+                  2,
+                  7
+                ]
+              ],
+              "B": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            "expr": "nbsol(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Écris le système sous la forme $AX = B$, puis calcule $\\det(A)$.",
+        "Si $\\det(A) \\neq 0$ : solution unique. Avec Cramer, $x = \\dfrac{\\Delta x}{\\det(A)}$ où $\\Delta x$ est le déterminant de $A$ avec la 1re colonne remplacée par $B$.",
+        "Si $\\det(A) = 0$ : cherche si une équation est une combinaison des autres, puis compare les seconds membres."
+      ],
+      "corrige": "**1. Déterminant de la matrice du système** (Sarrus) :\n\n\n$$\n\\begin{aligned} |A| &= 1 \\times 0 \\times 7 + 1 \\times 2 \\times 1 + 3 \\times 1 \\times 5 \\\\ &\\quad - 3 \\times 0 \\times 1 - 1 \\times 2 \\times 5 - 1 \\times 1 \\times 7 \\\\ &= 0 + 2 + 15 + 0 - 10 - 7 \\\\ &= 0 \\end{aligned}\n$$\n\n\n$\\det(A) = 0$ : ce n’est **pas** un système de Cramer. Il y a soit aucune solution, soit une infinité.\n\n**Lien entre les lignes.** Les coefficients de la 3e équation sont ceux de $2L_1 + L_2$ : $2(1, 1, 1) + (1, 0, 5) = (3, 2, 7)$.\n\n**Seconds membres.** $2L_1 + L_2$ donne $3x + 2y + 7z = 2 \\times 1 + 2 = 4$, alors que la 3e équation dit $3x + 2y + 7z = 2$. On aurait $4 = 2$ : c’est **impossible**.\n\n**Aucune solution.**",
+      "tags": [
+        "systeme"
+      ]
+    },
+    {
+      "id": "ws-systeme-4",
+      "titre": "Système n°4 (3×3)",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Partie 2, système 4",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre, en utilisant la méthode matricielle, le système :\n$$\n\\begin{cases} x + y + z = 1 \\\\ 2x + 2y + 2z = 2 \\\\ x + 2y = 7 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Combien de solutions ce système admet-il ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Une solution unique",
+                "valeur": 1
+              },
+              {
+                "texte": "Aucune solution",
+                "valeur": 0
+              },
+              {
+                "texte": "Une infinité de solutions",
+                "valeur": -1
+              }
+            ],
+            "bonne": 2
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              "B": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  7
+                ]
+              ]
+            },
+            "expr": "nbsol(A, B)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Exprimer toutes les solutions en fonction d’un paramètre.",
+          "reponse": {
+            "type": "redige"
+          },
+          "verif": {
+            "type": "identite",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  0
+                ]
+              ],
+              "B": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  7
+                ]
+              ],
+              "X": [
+                [
+                  "7-2t"
+                ],
+                [
+                  "t"
+                ],
+                [
+                  "t-6"
+                ]
+              ]
+            },
+            "parametres": [
+              "t"
+            ],
+            "expr": "A*X - B"
+          }
+        }
+      ],
+      "indices": [
+        "Écris le système sous la forme $AX = B$, puis calcule $\\det(A)$.",
+        "Si $\\det(A) \\neq 0$ : solution unique. Avec Cramer, $x = \\dfrac{\\Delta x}{\\det(A)}$ où $\\Delta x$ est le déterminant de $A$ avec la 1re colonne remplacée par $B$.",
+        "Si $\\det(A) = 0$ : cherche si une équation est une combinaison des autres, puis compare les seconds membres."
+      ],
+      "corrige": "**1. Déterminant de la matrice du système** (Sarrus) :\n\n\n$$\n\\begin{aligned} |A| &= 1 \\times 2 \\times 0 + 2 \\times 2 \\times 1 + 1 \\times 1 \\times 2 \\\\ &\\quad - 1 \\times 2 \\times 1 - 1 \\times 2 \\times 2 - 2 \\times 1 \\times 0 \\\\ &= 0 + 4 + 2 - 2 - 4 + 0 \\\\ &= 0 \\end{aligned}\n$$\n\n\n$\\det(A) = 0$ : ce n’est **pas** un système de Cramer. Il y a soit aucune solution, soit une infinité.\n\n**Lien entre les lignes.** La 2e équation est exactement le double de la 1re, **second membre compris** ($2 \\times 1 = 2$). Elle n’apporte rien : il reste 2 équations pour 3 inconnues.\n\n**Paramétrage.** On garde $\\begin{cases} x + y + z = 1 \\\\ x + 2y = 7 \\end{cases}$ et on prend $y = t$ comme paramètre :\n- la 2e équation donne $x = 7 - 2t$ ;\n- la 1re donne $z = 1 - x - y = 1 - (7 - 2t) - t = t - 6$.\n\n$$\nS = \\{(7 - 2t \\,;\\, t \\,;\\, t - 6),\\ t \\in \\mathbb{R}\\}\n$$\n\n**Une infinité de solutions** (une pour chaque valeur de $t$). Par exemple $t = 0$ donne $(7 ; 0 ; -6)$ : on vérifie $7 + 0 - 6 = 1$ et $7 + 0 = 7$. ✔",
+      "tags": [
+        "systeme"
+      ]
+    },
+    {
+      "id": "ws-systeme-5",
+      "titre": "Système n°5 (3×3)",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Partie 2, système 5",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre, en utilisant la méthode matricielle, le système :\n$$\n\\begin{cases} 2x - y + z = 3 \\\\ -x - 2y - 3z = -14 \\\\ 2x - 7z = -19 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Combien de solutions ce système admet-il ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Une solution unique",
+                "valeur": 1
+              },
+              {
+                "texte": "Aucune solution",
+                "valeur": 0
+              },
+              {
+                "texte": "Une infinité de solutions",
+                "valeur": -1
+              }
+            ],
+            "bonne": 0
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  -3
+                ],
+                [
+                  2,
+                  0,
+                  -7
+                ]
+              ],
+              "B": [
+                [
+                  3
+                ],
+                [
+                  -14
+                ],
+                [
+                  -19
+                ]
+              ]
+            },
+            "expr": "nbsol(A, B)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Donner la solution $(x ; y ; z)$ (fractions acceptées).",
+          "reponse": {
+            "type": "vecteur",
+            "noms": [
+              "x",
+              "y",
+              "z"
+            ],
+            "valeurs": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  -3
+                ],
+                [
+                  2,
+                  0,
+                  -7
+                ]
+              ],
+              "B": [
+                [
+                  3
+                ],
+                [
+                  -14
+                ],
+                [
+                  -19
+                ]
+              ]
+            },
+            "expr": "solve(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Écris le système sous la forme $AX = B$, puis calcule $\\det(A)$.",
+        "Si $\\det(A) \\neq 0$ : solution unique. Avec Cramer, $x = \\dfrac{\\Delta x}{\\det(A)}$ où $\\Delta x$ est le déterminant de $A$ avec la 1re colonne remplacée par $B$.",
+        "Si $\\det(A) = 0$ : cherche si une équation est une combinaison des autres, puis compare les seconds membres."
+      ],
+      "corrige": "**Méthode de Cramer.** Les déterminants 3×3 se calculent avec la règle de Sarrus.\n\n**Forme matricielle.** Le système s’écrit $AX = B$ avec $A = \\begin{pmatrix} 2 & -1 & 1 \\\\ -1 & -2 & -3 \\\\ 2 & 0 & -7 \\end{pmatrix}$, $X = \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}$ et $B = \\begin{pmatrix} 3 \\\\ -14 \\\\ -19 \\end{pmatrix}$.\n\n**1. Déterminant de $A$.**\n\n\n$$\n\\begin{aligned} |A| &= 2 \\times (-2) \\times (-7) + (-1) \\times 0 \\times 1 + 2 \\times (-1) \\times (-3) \\\\ &\\quad - 2 \\times (-2) \\times 1 - 2 \\times 0 \\times (-3) - (-1) \\times (-1) \\times (-7) \\\\ &= 28 + 0 + 6 + 4 + 0 + 7 \\\\ &= 45 \\end{aligned}\n$$\n\n\n$|A| = 45 \\neq 0$ : c’est un **système de Cramer**, il a une solution unique.\n\n**2. Déterminants $\\Delta x$, $\\Delta y$, $\\Delta z$** : on remplace une colonne de $A$ par le second membre $B$.\n\n$\\Delta x = \\begin{vmatrix} 3 & -1 & 1 \\\\ -14 & -2 & -3 \\\\ -19 & 0 & -7 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta x &= 3 \\times (-2) \\times (-7) + (-14) \\times 0 \\times 1 + (-19) \\times (-1) \\times (-3) \\\\ &\\quad - (-19) \\times (-2) \\times 1 - 3 \\times 0 \\times (-3) - (-14) \\times (-1) \\times (-7) \\\\ &= 42 + 0 - 57 - 38 + 0 + 98 \\\\ &= 45 \\end{aligned}\n$$\n\n\n$\\Delta y = \\begin{vmatrix} 2 & 3 & 1 \\\\ -1 & -14 & -3 \\\\ 2 & -19 & -7 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta y &= 2 \\times (-14) \\times (-7) + (-1) \\times (-19) \\times 1 + 2 \\times 3 \\times (-3) \\\\ &\\quad - 2 \\times (-14) \\times 1 - 2 \\times (-19) \\times (-3) - (-1) \\times 3 \\times (-7) \\\\ &= 196 + 19 - 18 + 28 - 114 - 21 \\\\ &= 90 \\end{aligned}\n$$\n\n\n$\\Delta z = \\begin{vmatrix} 2 & -1 & 3 \\\\ -1 & -2 & -14 \\\\ 2 & 0 & -19 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta z &= 2 \\times (-2) \\times (-19) + (-1) \\times 0 \\times 3 + 2 \\times (-1) \\times (-14) \\\\ &\\quad - 2 \\times (-2) \\times 3 - 2 \\times 0 \\times (-14) - (-1) \\times (-1) \\times (-19) \\\\ &= 76 + 0 + 28 + 12 + 0 + 19 \\\\ &= 135 \\end{aligned}\n$$\n\n\n**3. Solution** : on divise chaque $\\Delta$ par $|A|$.\n\n\n$$\nx = \\frac{\\Delta x}{|A|} = \\frac{45}{45} = 1 \\qquad y = \\frac{\\Delta y}{|A|} = \\frac{90}{45} = 2 \\qquad z = \\frac{\\Delta z}{|A|} = \\frac{135}{45} = 3\n$$\n\n\n**Vérification** dans la 1re équation : $2(1) - (2) + (3) = 3$. ✔",
+      "tags": [
+        "systeme"
+      ]
+    },
+    {
+      "id": "ws-systeme-6",
+      "titre": "Système n°6 (3×3)",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Partie 2, système 6",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre, en utilisant la méthode matricielle, le système :\n$$\n\\begin{cases} x + 2y + 3z = 14 \\\\ 2x - y + z = 3 \\\\ 3x + 2y - 4z = -5 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Combien de solutions ce système admet-il ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Une solution unique",
+                "valeur": 1
+              },
+              {
+                "texte": "Aucune solution",
+                "valeur": 0
+              },
+              {
+                "texte": "Une infinité de solutions",
+                "valeur": -1
+              }
+            ],
+            "bonne": 0
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  3,
+                  2,
+                  -4
+                ]
+              ],
+              "B": [
+                [
+                  14
+                ],
+                [
+                  3
+                ],
+                [
+                  -5
+                ]
+              ]
+            },
+            "expr": "nbsol(A, B)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Donner la solution $(x ; y ; z)$ (fractions acceptées).",
+          "reponse": {
+            "type": "vecteur",
+            "noms": [
+              "x",
+              "y",
+              "z"
+            ],
+            "valeurs": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  3,
+                  2,
+                  -4
+                ]
+              ],
+              "B": [
+                [
+                  14
+                ],
+                [
+                  3
+                ],
+                [
+                  -5
+                ]
+              ]
+            },
+            "expr": "solve(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Écris le système sous la forme $AX = B$, puis calcule $\\det(A)$.",
+        "Si $\\det(A) \\neq 0$ : solution unique. Avec Cramer, $x = \\dfrac{\\Delta x}{\\det(A)}$ où $\\Delta x$ est le déterminant de $A$ avec la 1re colonne remplacée par $B$.",
+        "Si $\\det(A) = 0$ : cherche si une équation est une combinaison des autres, puis compare les seconds membres."
+      ],
+      "corrige": "**Méthode de Cramer.** Les déterminants 3×3 se calculent avec la règle de Sarrus.\n\n**Forme matricielle.** Le système s’écrit $AX = B$ avec $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & -1 & 1 \\\\ 3 & 2 & -4 \\end{pmatrix}$, $X = \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}$ et $B = \\begin{pmatrix} 14 \\\\ 3 \\\\ -5 \\end{pmatrix}$.\n\n**1. Déterminant de $A$.**\n\n\n$$\n\\begin{aligned} |A| &= 1 \\times (-1) \\times (-4) + 2 \\times 2 \\times 3 + 3 \\times 2 \\times 1 \\\\ &\\quad - 3 \\times (-1) \\times 3 - 1 \\times 2 \\times 1 - 2 \\times 2 \\times (-4) \\\\ &= 4 + 12 + 6 + 9 - 2 + 16 \\\\ &= 45 \\end{aligned}\n$$\n\n\n$|A| = 45 \\neq 0$ : c’est un **système de Cramer**, il a une solution unique.\n\n**2. Déterminants $\\Delta x$, $\\Delta y$, $\\Delta z$** : on remplace une colonne de $A$ par le second membre $B$.\n\n$\\Delta x = \\begin{vmatrix} 14 & 2 & 3 \\\\ 3 & -1 & 1 \\\\ -5 & 2 & -4 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta x &= 14 \\times (-1) \\times (-4) + 3 \\times 2 \\times 3 + (-5) \\times 2 \\times 1 \\\\ &\\quad - (-5) \\times (-1) \\times 3 - 14 \\times 2 \\times 1 - 3 \\times 2 \\times (-4) \\\\ &= 56 + 18 - 10 - 15 - 28 + 24 \\\\ &= 45 \\end{aligned}\n$$\n\n\n$\\Delta y = \\begin{vmatrix} 1 & 14 & 3 \\\\ 2 & 3 & 1 \\\\ 3 & -5 & -4 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta y &= 1 \\times 3 \\times (-4) + 2 \\times (-5) \\times 3 + 3 \\times 14 \\times 1 \\\\ &\\quad - 3 \\times 3 \\times 3 - 1 \\times (-5) \\times 1 - 2 \\times 14 \\times (-4) \\\\ &= -12 - 30 + 42 - 27 + 5 + 112 \\\\ &= 90 \\end{aligned}\n$$\n\n\n$\\Delta z = \\begin{vmatrix} 1 & 2 & 14 \\\\ 2 & -1 & 3 \\\\ 3 & 2 & -5 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta z &= 1 \\times (-1) \\times (-5) + 2 \\times 2 \\times 14 + 3 \\times 2 \\times 3 \\\\ &\\quad - 3 \\times (-1) \\times 14 - 1 \\times 2 \\times 3 - 2 \\times 2 \\times (-5) \\\\ &= 5 + 56 + 18 + 42 - 6 + 20 \\\\ &= 135 \\end{aligned}\n$$\n\n\n**3. Solution** : on divise chaque $\\Delta$ par $|A|$.\n\n\n$$\nx = \\frac{\\Delta x}{|A|} = \\frac{45}{45} = 1 \\qquad y = \\frac{\\Delta y}{|A|} = \\frac{90}{45} = 2 \\qquad z = \\frac{\\Delta z}{|A|} = \\frac{135}{45} = 3\n$$\n\n\n**Vérification** dans la 1re équation : $(1) + 2(2) + 3(3) = 14$. ✔",
+      "tags": [
+        "systeme"
+      ]
+    },
+    {
+      "id": "ws-systeme-7",
+      "titre": "Système n°7 (3×3)",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Partie 2, système 7",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre, en utilisant la méthode matricielle, le système :\n$$\n\\begin{cases} 2x + 3y + 4z = 1 \\\\ x + y + z = 1 \\\\ -x - 2y - 3z = 1 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Combien de solutions ce système admet-il ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Une solution unique",
+                "valeur": 1
+              },
+              {
+                "texte": "Aucune solution",
+                "valeur": 0
+              },
+              {
+                "texte": "Une infinité de solutions",
+                "valeur": -1
+              }
+            ],
+            "bonne": 1
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  -3
+                ]
+              ],
+              "B": [
+                [
+                  1
+                ],
+                [
+                  1
+                ],
+                [
+                  1
+                ]
+              ]
+            },
+            "expr": "nbsol(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Écris le système sous la forme $AX = B$, puis calcule $\\det(A)$.",
+        "Si $\\det(A) \\neq 0$ : solution unique. Avec Cramer, $x = \\dfrac{\\Delta x}{\\det(A)}$ où $\\Delta x$ est le déterminant de $A$ avec la 1re colonne remplacée par $B$.",
+        "Si $\\det(A) = 0$ : cherche si une équation est une combinaison des autres, puis compare les seconds membres."
+      ],
+      "corrige": "**1. Déterminant de la matrice du système** (Sarrus) :\n\n\n$$\n\\begin{aligned} |A| &= 2 \\times 1 \\times (-3) + 1 \\times (-2) \\times 4 + (-1) \\times 3 \\times 1 \\\\ &\\quad - (-1) \\times 1 \\times 4 - 2 \\times (-2) \\times 1 - 1 \\times 3 \\times (-3) \\\\ &= -6 - 8 - 3 + 4 + 4 + 9 \\\\ &= 0 \\end{aligned}\n$$\n\n\n$\\det(A) = 0$ : ce n’est **pas** un système de Cramer. Il y a soit aucune solution, soit une infinité.\n\n**Lien entre les lignes.** Additionnons la 1re et la 3e équation : $(2x + 3y + 4z) + (-x - 2y - 3z) = 1 + 1$, c’est-à-dire $x + y + z = 2$.\n\n**Contradiction.** La 2e équation dit $x + y + z = 1$. On aurait $2 = 1$ : c’est **impossible**.\n\n**Aucune solution.**",
+      "tags": [
+        "systeme"
+      ]
+    },
+    {
+      "id": "ws-systeme-8",
+      "titre": "Système n°8 (3×3)",
+      "niveau": 3,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Partie 2, système 8",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre, en utilisant la méthode matricielle, le système :\n$$\n\\begin{cases} 2x + 3y + 4z = 6 \\\\ x - y + 3z = 5 \\\\ 4x + 11y + 6z = 4 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Combien de solutions ce système admet-il ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Une solution unique",
+                "valeur": 1
+              },
+              {
+                "texte": "Aucune solution",
+                "valeur": 0
+              },
+              {
+                "texte": "Une infinité de solutions",
+                "valeur": -1
+              }
+            ],
+            "bonne": 1
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  -1,
+                  3
+                ],
+                [
+                  4,
+                  11,
+                  6
+                ]
+              ],
+              "B": [
+                [
+                  6
+                ],
+                [
+                  5
+                ],
+                [
+                  4
+                ]
+              ]
+            },
+            "expr": "nbsol(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Écris le système sous la forme $AX = B$, puis calcule $\\det(A)$.",
+        "Si $\\det(A) \\neq 0$ : solution unique. Avec Cramer, $x = \\dfrac{\\Delta x}{\\det(A)}$ où $\\Delta x$ est le déterminant de $A$ avec la 1re colonne remplacée par $B$.",
+        "Si $\\det(A) = 0$ : cherche si une équation est une combinaison des autres, puis compare les seconds membres."
+      ],
+      "corrige": "**1. Déterminant de la matrice du système** (Sarrus) :\n\n\n$$\n\\begin{aligned} |A| &= 2 \\times (-1) \\times 6 + 1 \\times 11 \\times 4 + 4 \\times 3 \\times 3 \\\\ &\\quad - 4 \\times (-1) \\times 4 - 2 \\times 11 \\times 3 - 1 \\times 3 \\times 6 \\\\ &= -12 + 44 + 36 + 16 - 66 - 18 \\\\ &= 0 \\end{aligned}\n$$\n\n\n$\\det(A) = 0$ : ce n’est **pas** un système de Cramer. Il y a soit aucune solution, soit une infinité.\n\n**Lien entre les lignes.** Les coefficients de la 3e équation sont ceux de $3L_1 - 2L_2$ : $3(2, 3, 4) - 2(1, -1, 3) = (4, 11, 6)$.\n\n**Seconds membres.** $3L_1 - 2L_2$ donne $4x + 11y + 6z = 3 \\times 6 - 2 \\times 5 = 8$, alors que la 3e équation dit $4x + 11y + 6z = 4$. On aurait $8 = 4$ : **impossible**.\n\n**Aucune solution.**",
+      "tags": [
+        "systeme"
+      ]
+    },
+    {
+      "id": "ws-systeme-9",
+      "titre": "Système n°9 (3×3)",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Partie 2, système 9",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre, en utilisant la méthode matricielle, le système :\n$$\n\\begin{cases} 3x - 2y + 5z = 7 \\\\ 2x + y - z = -6 \\\\ x - y + z = 0 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Combien de solutions ce système admet-il ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Une solution unique",
+                "valeur": 1
+              },
+              {
+                "texte": "Aucune solution",
+                "valeur": 0
+              },
+              {
+                "texte": "Une infinité de solutions",
+                "valeur": -1
+              }
+            ],
+            "bonne": 0
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  3,
+                  -2,
+                  5
+                ],
+                [
+                  2,
+                  1,
+                  -1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ]
+              ],
+              "B": [
+                [
+                  7
+                ],
+                [
+                  -6
+                ],
+                [
+                  0
+                ]
+              ]
+            },
+            "expr": "nbsol(A, B)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Donner la solution $(x ; y ; z)$ (fractions acceptées).",
+          "reponse": {
+            "type": "vecteur",
+            "noms": [
+              "x",
+              "y",
+              "z"
+            ],
+            "valeurs": [
+              "-2",
+              "1",
+              "3"
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  3,
+                  -2,
+                  5
+                ],
+                [
+                  2,
+                  1,
+                  -1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ]
+              ],
+              "B": [
+                [
+                  7
+                ],
+                [
+                  -6
+                ],
+                [
+                  0
+                ]
+              ]
+            },
+            "expr": "solve(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Écris le système sous la forme $AX = B$, puis calcule $\\det(A)$.",
+        "Si $\\det(A) \\neq 0$ : solution unique. Avec Cramer, $x = \\dfrac{\\Delta x}{\\det(A)}$ où $\\Delta x$ est le déterminant de $A$ avec la 1re colonne remplacée par $B$.",
+        "Si $\\det(A) = 0$ : cherche si une équation est une combinaison des autres, puis compare les seconds membres."
+      ],
+      "corrige": "**Méthode de Cramer.** Les déterminants 3×3 se calculent avec la règle de Sarrus.\n\n**Forme matricielle.** Le système s’écrit $AX = B$ avec $A = \\begin{pmatrix} 3 & -2 & 5 \\\\ 2 & 1 & -1 \\\\ 1 & -1 & 1 \\end{pmatrix}$, $X = \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}$ et $B = \\begin{pmatrix} 7 \\\\ -6 \\\\ 0 \\end{pmatrix}$.\n\n**1. Déterminant de $A$.**\n\n\n$$\n\\begin{aligned} |A| &= 3 \\times 1 \\times 1 + 2 \\times (-1) \\times 5 + 1 \\times (-2) \\times (-1) \\\\ &\\quad - 1 \\times 1 \\times 5 - 3 \\times (-1) \\times (-1) - 2 \\times (-2) \\times 1 \\\\ &= 3 - 10 + 2 - 5 - 3 + 4 \\\\ &= -9 \\end{aligned}\n$$\n\n\n$|A| = -9 \\neq 0$ : c’est un **système de Cramer**, il a une solution unique.\n\n**2. Déterminants $\\Delta x$, $\\Delta y$, $\\Delta z$** : on remplace une colonne de $A$ par le second membre $B$.\n\n$\\Delta x = \\begin{vmatrix} 7 & -2 & 5 \\\\ -6 & 1 & -1 \\\\ 0 & -1 & 1 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta x &= 7 \\times 1 \\times 1 + (-6) \\times (-1) \\times 5 + 0 \\times (-2) \\times (-1) \\\\ &\\quad - 0 \\times 1 \\times 5 - 7 \\times (-1) \\times (-1) - (-6) \\times (-2) \\times 1 \\\\ &= 7 + 30 + 0 + 0 - 7 - 12 \\\\ &= 18 \\end{aligned}\n$$\n\n\n$\\Delta y = \\begin{vmatrix} 3 & 7 & 5 \\\\ 2 & -6 & -1 \\\\ 1 & 0 & 1 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta y &= 3 \\times (-6) \\times 1 + 2 \\times 0 \\times 5 + 1 \\times 7 \\times (-1) \\\\ &\\quad - 1 \\times (-6) \\times 5 - 3 \\times 0 \\times (-1) - 2 \\times 7 \\times 1 \\\\ &= -18 + 0 - 7 + 30 + 0 - 14 \\\\ &= -9 \\end{aligned}\n$$\n\n\n$\\Delta z = \\begin{vmatrix} 3 & -2 & 7 \\\\ 2 & 1 & -6 \\\\ 1 & -1 & 0 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta z &= 3 \\times 1 \\times 0 + 2 \\times (-1) \\times 7 + 1 \\times (-2) \\times (-6) \\\\ &\\quad - 1 \\times 1 \\times 7 - 3 \\times (-1) \\times (-6) - 2 \\times (-2) \\times 0 \\\\ &= 0 - 14 + 12 - 7 - 18 + 0 \\\\ &= -27 \\end{aligned}\n$$\n\n\n**3. Solution** : on divise chaque $\\Delta$ par $|A|$.\n\n\n$$\nx = \\frac{\\Delta x}{|A|} = \\frac{18}{-9} = -2 \\qquad y = \\frac{\\Delta y}{|A|} = \\frac{-9}{-9} = 1 \\qquad z = \\frac{\\Delta z}{|A|} = \\frac{-27}{-9} = 3\n$$\n\n\n**Vérification** dans la 1re équation : $3(-2) - 2(1) + 5(3) = 7$. ✔",
+      "tags": [
+        "systeme"
+      ]
+    },
+    {
+      "id": "ws-systeme-10",
+      "titre": "Système n°10 (3×3)",
+      "niveau": 2,
+      "provenance": {
+        "type": "prof",
+        "source": "Workshop Matrices et Cramer – Partie 2, système 10",
+        "corrigeFourni": false
+      },
+      "enonce": "Résoudre, en utilisant la méthode matricielle, le système :\n$$\n\\begin{cases} x + 2y + 3z = 4 \\\\ 3x + 2y - 3z = 8 \\\\ 2x - y - z = 15 \\end{cases}\n$$\n",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Combien de solutions ce système admet-il ?",
+          "reponse": {
+            "type": "choix",
+            "options": [
+              {
+                "texte": "Une solution unique",
+                "valeur": 1
+              },
+              {
+                "texte": "Aucune solution",
+                "valeur": 0
+              },
+              {
+                "texte": "Une infinité de solutions",
+                "valeur": -1
+              }
+            ],
+            "bonne": 0
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2,
+                  -3
+                ],
+                [
+                  2,
+                  -1,
+                  -1
+                ]
+              ],
+              "B": [
+                [
+                  4
+                ],
+                [
+                  8
+                ],
+                [
+                  15
+                ]
+              ]
+            },
+            "expr": "nbsol(A, B)"
+          }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Donner la solution $(x ; y ; z)$ (fractions acceptées).",
+          "reponse": {
+            "type": "vecteur",
+            "noms": [
+              "x",
+              "y",
+              "z"
+            ],
+            "valeurs": [
+              "13/2",
+              "-7/2",
+              "3/2"
+            ]
+          },
+          "verif": {
+            "type": "matrices",
+            "donnees": {
+              "A": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2,
+                  -3
+                ],
+                [
+                  2,
+                  -1,
+                  -1
+                ]
+              ],
+              "B": [
+                [
+                  4
+                ],
+                [
+                  8
+                ],
+                [
+                  15
+                ]
+              ]
+            },
+            "expr": "solve(A, B)"
+          }
+        }
+      ],
+      "indices": [
+        "Écris le système sous la forme $AX = B$, puis calcule $\\det(A)$.",
+        "Si $\\det(A) \\neq 0$ : solution unique. Avec Cramer, $x = \\dfrac{\\Delta x}{\\det(A)}$ où $\\Delta x$ est le déterminant de $A$ avec la 1re colonne remplacée par $B$.",
+        "Si $\\det(A) = 0$ : cherche si une équation est une combinaison des autres, puis compare les seconds membres."
+      ],
+      "corrige": "**Méthode de Cramer.** Les déterminants 3×3 se calculent avec la règle de Sarrus.\n\n**Forme matricielle.** Le système s’écrit $AX = B$ avec $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 3 & 2 & -3 \\\\ 2 & -1 & -1 \\end{pmatrix}$, $X = \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}$ et $B = \\begin{pmatrix} 4 \\\\ 8 \\\\ 15 \\end{pmatrix}$.\n\n**1. Déterminant de $A$.**\n\n\n$$\n\\begin{aligned} |A| &= 1 \\times 2 \\times (-1) + 3 \\times (-1) \\times 3 + 2 \\times 2 \\times (-3) \\\\ &\\quad - 2 \\times 2 \\times 3 - 1 \\times (-1) \\times (-3) - 3 \\times 2 \\times (-1) \\\\ &= -2 - 9 - 12 - 12 - 3 + 6 \\\\ &= -32 \\end{aligned}\n$$\n\n\n$|A| = -32 \\neq 0$ : c’est un **système de Cramer**, il a une solution unique.\n\n**2. Déterminants $\\Delta x$, $\\Delta y$, $\\Delta z$** : on remplace une colonne de $A$ par le second membre $B$.\n\n$\\Delta x = \\begin{vmatrix} 4 & 2 & 3 \\\\ 8 & 2 & -3 \\\\ 15 & -1 & -1 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta x &= 4 \\times 2 \\times (-1) + 8 \\times (-1) \\times 3 + 15 \\times 2 \\times (-3) \\\\ &\\quad - 15 \\times 2 \\times 3 - 4 \\times (-1) \\times (-3) - 8 \\times 2 \\times (-1) \\\\ &= -8 - 24 - 90 - 90 - 12 + 16 \\\\ &= -208 \\end{aligned}\n$$\n\n\n$\\Delta y = \\begin{vmatrix} 1 & 4 & 3 \\\\ 3 & 8 & -3 \\\\ 2 & 15 & -1 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta y &= 1 \\times 8 \\times (-1) + 3 \\times 15 \\times 3 + 2 \\times 4 \\times (-3) \\\\ &\\quad - 2 \\times 8 \\times 3 - 1 \\times 15 \\times (-3) - 3 \\times 4 \\times (-1) \\\\ &= -8 + 135 - 24 - 48 + 45 + 12 \\\\ &= 112 \\end{aligned}\n$$\n\n\n$\\Delta z = \\begin{vmatrix} 1 & 2 & 4 \\\\ 3 & 2 & 8 \\\\ 2 & -1 & 15 \\end{vmatrix}$ :\n$$\n\\begin{aligned} \\Delta z &= 1 \\times 2 \\times 15 + 3 \\times (-1) \\times 4 + 2 \\times 2 \\times 8 \\\\ &\\quad - 2 \\times 2 \\times 4 - 1 \\times (-1) \\times 8 - 3 \\times 2 \\times 15 \\\\ &= 30 - 12 + 32 - 16 + 8 - 90 \\\\ &= -48 \\end{aligned}\n$$\n\n\n**3. Solution** : on divise chaque $\\Delta$ par $|A|$.\n\n\n$$\nx = \\frac{\\Delta x}{|A|} = \\frac{-208}{-32} = \\frac{13}{2} \\qquad y = \\frac{\\Delta y}{|A|} = \\frac{112}{-32} = -\\frac{7}{2} \\qquad z = \\frac{\\Delta z}{|A|} = \\frac{-48}{-32} = \\frac{3}{2}\n$$\n\n\n**Vérification** dans la 1re équation : $(\\frac{13}{2}) + 2(-\\frac{7}{2}) + 3(\\frac{3}{2}) = 4$. ✔",
+      "tags": [
+        "systeme"
+      ]
+    }
+  ]
+}

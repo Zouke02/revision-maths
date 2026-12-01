@@ -1,0 +1,285 @@
+{
+  "exercices": [
+    {
+      "id": "ws-ex1",
+      "titre": "Point critique et minimum global",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Fonctions à plusieurs variables – Ex. 1", "corrigeFourni": false },
+      "enonce": "Soit $f$ la fonction définie sur $\\mathbb{R}^2$ par :\n\n$$\nf(x, y) = 9x^2 + 8xy + 3y^2 + x - 2y\n$$",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Déterminer les dérivées partielles de $f$.",
+          "reponse": { "type": "expression", "attendus": ["18*x + 8*y + 1", "8*x + 6*y - 2"], "noms": ["\\dfrac{\\partial f}{\\partial x}", "\\dfrac{\\partial f}{\\partial y}"], "variables": ["x", "y"] },
+          "verif": { "type": "analyse", "definitions": { "f": "9*x^2 + 8*x*y + 3*y^2 + x - 2*y" }, "variables": { "x": [-3, 3], "y": [-3, 3] }, "zeros": ["R1 - D(f, x)", "R2 - D(f, y)"] }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Montrer que $f$ admet un seul point critique et donner ses coordonnées.",
+          "reponse": { "type": "vecteur", "noms": ["x", "y"], "valeurs": ["-1/2", "1"] },
+          "verif": { "type": "analyse", "definitions": { "f": "9*x^2 + 8*x*y + 3*y^2 + x - 2*y" }, "zeros": ["at(at(D(f, x), x, R1), y, R2)", "at(at(D(f, y), x, R1), y, R2)"] }
+        },
+        {
+          "id": "c",
+          "enonce": "c) Calculer $f\\left(-\\frac{1}{2} ; 1\\right)$.",
+          "reponse": { "type": "numerique", "valeur": "-5/4" },
+          "verif": { "type": "analyse", "definitions": { "f": "9*x^2 + 8*x*y + 3*y^2 + x - 2*y" }, "valeur": "at(at(f, x, -1/2), y, 1)" }
+        },
+        {
+          "id": "d",
+          "enonce": "d) Développer l'expression $3\\left(y + \\frac{4}{3}x - \\frac{1}{3}\\right)^2 + \\frac{11}{3}\\left(x + \\frac{1}{2}\\right)^2$.",
+          "reponse": { "type": "redige" },
+          "verif": { "type": "analyse", "definitions": { "f": "9*x^2 + 8*x*y + 3*y^2 + x - 2*y" }, "variables": { "x": [-3, 3], "y": [-3, 3] }, "zeros": ["3*(y + 4/3*x - 1/3)^2 + 11/3*(x + 1/2)^2 - (f + 5/4)"] }
+        },
+        {
+          "id": "e",
+          "enonce": "e) En déduire que $f$ admet un minimum global en $\\left(-\\frac{1}{2} ; 1\\right)$.",
+          "reponse": { "type": "redige" }
+        }
+      ],
+      "indices": [
+        "Pour $\\frac{\\partial f}{\\partial x}$, $y$ est une constante : $8xy \\to 8y$ et $3y^2 \\to 0$.",
+        "Le système des points critiques est un système linéaire 2×2 : son déterminant n'est pas nul, donc une seule solution.",
+        "Pour e) : compare le développement de d) avec $f(x, y)$. Une somme de carrés est toujours $\\geq 0$."
+      ],
+      "corrige": "**a)** On dérive en traitant l'autre variable comme une constante :\n\n$$\n\\frac{\\partial f}{\\partial x} = 18x + 8y + 1 \\qquad \\frac{\\partial f}{\\partial y} = 8x + 6y - 2\n$$\n\n**b)** Les points critiques vérifient $\\begin{cases} 18x + 8y = -1 \\\\ 8x + 6y = 2 \\end{cases}$. C'est un système linéaire de déterminant $18 \\times 6 - 8 \\times 8 = 44 \\neq 0$ : il a **une seule** solution (système de Cramer). Par Cramer :\n\n$$\nx = \\frac{\\begin{vmatrix} -1 & 8 \\\\ 2 & 6 \\end{vmatrix}}{44} = \\frac{-6 - 16}{44} = -\\frac{1}{2} \\qquad y = \\frac{\\begin{vmatrix} 18 & -1 \\\\ 8 & 2 \\end{vmatrix}}{44} = \\frac{36 + 8}{44} = 1\n$$\n\nLe seul point critique est $\\left(-\\frac{1}{2} ; 1\\right)$.\n\n**c)** $f\\left(-\\frac{1}{2} ; 1\\right) = 9 \\times \\frac{1}{4} + 8 \\times \\left(-\\frac{1}{2}\\right) \\times 1 + 3 \\times 1 - \\frac{1}{2} - 2 = \\frac{9}{4} - 4 + 3 - \\frac{1}{2} - 2 = -\\frac{5}{4}$.\n\n**d)** On développe chaque carré :\n\n$$\n\\begin{aligned} 3\\left(y + \\tfrac{4}{3}x - \\tfrac{1}{3}\\right)^2 &= 3y^2 + \\tfrac{16}{3}x^2 + \\tfrac{1}{3} + 8xy - 2y - \\tfrac{8}{3}x \\\\ \\tfrac{11}{3}\\left(x + \\tfrac{1}{2}\\right)^2 &= \\tfrac{11}{3}x^2 + \\tfrac{11}{3}x + \\tfrac{11}{12} \\end{aligned}\n$$\n\nEn additionnant : $9x^2 + 8xy + 3y^2 + x - 2y + \\frac{5}{4}$, c'est-à-dire $f(x, y) + \\frac{5}{4}$.\n\n**e)** D'après d), $f(x, y) = 3\\left(y + \\frac{4}{3}x - \\frac{1}{3}\\right)^2 + \\frac{11}{3}\\left(x + \\frac{1}{2}\\right)^2 - \\frac{5}{4}$.\nLes deux carrés sont toujours $\\geq 0$, donc **pour tout** $(x, y)$ : $f(x, y) \\geq -\\frac{5}{4} = f\\left(-\\frac{1}{2} ; 1\\right)$.\nC'est un **minimum global**, atteint quand les deux carrés sont nuls : $x = -\\frac{1}{2}$ et $y = \\frac{1}{3} - \\frac{4}{3}x = 1$.",
+      "tags": ["extremum", "derivees"]
+    },
+    {
+      "id": "ws-ex2",
+      "titre": "Extrema locaux de $x^3 + 3xy^2 - 15x - 12y$",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Fonctions à plusieurs variables – Ex. 2", "corrigeFourni": false },
+      "enonce": "Déterminer les extrema locaux de la fonction\n\n$$\nf(x, y) = x^3 + 3xy^2 - 15x - 12y\n$$",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Calculer les dérivées partielles.",
+          "reponse": { "type": "expression", "attendus": ["3*x^2 + 3*y^2 - 15", "6*x*y - 12"], "noms": ["\\dfrac{\\partial f}{\\partial x}", "\\dfrac{\\partial f}{\\partial y}"], "variables": ["x", "y"] },
+          "verif": { "type": "analyse", "definitions": { "f": "x^3 + 3*x*y^2 - 15*x - 12*y" }, "variables": { "x": [-3, 3], "y": [-3, 3] }, "zeros": ["R1 - D(f, x)", "R2 - D(f, y)"] }
+        },
+        {
+          "id": "b",
+          "enonce": "b) En quel point $f$ a-t-elle un **minimum** local ?",
+          "reponse": { "type": "vecteur", "noms": ["x", "y"], "valeurs": ["2", "1"] },
+          "verif": { "type": "analyse", "definitions": { "f": "x^3 + 3*x*y^2 - 15*x - 12*y" }, "zeros": ["at(at(D(f, x), x, R1), y, R2)", "at(at(D(f, y), x, R1), y, R2)", "nature(f, x, y, R1, R2) - 1"] }
+        },
+        {
+          "id": "c",
+          "enonce": "c) Valeur de ce minimum local.",
+          "reponse": { "type": "numerique", "valeur": "-28" },
+          "verif": { "type": "analyse", "definitions": { "f": "x^3 + 3*x*y^2 - 15*x - 12*y" }, "valeur": "at(at(f, x, 2), y, 1)" }
+        },
+        {
+          "id": "d",
+          "enonce": "d) En quel point $f$ a-t-elle un **maximum** local ?",
+          "reponse": { "type": "vecteur", "noms": ["x", "y"], "valeurs": ["-2", "-1"] },
+          "verif": { "type": "analyse", "definitions": { "f": "x^3 + 3*x*y^2 - 15*x - 12*y" }, "zeros": ["at(at(D(f, x), x, R1), y, R2)", "at(at(D(f, y), x, R1), y, R2)", "nature(f, x, y, R1, R2) + 1"] }
+        },
+        {
+          "id": "e",
+          "enonce": "e) Valeur de ce maximum local.",
+          "reponse": { "type": "numerique", "valeur": "28" },
+          "verif": { "type": "analyse", "definitions": { "f": "x^3 + 3*x*y^2 - 15*x - 12*y" }, "valeur": "at(at(f, x, -2), y, -1)" }
+        }
+      ],
+      "indices": [
+        "Le système est $x^2 + y^2 = 5$ et $xy = 2$. Pense à $(x + y)^2$ et $(x - y)^2$.",
+        "Tu dois trouver 4 points critiques : $(2, 1)$, $(1, 2)$, $(-1, -2)$, $(-2, -1)$.",
+        "$r = 6x$, $s = 6y$, $t = 6x$, donc $rt - s^2 = 36(x^2 - y^2)$."
+      ],
+      "corrige": "**a)** $\\dfrac{\\partial f}{\\partial x} = 3x^2 + 3y^2 - 15$ et $\\dfrac{\\partial f}{\\partial y} = 6xy - 12$.\n\n**Points critiques :** $\\begin{cases} 3x^2 + 3y^2 - 15 = 0 \\\\ 6xy - 12 = 0 \\end{cases} \\iff \\begin{cases} x^2 + y^2 = 5 \\\\ xy = 2 \\end{cases}$\n\nAstuce : $(x + y)^2 = x^2 + y^2 + 2xy = 9$ donc $x + y = \\pm 3$, et $(x - y)^2 = x^2 + y^2 - 2xy = 1$ donc $x - y = \\pm 1$.\nOn obtient **4 points critiques** : $(2, 1)$, $(1, 2)$, $(-1, -2)$, $(-2, -1)$.\n\n**Dérivées d'ordre 2 :** $r = 6x$, $t = 6x$, $s = 6y$, donc $rt - s^2 = 36x^2 - 36y^2 = 36(x^2 - y^2)$.\n\n| Point | $rt - s^2$ | $r$ | Conclusion |\n|---|---|---|---|\n| $(2, 1)$ | $36 \\times 3 > 0$ | $12 > 0$ | **minimum** local |\n| $(1, 2)$ | $36 \\times (-3) < 0$ | | pas d'extremum (col) |\n| $(-1, -2)$ | $36 \\times (-3) < 0$ | | pas d'extremum (col) |\n| $(-2, -1)$ | $36 \\times 3 > 0$ | $-12 < 0$ | **maximum** local |\n\n**Valeurs :** $f(2, 1) = 8 + 6 - 30 - 12 = -28$ (minimum local) et $f(-2, -1) = -8 - 6 + 30 + 12 = 28$ (maximum local).",
+      "tags": ["extremum"]
+    },
+    {
+      "id": "ws-ex3",
+      "titre": "Une fonction dont les dérivées croisées diffèrent",
+      "niveau": 3,
+      "provenance": { "type": "prof", "source": "Workshop Fonctions à plusieurs variables – Ex. 3 (question c reconstituée)", "corrigeFourni": false },
+      "enonce": "Soit $f : \\mathbb{R}^2 \\to \\mathbb{R}$ définie par\n\n$$\nf(x, y) = \\begin{cases} y^2 \\sin\\left(\\dfrac{x}{y}\\right) & \\text{si } y \\neq 0 \\\\ 0 & \\text{si } y = 0 \\end{cases}\n$$\n\n:::attention[Énoncé corrigé]\nLe support écrit « $f : \\mathbb{R} \\to \\mathbb{R}^2$ » : c'est l'inverse, $f$ va de $\\mathbb{R}^2$ dans $\\mathbb{R}$. La question c) du support est incomplète ; elle est reconstituée ci-dessous.\n:::",
+      "questions": [
+        { "id": "a", "enonce": "a) Montrer que $f$ est continue sur $\\mathbb{R}^2$.", "reponse": { "type": "redige" } },
+        {
+          "id": "b",
+          "enonce": "b) Calculer les dérivées partielles en un point où $y \\neq 0$.",
+          "reponse": { "type": "expression", "attendus": ["y*cos(x/y)", "2*y*sin(x/y) - x*cos(x/y)"], "noms": ["\\dfrac{\\partial f}{\\partial x}", "\\dfrac{\\partial f}{\\partial y}"], "variables": ["x", "y"], "domaine": { "x": [-2, 2], "y": [0.5, 2] } },
+          "verif": { "type": "analyse", "definitions": { "f": "y^2*sin(x/y)" }, "variables": { "x": [-2, 2], "y": [0.5, 2] }, "zeros": ["R1 - D(f, x)", "R2 - D(f, y)"] }
+        },
+        {
+          "id": "c",
+          "enonce": "c) Calculer $\\dfrac{\\partial^2 f}{\\partial x \\partial y}(0, 0) = \\dfrac{\\partial}{\\partial x}\\left(\\dfrac{\\partial f}{\\partial y}\\right)(0, 0)$.",
+          "reponse": { "type": "numerique", "valeur": "0" },
+          "verif": { "type": "manuelle", "note": "Fonction définie par morceaux : calcul par limites (∂f/∂y(x,0) = 0 pour tout x), vérifié à la main." }
+        },
+        {
+          "id": "d",
+          "enonce": "d) Calculer $\\dfrac{\\partial^2 f}{\\partial y \\partial x}(0, 0) = \\dfrac{\\partial}{\\partial y}\\left(\\dfrac{\\partial f}{\\partial x}\\right)(0, 0)$.",
+          "reponse": { "type": "numerique", "valeur": "1" },
+          "verif": { "type": "manuelle", "note": "∂f/∂x(0,k) = k cos 0 = k pour k ≠ 0 et 0 en k = 0, donc la dérivée en 0 vaut 1 ; vérifié à la main." }
+        },
+        { "id": "e", "enonce": "e) Que déduit-on sur la régularité de $f$ ?", "reponse": { "type": "redige" } }
+      ],
+      "indices": [
+        "a) Pour $y \\neq 0$ c'est un produit/composée de fonctions continues. Sur l'axe $y = 0$ : $|f(x, y)| \\leq y^2$.",
+        "b) $\\frac{\\partial}{\\partial x}\\sin\\left(\\frac{x}{y}\\right) = \\frac{1}{y}\\cos\\left(\\frac{x}{y}\\right)$ et $\\frac{\\partial}{\\partial y}\\sin\\left(\\frac{x}{y}\\right) = -\\frac{x}{y^2}\\cos\\left(\\frac{x}{y}\\right)$.",
+        "c) et d) Reviens à la définition par une limite. Sur l'axe $y = 0$, $f$ est nulle."
+      ],
+      "corrige": "**a) Continuité.** Si $y \\neq 0$, $f$ est obtenue à partir de fonctions continues (produit, quotient, sinus) : elle est continue. En un point $(x_0, 0)$ de l'axe : comme $|\\sin| \\leq 1$, on a $|f(x, y)| \\leq y^2$, qui tend vers 0. Donc $\\lim f(x, y) = 0 = f(x_0, 0)$ : $f$ est continue aussi sur l'axe, donc sur tout $\\mathbb{R}^2$.\n\n**b) Si $y \\neq 0$** :\n\n$$\n\\frac{\\partial f}{\\partial x} = y^2 \\times \\frac{1}{y}\\cos\\left(\\frac{x}{y}\\right) = y\\cos\\left(\\frac{x}{y}\\right)\n\\qquad\n\\frac{\\partial f}{\\partial y} = 2y\\sin\\left(\\frac{x}{y}\\right) + y^2 \\times \\left(-\\frac{x}{y^2}\\right)\\cos\\left(\\frac{x}{y}\\right) = 2y\\sin\\left(\\frac{x}{y}\\right) - x\\cos\\left(\\frac{x}{y}\\right)\n$$\n\nSur l'axe ($y = 0$), avec la définition : $\\frac{\\partial f}{\\partial x}(x_0, 0) = \\lim_{h \\to 0}\\frac{f(x_0 + h, 0) - 0}{h} = 0$ et $\\frac{\\partial f}{\\partial y}(x_0, 0) = \\lim_{k \\to 0}\\frac{k^2\\sin(x_0/k)}{k} = \\lim_{k \\to 0} k\\sin(x_0/k) = 0$.\n\n**c)** Sur l'axe, $\\frac{\\partial f}{\\partial y}(x, 0) = 0$ pour **tout** $x$. On dérive cette fonction nulle par rapport à $x$ : $\\dfrac{\\partial^2 f}{\\partial x \\partial y}(0, 0) = 0$.\n\n**d)** On a $\\frac{\\partial f}{\\partial x}(0, k) = k\\cos(0) = k$ si $k \\neq 0$, et $0$ si $k = 0$. Donc\n\n$$\n\\frac{\\partial^2 f}{\\partial y \\partial x}(0, 0) = \\lim_{k \\to 0} \\frac{\\frac{\\partial f}{\\partial x}(0, k) - \\frac{\\partial f}{\\partial x}(0, 0)}{k} = \\lim_{k \\to 0} \\frac{k - 0}{k} = 1\n$$\n\n**e)** Les dérivées croisées en $(0, 0)$ sont **différentes** ($0 \\neq 1$). D'après le théorème de Schwarz, si $f$ était de classe $C^2$, elles seraient égales. Donc **$f$ n'est pas de classe $C^2$** en $(0, 0)$ (ses dérivées d'ordre 2 n'y sont pas continues), même si elle est continue et admet des dérivées partielles partout.",
+      "tags": ["schwarz", "continuite"]
+    },
+    {
+      "id": "ws-ex4",
+      "titre": "Points critiques de $(x-1)(y-2)(x+y-6)$",
+      "niveau": 2,
+      "provenance": { "type": "prof", "source": "Workshop Fonctions à plusieurs variables – Ex. 4", "corrigeFourni": false },
+      "enonce": "On note $F : \\mathbb{R}^2 \\to \\mathbb{R}$ la fonction définie par\n\n$$\nF(x, y) = (x - 1)(y - 2)(x + y - 6)\n$$\n\n(Le support écrit « $F : \\mathbb{R} \\to \\mathbb{R}^2$ », coquille corrigée.)",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Calculer les dérivées partielles de $F$ (forme factorisée conseillée).",
+          "reponse": { "type": "expression", "attendus": ["(y - 2)*(2*x + y - 7)", "(x - 1)*(x + 2*y - 8)"], "noms": ["\\dfrac{\\partial F}{\\partial x}", "\\dfrac{\\partial F}{\\partial y}"], "variables": ["x", "y"] },
+          "verif": { "type": "analyse", "definitions": { "F": "(x - 1)*(y - 2)*(x + y - 6)" }, "variables": { "x": [-3, 5], "y": [-3, 5] }, "zeros": ["R1 - D(F, x)", "R2 - D(F, y)"] }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Montrer que $(4, 2)$ et $(2, 3)$ sont des points critiques de $F$.",
+          "reponse": { "type": "redige" },
+          "verif": { "type": "analyse", "definitions": { "F": "(x - 1)*(y - 2)*(x + y - 6)" }, "zeros": ["at(at(D(F, x), x, 4), y, 2)", "at(at(D(F, y), x, 4), y, 2)", "at(at(D(F, x), x, 2), y, 3)", "at(at(D(F, y), x, 2), y, 3)"] }
+        },
+        {
+          "id": "c",
+          "enonce": "c) $F$ présente-t-elle un extremum local au point $(4, 2)$ ?",
+          "reponse": { "type": "choix", "options": [ { "texte": "Oui, un minimum local", "valeur": 1 }, { "texte": "Oui, un maximum local", "valeur": -1 }, { "texte": "Non, pas d'extremum (col)", "valeur": 0 }, { "texte": "On ne peut pas conclure avec $rt - s^2$", "valeur": 0.5 } ], "bonne": 2 },
+          "verif": { "type": "analyse", "definitions": { "F": "(x - 1)*(y - 2)*(x + y - 6)" }, "valeur": "nature(F, x, y, 4, 2)" }
+        },
+        {
+          "id": "d",
+          "enonce": "d) $F$ présente-t-elle un extremum local au point $(2, 3)$ ?",
+          "reponse": { "type": "choix", "options": [ { "texte": "Oui, un minimum local", "valeur": 1 }, { "texte": "Oui, un maximum local", "valeur": -1 }, { "texte": "Non, pas d'extremum (col)", "valeur": 0 }, { "texte": "On ne peut pas conclure avec $rt - s^2$", "valeur": 0.5 } ], "bonne": 0 },
+          "verif": { "type": "analyse", "definitions": { "F": "(x - 1)*(y - 2)*(x + y - 6)" }, "valeur": "nature(F, x, y, 2, 3)" }
+        }
+      ],
+      "indices": [
+        "Pour $\\frac{\\partial F}{\\partial x}$, $(y - 2)$ est une constante : dérive le produit $(x - 1)(x + y - 6)$ avec $(uv)' = u'v + uv'$.",
+        "Tu dois trouver $\\frac{\\partial F}{\\partial x} = (y - 2)(2x + y - 7)$.",
+        "$r = 2(y - 2)$, $t = 2(x - 1)$, $s = 2x + 2y - 9$."
+      ],
+      "corrige": "**a)** Par rapport à $x$ ($y - 2$ est une constante) : $(x - 1)(x + y - 6)$ se dérive en $1 \\times (x + y - 6) + (x - 1) \\times 1 = 2x + y - 7$. Donc\n\n$$\n\\frac{\\partial F}{\\partial x} = (y - 2)(2x + y - 7) \\qquad \\frac{\\partial F}{\\partial y} = (x - 1)(x + 2y - 8)\n$$\n\n(même raisonnement pour $y$ : $(y - 2)(x + y - 6)$ se dérive en $x + 2y - 8$).\n\n**b)** En $(4, 2)$ : $\\frac{\\partial F}{\\partial x} = 0 \\times (\\dots) = 0$ et $\\frac{\\partial F}{\\partial y} = 3 \\times (4 + 4 - 8) = 0$.\nEn $(2, 3)$ : $\\frac{\\partial F}{\\partial x} = 1 \\times (4 + 3 - 7) = 0$ et $\\frac{\\partial F}{\\partial y} = 1 \\times (2 + 6 - 8) = 0$. Ce sont bien deux points critiques.\n\n**Dérivées d'ordre 2 :** $r = \\frac{\\partial^2 F}{\\partial x^2} = 2(y - 2)$, $t = \\frac{\\partial^2 F}{\\partial y^2} = 2(x - 1)$, $s = \\frac{\\partial}{\\partial y}\\big[(y - 2)(2x + y - 7)\\big] = (2x + y - 7) + (y - 2) = 2x + 2y - 9$.\n\n**c)** En $(4, 2)$ : $r = 0$, $t = 6$, $s = 3$, donc $rt - s^2 = -9 < 0$ : **pas d'extremum** (col).\n\n**d)** En $(2, 3)$ : $r = 2$, $t = 2$, $s = 1$, donc $rt - s^2 = 4 - 1 = 3 > 0$ et $r > 0$ : **minimum local**, qui vaut $F(2, 3) = 1 \\times 1 \\times (-1) = -1$.",
+      "tags": ["extremum", "derivees"]
+    },
+    {
+      "id": "aj-derivees",
+      "titre": "Dérivées partielles d'un polynôme",
+      "niveau": 1,
+      "provenance": { "type": "ajoute" },
+      "enonce": "Soit $f(x, y) = x^3y^2 - 4xy + 5y$. Calculer $\\dfrac{\\partial f}{\\partial x}$ et $\\dfrac{\\partial f}{\\partial y}$.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "expression", "attendus": ["3*x^2*y^2 - 4*y", "2*x^3*y - 4*x + 5"], "noms": ["\\dfrac{\\partial f}{\\partial x}", "\\dfrac{\\partial f}{\\partial y}"], "variables": ["x", "y"] },
+          "verif": { "type": "analyse", "definitions": { "f": "x^3*y^2 - 4*x*y + 5*y" }, "variables": { "x": [-2, 2], "y": [-2, 2] }, "zeros": ["R1 - D(f, x)", "R2 - D(f, y)"] }
+        }
+      ],
+      "indices": [
+        "Pour $\\frac{\\partial f}{\\partial x}$ : $y$ est une constante. Le terme $5y$ ne contient pas de $x$.",
+        "Pour $\\frac{\\partial f}{\\partial y}$ : $x$ est une constante. $x^3y^2 \\to x^3 \\times 2y$."
+      ],
+      "corrige": "Terme par terme :\n\n| Terme | $\\frac{\\partial}{\\partial x}$ ($y$ constant) | $\\frac{\\partial}{\\partial y}$ ($x$ constant) |\n|---|---|---|\n| $x^3y^2$ | $3x^2y^2$ | $2x^3y$ |\n| $-4xy$ | $-4y$ | $-4x$ |\n| $5y$ | $0$ | $5$ |\n\n$$\n\\frac{\\partial f}{\\partial x} = 3x^2y^2 - 4y \\qquad \\frac{\\partial f}{\\partial y} = 2x^3y - 4x + 5\n$$",
+      "tags": ["derivees"]
+    },
+    {
+      "id": "aj-schwarz",
+      "titre": "Dérivée croisée et théorème de Schwarz",
+      "niveau": 2,
+      "provenance": { "type": "ajoute" },
+      "enonce": "Soit $f(x, y) = x\\,e^{y} + x^3y$.\n\nCalculer la dérivée croisée $s = \\dfrac{\\partial^2 f}{\\partial x \\partial y}$, puis vérifier le théorème de Schwarz.",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "expression", "attendus": ["exp(y) + 3*x^2"], "noms": ["\\dfrac{\\partial^2 f}{\\partial x \\partial y}"], "variables": ["x", "y"] },
+          "verif": { "type": "analyse", "definitions": { "f": "x*exp(y) + x^3*y" }, "variables": { "x": [-2, 2], "y": [-1, 1] }, "zeros": ["R - D(D(f, y), x)", "R - D(D(f, x), y)"], "tolerance": 1e-5 }
+        }
+      ],
+      "indices": [
+        "Calcule d'abord $\\frac{\\partial f}{\\partial x}$ et $\\frac{\\partial f}{\\partial y}$. La dérivée de $e^y$ par rapport à $y$ est $e^y$.",
+        "$\\frac{\\partial^2 f}{\\partial x \\partial y} = \\frac{\\partial}{\\partial x}\\left(\\frac{\\partial f}{\\partial y}\\right)$."
+      ],
+      "corrige": "**Ordre 1 :** $\\dfrac{\\partial f}{\\partial x} = e^{y} + 3x^2y$ et $\\dfrac{\\partial f}{\\partial y} = x\\,e^{y} + x^3$.\n\n**Dérivées croisées :**\n\n$$\n\\frac{\\partial^2 f}{\\partial x \\partial y} = \\frac{\\partial}{\\partial x}\\left(x\\,e^{y} + x^3\\right) = e^{y} + 3x^2\n\\qquad\n\\frac{\\partial^2 f}{\\partial y \\partial x} = \\frac{\\partial}{\\partial y}\\left(e^{y} + 3x^2y\\right) = e^{y} + 3x^2\n$$\n\nElles sont égales : le théorème de Schwarz est vérifié ($f$ est de classe $C^2$).",
+      "tags": ["schwarz", "derivees"]
+    },
+    {
+      "id": "aj-extremum",
+      "titre": "Extremum de $x^2 + xy + y^2 - 3x$",
+      "niveau": 2,
+      "provenance": { "type": "ajoute" },
+      "enonce": "Soit $f(x, y) = x^2 + xy + y^2 - 3x$.",
+      "questions": [
+        {
+          "id": "a",
+          "enonce": "a) Donner l'unique point critique de $f$.",
+          "reponse": { "type": "vecteur", "noms": ["x", "y"], "valeurs": ["2", "-1"] },
+          "verif": { "type": "analyse", "definitions": { "f": "x^2 + x*y + y^2 - 3*x" }, "zeros": ["at(at(D(f, x), x, R1), y, R2)", "at(at(D(f, y), x, R1), y, R2)"] }
+        },
+        {
+          "id": "b",
+          "enonce": "b) Quelle est sa nature ?",
+          "reponse": { "type": "choix", "options": [ { "texte": "Un minimum local", "valeur": 1 }, { "texte": "Un maximum local", "valeur": -1 }, { "texte": "Pas d'extremum (col)", "valeur": 0 }, { "texte": "On ne peut pas conclure", "valeur": 0.5 } ], "bonne": 0 },
+          "verif": { "type": "analyse", "definitions": { "f": "x^2 + x*y + y^2 - 3*x" }, "valeur": "nature(f, x, y, 2, -1)" }
+        },
+        {
+          "id": "c",
+          "enonce": "c) Valeur de $f$ en ce point.",
+          "reponse": { "type": "numerique", "valeur": "-3" },
+          "verif": { "type": "analyse", "definitions": { "f": "x^2 + x*y + y^2 - 3*x" }, "valeur": "at(at(f, x, 2), y, -1)" }
+        }
+      ],
+      "indices": [
+        "$\\frac{\\partial f}{\\partial x} = 2x + y - 3$ et $\\frac{\\partial f}{\\partial y} = x + 2y$.",
+        "La 2e équation donne $x = -2y$ : remplace dans la 1re.",
+        "$r = 2$, $s = 1$, $t = 2$."
+      ],
+      "corrige": "**a)** $\\begin{cases} \\dfrac{\\partial f}{\\partial x} = 2x + y - 3 = 0 \\\\[2mm] \\dfrac{\\partial f}{\\partial y} = x + 2y = 0 \\end{cases}$. La 2e équation donne $x = -2y$ ; dans la 1re : $-4y + y - 3 = 0$, donc $y = -1$ et $x = 2$. Point critique : $(2 ; -1)$.\n\n**b)** $r = 2$, $s = 1$, $t = 2$ (constants) : $rt - s^2 = 4 - 1 = 3 > 0$ et $r = 2 > 0$ : **minimum local**.\n\n**c)** $f(2, -1) = 4 - 2 + 1 - 6 = -3$.",
+      "tags": ["extremum"]
+    },
+    {
+      "id": "aj-limite",
+      "titre": "La limite de $\\frac{xy}{x^2 + y^2}$ en $(0, 0)$",
+      "niveau": 2,
+      "provenance": { "type": "ajoute" },
+      "enonce": "Que vaut $\\displaystyle\\lim_{(x,y)\\to(0,0)} \\frac{xy}{x^2 + y^2}$ ?",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "choix", "options": [ { "texte": "$0$" }, { "texte": "$\\dfrac{1}{2}$" }, { "texte": "$+\\infty$" }, { "texte": "Elle n'existe pas" } ], "bonne": 3 },
+          "verif": { "type": "analyse", "definitions": { "g": "x*y/(x^2 + y^2)" }, "zeros": ["at(at(g, x, 0.001), y, 0)", "at(at(g, x, 0.001), y, 0.001) - 1/2", "at(at(g, x, 0.00001), y, 0.00001) - 1/2"] }
+        }
+      ],
+      "indices": [
+        "Remplacer donne $\\frac{0}{0}$ : forme indéterminée.",
+        "Approche $(0, 0)$ le long de l'axe des $x$ ($y = 0$), puis le long de la droite $y = x$."
+      ],
+      "corrige": "En remplaçant, on obtient $\\frac{0}{0}$ : on cherche deux chemins.\n\n- Le long de l'axe des $x$ ($y = 0$, $x \\neq 0$) : $\\dfrac{x \\times 0}{x^2} = 0$, la limite vaut $0$.\n- Le long de la droite $y = x$ ($x \\neq 0$) : $\\dfrac{x \\times x}{x^2 + x^2} = \\dfrac{x^2}{2x^2} = \\dfrac{1}{2}$, la limite vaut $\\frac{1}{2}$.\n\nDeux chemins, deux résultats différents : **la limite n'existe pas**.",
+      "tags": ["limite"]
+    },
+    {
+      "id": "aj-domaine",
+      "titre": "Domaine de $\\sqrt{x^2 + y^2 - 4}$",
+      "niveau": 1,
+      "provenance": { "type": "ajoute" },
+      "enonce": "Quel est l'ensemble de définition de $f(x, y) = \\sqrt{x^2 + y^2 - 4}$ ?",
+      "questions": [
+        {
+          "id": "q1",
+          "reponse": { "type": "choix", "options": [ { "texte": "L'extérieur du cercle de centre $O$ et de rayon 2, cercle compris" }, { "texte": "L'intérieur du disque de centre $O$ et de rayon 2" }, { "texte": "L'extérieur du cercle de centre $O$ et de rayon 4, cercle compris" }, { "texte": "Tout le plan $\\mathbb{R}^2$" } ], "bonne": 0 },
+          "verif": { "type": "manuelle", "note": "x² + y² − 4 ≥ 0 ⟺ distance à O ≥ 2 : vérifié à la main." }
+        }
+      ],
+      "indices": [
+        "Sous la racine, il faut $x^2 + y^2 - 4 \\geq 0$.",
+        "$x^2 + y^2$ est le carré de la distance du point $(x, y)$ à l'origine $O$."
+      ],
+      "corrige": "Il faut $x^2 + y^2 - 4 \\geq 0$, c'est-à-dire $x^2 + y^2 \\geq 4$.\nOr $x^2 + y^2 = d(O, M)^2$ (Pythagore). La condition s'écrit $d(O, M)^2 \\geq 4$, soit $d(O, M) \\geq 2$ : le point est **à distance au moins 2 de l'origine**.\n\n$D_f$ est donc l'**extérieur du cercle de centre $O$ et de rayon 2**, cercle compris (car $\\sqrt{0}$ existe).\nPiège : le rayon est $\\sqrt{4} = 2$, pas 4.",
+      "tags": ["domaine"]
+    }
+  ]
+}

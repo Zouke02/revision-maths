@@ -1,0 +1,164 @@
+{
+  "qcm": [
+    {
+      "id": "domaine-racine",
+      "niveau": 1,
+      "question": "Quel est l'ensemble de définition de $g(x, y) = \\sqrt{4 - 2x + y}$ ?",
+      "options": [
+        { "texte": "$\\{(x, y) \\,;\\, y \\geq 2x - 4\\}$", "correct": true, "explication": "Sous une racine, il faut $\\geq 0$ : $4 - 2x + y \\geq 0 \\iff y \\geq 2x - 4$. La droite est comprise (on peut avoir $\\sqrt{0} = 0$)." },
+        { "texte": "$\\{(x, y) \\,;\\, y > 2x - 4\\}$", "explication": "Inégalité trop stricte : $\\sqrt{0} = 0$ existe, donc les points de la droite $y = 2x - 4$ sont dans le domaine." },
+        { "texte": "$\\{(x, y) \\,;\\, y \\leq 2x - 4\\}$", "explication": "Erreur de sens : en isolant $y$ dans $4 - 2x + y \\geq 0$, on obtient $y \\geq 2x - 4$ (on ajoute $2x - 4$ des deux côtés, le sens ne change pas)." },
+        { "texte": "$\\mathbb{R}^2$", "explication": "Non : la racine carrée d'un nombre négatif n'existe pas. Par exemple $(x, y) = (5, 0)$ donne $\\sqrt{-6}$." }
+      ]
+    },
+    {
+      "id": "domaine-ln",
+      "niveau": 1,
+      "question": "Quel est l'ensemble de définition de $f(x, y) = \\ln(x - y)$ ?",
+      "options": [
+        { "texte": "les points tels que $x > y$", "correct": true, "explication": "Dans un logarithme, il faut **strictement** positif : $x - y > 0 \\iff x > y$ (demi-plan sous la droite $y = x$, droite exclue)." },
+        { "texte": "les points tels que $x \\geq y$", "explication": "$\\ln(0)$ n'existe pas : il faut $x - y > 0$, au sens **strict**." },
+        { "texte": "les points tels que $y > x$", "explication": "Inversion : $x - y > 0$ donne $x > y$." },
+        { "texte": "les points tels que $x \\neq y$", "explication": "Ce serait la condition pour un dénominateur $x - y$. Pour un logarithme, il faut que ce soit **positif**, pas seulement non nul." }
+      ]
+    },
+    {
+      "id": "distance",
+      "niveau": 1,
+      "question": "Quelle est la distance euclidienne entre $A = (1, 2)$ et $B = (4, 6)$ ?",
+      "options": [
+        { "valeur": 5, "correct": true, "explication": "$d(A, B) = \\sqrt{(4 - 1)^2 + (6 - 2)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$ (triangle 3-4-5)." },
+        { "valeur": 7, "explication": "Tu as additionné les écarts $3 + 4$. Il faut utiliser Pythagore : $\\sqrt{3^2 + 4^2}$." },
+        { "valeur": 25, "explication": "C'est le carré de la distance : il manque la racine carrée." },
+        { "valeur": 1, "explication": "Tu as fait $4 - 3$ au lieu de $\\sqrt{3^2 + 4^2}$." }
+      ],
+      "verif": { "type": "analyse", "valeur": "sqrt((4-1)^2 + (6-2)^2)" }
+    },
+    {
+      "id": "limite-continue",
+      "niveau": 1,
+      "question": "Que vaut $\\displaystyle\\lim_{(x,y)\\to(3,4)} \\frac{x^2 - y^2}{\\sqrt{x^2 + y^2}}$ ?",
+      "options": [
+        { "texte": "$-\\dfrac{7}{5}$", "valeur": "-7/5", "correct": true, "explication": "La fonction est continue en $(3, 4)$, on remplace : $\\dfrac{9 - 16}{\\sqrt{25}} = -\\dfrac{7}{5}$." },
+        { "texte": "$-\\dfrac{7}{25}$", "valeur": "-7/25", "explication": "Tu as oublié la racine carrée au dénominateur : $\\sqrt{25} = 5$." },
+        { "texte": "$\\dfrac{7}{5}$", "valeur": "7/5", "explication": "Erreur de signe : $x^2 - y^2 = 9 - 16 = -7$." },
+        { "texte": "La limite n'existe pas", "explication": "La fonction est continue en $(3, 4)$ (dénominateur non nul) : la limite existe et vaut la valeur de la fonction." }
+      ],
+      "verif": { "type": "analyse", "definitions": { "g": "(x^2 - y^2)/sqrt(x^2 + y^2)" }, "valeur": "at(at(g, x, 3), y, 4)" }
+    },
+    {
+      "id": "limite-inexistante",
+      "niveau": 2,
+      "question": "Pour montrer que $\\displaystyle\\lim_{(x,y)\\to(0,0)} f(x, y)$ n'existe pas, il suffit :",
+      "options": [
+        { "texte": "de trouver deux façons d'approcher $(0, 0)$ qui donnent deux limites différentes", "correct": true, "explication": "La limite doit être la même **quel que soit le chemin**. Deux chemins, deux résultats : pas de limite. Par exemple les limites successives ($y \\to 0$ puis $x \\to 0$, et l'inverse)." },
+        { "texte": "de vérifier que $f(0, 0)$ n'est pas défini", "explication": "Une fonction peut avoir une limite en un point où elle n'est pas définie (comme $\\frac{\\sin x}{x}$ en 0)." },
+        { "texte": "de calculer la limite le long de l'axe des $x$ seulement", "explication": "Un seul chemin ne suffit pas : il faut en trouver **deux** qui donnent des résultats différents." },
+        { "texte": "de remplacer $x$ et $y$ par 0 et d'obtenir $\\frac{0}{0}$", "explication": "$\\frac{0}{0}$ est une forme indéterminée : la limite peut exister ou non. Il faut chercher plus loin." }
+      ]
+    },
+    {
+      "id": "derivee-x",
+      "niveau": 1,
+      "question": "Soit $f(x, y) = x^2y + y^2 + 3x$. Que vaut $\\dfrac{\\partial f}{\\partial x}$ ?",
+      "options": [
+        { "texte": "$2xy + 3$", "valeur": 15, "correct": true, "explication": "On dérive par rapport à $x$ en traitant $y$ comme une constante : $x^2y \\to 2xy$, $y^2 \\to 0$, $3x \\to 3$." },
+        { "texte": "$2xy + 2y + 3$", "valeur": 21, "explication": "$y^2$ ne contient pas de $x$ : c'est une constante pour $\\frac{\\partial}{\\partial x}$, sa dérivée est $0$." },
+        { "texte": "$x^2 + 2y$", "valeur": 10, "explication": "C'est $\\dfrac{\\partial f}{\\partial y}$ (dérivée par rapport à $y$)." },
+        { "texte": "$2x + 3$", "valeur": 7, "explication": "Le $y$ de $x^2y$ reste en facteur : $\\frac{\\partial}{\\partial x}(x^2y) = 2x \\cdot y$." }
+      ],
+      "explication": "(Les valeurs servent à la vérification automatique : ce sont les dérivées calculées au point $(2, 3)$.)",
+      "verif": { "type": "analyse", "definitions": { "f": "x^2*y + y^2 + 3*x" }, "valeur": "at(at(D(f, x), x, 2), y, 3)" }
+    },
+    {
+      "id": "schwarz",
+      "niveau": 1,
+      "question": "Que dit le théorème de Schwarz pour une fonction de classe $C^2$ ?",
+      "options": [
+        { "texte": "$\\dfrac{\\partial^2 f}{\\partial x \\partial y} = \\dfrac{\\partial^2 f}{\\partial y \\partial x}$", "correct": true, "explication": "Les deux dérivées croisées sont égales : l'ordre de dérivation n'a pas d'importance." },
+        { "texte": "$\\dfrac{\\partial^2 f}{\\partial x^2} = \\dfrac{\\partial^2 f}{\\partial y^2}$", "explication": "Ce sont $r$ et $t$, qui sont différents en général (ex. $f = x^2$ : $r = 2$, $t = 0$)." },
+        { "texte": "$\\dfrac{\\partial f}{\\partial x} = \\dfrac{\\partial f}{\\partial y}$", "explication": "Les dérivées d'ordre 1 n'ont aucune raison d'être égales (ex. $f = x$ : $1$ et $0$)." },
+        { "texte": "$f$ admet toujours un extremum", "explication": "Schwarz parle des dérivées croisées, pas des extremums." }
+      ]
+    },
+    {
+      "id": "point-critique",
+      "niveau": 1,
+      "question": "Un point critique de $f$ est un point où :",
+      "options": [
+        { "texte": "$\\dfrac{\\partial f}{\\partial x} = 0$ **et** $\\dfrac{\\partial f}{\\partial y} = 0$", "correct": true, "explication": "Les **deux** dérivées partielles d'ordre 1 sont nulles : la carte est « plate » en ce point." },
+        { "texte": "$\\dfrac{\\partial f}{\\partial x} = 0$ **ou** $\\dfrac{\\partial f}{\\partial y} = 0$", "explication": "Il faut que les deux soient nulles **en même temps** (un système, pas une seule équation)." },
+        { "texte": "$f(x, y) = 0$", "explication": "La valeur de $f$ n'a rien à voir : on regarde les dérivées." },
+        { "texte": "$rt - s^2 = 0$", "explication": "$rt - s^2$ sert **ensuite** à trouver la nature d'un point critique." }
+      ]
+    },
+    {
+      "id": "nature-max",
+      "niveau": 1,
+      "question": "En un point critique, on trouve $rt - s^2 > 0$ et $r < 0$. C'est :",
+      "options": [
+        { "texte": "un maximum local", "correct": true, "explication": "$rt - s^2 > 0$ : extremum ; $r < 0$ : la courbe « tourne vers le bas », c'est un **maximum**." },
+        { "texte": "un minimum local", "explication": "Minimum si $r > 0$. Ici $r < 0$." },
+        { "texte": "pas un extremum (col)", "explication": "C'est le cas $rt - s^2 < 0$." },
+        { "texte": "on ne peut pas conclure", "explication": "C'est le cas $rt - s^2 = 0$." }
+      ]
+    },
+    {
+      "id": "nature-col",
+      "niveau": 2,
+      "question": "Quelle est la nature du point critique $(0, 0)$ de $f(x, y) = 3xy - x^3 - y^3$ ?",
+      "options": [
+        { "texte": "pas d'extremum (col)", "valeur": 0, "correct": true, "explication": "$r = -6x = 0$, $t = -6y = 0$, $s = 3$ : $rt - s^2 = -9 < 0$, donc pas d'extremum." },
+        { "texte": "un maximum local", "valeur": -1, "explication": "Le maximum est en $(1, 1)$. En $(0, 0)$, $rt - s^2 = -9 < 0$." },
+        { "texte": "un minimum local", "valeur": 1, "explication": "Il faudrait $rt - s^2 > 0$ et $r > 0$. Ici $rt - s^2 = -9$." },
+        { "texte": "on ne peut pas conclure", "valeur": 0.5, "explication": "On ne peut pas conclure seulement si $rt - s^2 = 0$. Ici il vaut $-9$." }
+      ],
+      "verif": { "type": "analyse", "definitions": { "f": "3*x*y - x^3 - y^3" }, "valeur": "nature(f, x, y, 0, 0)" }
+    },
+    {
+      "id": "valeur-r",
+      "niveau": 2,
+      "question": "Soit $f(x, y) = x^2y^3 + 2x - y$. Que vaut $r = \\dfrac{\\partial^2 f}{\\partial x^2}$ au point $(1, -1)$ ?",
+      "options": [
+        { "valeur": -2, "correct": true, "explication": "$\\dfrac{\\partial f}{\\partial x} = 2xy^3 + 2$, puis $\\dfrac{\\partial^2 f}{\\partial x^2} = 2y^3$. En $(1, -1)$ : $2 \\times (-1)^3 = -2$." },
+        { "valeur": 2, "explication": "Erreur de signe : $(-1)^3 = -1$, donc $2y^3 = -2$." },
+        { "valeur": 6, "explication": "C'est $s = \\frac{\\partial^2 f}{\\partial x \\partial y} = 6xy^2$ en $(1, -1)$. Pour $r$, on dérive deux fois par rapport à $x$." },
+        { "valeur": 0, "explication": "Après la première dérivation, il reste $2xy^3$ : dérivé encore par rapport à $x$, cela donne $2y^3$, pas 0." }
+      ],
+      "verif": { "type": "analyse", "definitions": { "f": "x^2*y^3 + 2*x - y" }, "valeur": "at(at(D(D(f, x), x), x, 1), y, -1)", "tolerance": 1e-5 }
+    },
+    {
+      "id": "monge",
+      "niveau": 1,
+      "question": "Dans la notation de Monge, que désigne $q$ ?",
+      "options": [
+        { "texte": "$\\dfrac{\\partial f}{\\partial y}$", "correct": true, "explication": "$p = \\frac{\\partial f}{\\partial x}$, $q = \\frac{\\partial f}{\\partial y}$ (ordre 1) ; $r$, $s$, $t$ sont les dérivées d'ordre 2." },
+        { "texte": "$\\dfrac{\\partial f}{\\partial x}$", "explication": "C'est $p$." },
+        { "texte": "$\\dfrac{\\partial^2 f}{\\partial x \\partial y}$", "explication": "C'est $s$." },
+        { "texte": "$\\dfrac{\\partial^2 f}{\\partial y^2}$", "explication": "C'est $t$." }
+      ]
+    },
+    {
+      "id": "fonction-partielle",
+      "niveau": 1,
+      "question": "La fonction partielle $f_x$ associée à $f(x, y)$ est :",
+      "options": [
+        { "texte": "$x \\mapsto f(x, y)$, avec $y$ fixé", "correct": true, "explication": "On « gèle » $y$ (c'est un paramètre) et on regarde $f$ comme une fonction de $x$ seule." },
+        { "texte": "$y \\mapsto f(x, y)$, avec $x$ fixé", "explication": "C'est $f_y$." },
+        { "texte": "la dérivée $\\dfrac{\\partial f}{\\partial x}$", "explication": "La dérivée partielle est la **dérivée** de la fonction partielle, pas la fonction partielle elle-même." },
+        { "texte": "la fonction $f(x, 0)$ uniquement", "explication": "$y$ est fixé, mais pas forcément à 0 : il peut prendre n'importe quelle valeur fixée." }
+      ]
+    },
+    {
+      "id": "classe-c1",
+      "niveau": 2,
+      "question": "Une fonction $f$ est de classe $C^1$ sur un ouvert $U$ si :",
+      "options": [
+        { "texte": "ses deux dérivées partielles existent et sont continues sur $U$", "correct": true, "explication": "C'est la définition du cours. Elle donne alors l'approximation affine (plan tangent)." },
+        { "texte": "elle est continue sur $U$", "explication": "Être continue ne suffit pas : il faut que les **dérivées partielles** existent et soient continues." },
+        { "texte": "ses dérivées partielles existent sur $U$", "explication": "Il faut en plus qu'elles soient **continues**." },
+        { "texte": "elle admet un extremum sur $U$", "explication": "Aucun rapport : $C^1$ parle de la régularité des dérivées." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "qcm": [
+    {
+      "id": "aire-rectangle",
+      "niveau": 1,
+      "question": "Que vaut $\\iint_{[a,b]\\times[c,d]} 1\\,dx\\,dy$ ?",
+      "options": [
+        { "texte": "$(b - a)(d - c)$, l'aire du rectangle", "correct": true, "explication": "Intégrer la fonction 1 donne l'**aire** du domaine : largeur × hauteur." },
+        { "texte": "$(b - a) + (d - c)$", "explication": "On multiplie les longueurs des côtés, on ne les additionne pas." },
+        { "texte": "$2(b - a) + 2(d - c)$", "explication": "Ça, c'est le **périmètre** du rectangle." },
+        { "texte": "$0$", "explication": "La fonction 1 est positive : l'intégrale est l'aire, strictement positive." }
+      ]
+    },
+    {
+      "id": "fubini-ordre",
+      "niveau": 1,
+      "question": "Pour $f$ continue sur un rectangle, que dit le théorème de Fubini ?",
+      "options": [
+        { "texte": "On peut intégrer d'abord en $y$ puis en $x$, ou l'inverse : le résultat est le même", "correct": true, "explication": "$\\iint_{\\mathcal{R}} f = \\int_a^b\\left(\\int_c^d f\\,dy\\right)dx = \\int_c^d\\left(\\int_a^b f\\,dx\\right)dy$." },
+        { "texte": "Il faut toujours intégrer d'abord par rapport à $x$", "explication": "L'ordre est libre (sur un rectangle). On choisit celui qui rend les calculs les plus simples." },
+        { "texte": "L'intégrale double est le produit des deux intégrales simples", "explication": "Seulement si les variables sont **séparées** : $f(x, y) = g(x)h(y)$." },
+        { "texte": "L'intégrale double vaut toujours l'aire du domaine", "explication": "C'est le cas seulement pour $f = 1$." }
+      ]
+    },
+    {
+      "id": "separees",
+      "niveau": 1,
+      "question": "Que vaut $\\iint_{[0,1]\\times[0,2]} xy\\,dx\\,dy$ ?",
+      "options": [
+        { "valeur": 1, "correct": true, "explication": "Variables séparées : $\\left(\\int_0^1 x\\,dx\\right)\\left(\\int_0^2 y\\,dy\\right) = \\frac{1}{2} \\times 2 = 1$." },
+        { "valeur": 2, "explication": "$\\int_0^1 x\\,dx = \\frac{1}{2}$, pas 1." },
+        { "valeur": "1/4", "explication": "$\\int_0^2 y\\,dy = \\left[\\frac{y^2}{2}\\right]_0^2 = 2$, pas $\\frac{1}{2}$." },
+        { "valeur": "5/2", "explication": "Il faut **multiplier** les deux intégrales simples ($\\frac{1}{2} \\times 2$), pas les additionner." }
+      ],
+      "verif": { "type": "analyse", "valeur": "I(I(x*y, x, 0, 1), y, 0, 2)" }
+    },
+    {
+      "id": "bornes-triangle",
+      "niveau": 2,
+      "question": "Le domaine est le triangle $x \\geq 0$, $y \\geq 0$, $x + y \\leq 1$. Quelle écriture est correcte ?",
+      "options": [
+        { "texte": "$\\displaystyle\\int_0^1 \\left(\\int_0^{1-x} f(x, y)\\,dy\\right)dx$", "correct": true, "explication": "$x$ va de 0 à 1 (nombres) ; pour $x$ fixé, $y$ va de 0 jusqu'à la droite $y = 1 - x$." },
+        { "texte": "$\\displaystyle\\int_0^{1-x} \\left(\\int_0^1 f(x, y)\\,dy\\right)dx$", "explication": "Les bornes de l'intégrale **extérieure** doivent être des nombres : $1 - x$ ne peut pas y être." },
+        { "texte": "$\\displaystyle\\int_0^1 \\left(\\int_0^1 f(x, y)\\,dy\\right)dx$", "explication": "Ça, c'est le carré $[0,1]^2$, deux fois plus grand que le triangle." },
+        { "texte": "$\\displaystyle\\int_0^1 \\left(\\int_{1-x}^1 f(x, y)\\,dy\\right)dx$", "explication": "C'est l'autre moitié du carré (au-dessus de la droite $y = 1 - x$)." }
+      ]
+    },
+    {
+      "id": "polaire-r",
+      "niveau": 1,
+      "question": "En coordonnées polaires, $dx\\,dy$ devient :",
+      "options": [
+        { "texte": "$r\\,dr\\,d\\theta$", "correct": true, "explication": "Le jacobien du passage en polaires vaut $r$ : $dx\\,dy = r\\,dr\\,d\\theta$." },
+        { "texte": "$dr\\,d\\theta$", "explication": "Oubli classique du jacobien $r$ : les petits « rectangles » polaires sont plus grands loin de l'origine." },
+        { "texte": "$r^2\\,dr\\,d\\theta$", "explication": "$r^2$ (avec $\\cos\\varphi$) apparaît en coordonnées **sphériques**, en 3D." },
+        { "texte": "$\\cos\\theta\\,dr\\,d\\theta$", "explication": "Le jacobien vaut $\\cos^2\\theta \\cdot r + \\sin^2\\theta \\cdot r = r$." }
+      ]
+    },
+    {
+      "id": "disque-polaire",
+      "niveau": 1,
+      "question": "Comment décrire en polaires le **quart de disque** $x^2 + y^2 \\leq 4$, $x \\geq 0$, $y \\geq 0$ ?",
+      "options": [
+        { "texte": "$0 \\leq r \\leq 2$ et $0 \\leq \\theta \\leq \\frac{\\pi}{2}$", "correct": true, "explication": "Rayon $\\sqrt{4} = 2$ ; le premier quart de plan ($x, y \\geq 0$) correspond à $\\theta \\in [0, \\frac{\\pi}{2}]$." },
+        { "texte": "$0 \\leq r \\leq 4$ et $0 \\leq \\theta \\leq \\frac{\\pi}{2}$", "explication": "$x^2 + y^2 = r^2 \\leq 4$ donne $r \\leq 2$, pas 4." },
+        { "texte": "$0 \\leq r \\leq 2$ et $0 \\leq \\theta \\leq 2\\pi$", "explication": "Ce serait le disque entier." },
+        { "texte": "$0 \\leq r \\leq 2$ et $0 \\leq \\theta \\leq \\pi$", "explication": "Ce serait le demi-disque supérieur ($y \\geq 0$)." }
+      ]
+    },
+    {
+      "id": "aire-entre-courbes",
+      "niveau": 2,
+      "question": "Quelle est l'aire du domaine compris entre $y = x^2$ et $y = x$ pour $0 \\leq x \\leq 1$ ?",
+      "options": [
+        { "texte": "$\\dfrac{1}{6}$", "valeur": "1/6", "correct": true, "explication": "Sur $[0, 1]$, $x^2 \\leq x$. Aire $= \\int_0^1 (x - x^2)\\,dx = \\frac{1}{2} - \\frac{1}{3} = \\frac{1}{6}$." },
+        { "texte": "$-\\dfrac{1}{6}$", "valeur": "-1/6", "explication": "Tu as fait (courbe du bas) − (courbe du haut). Une aire est positive : c'est $\\int (x - x^2)$." },
+        { "texte": "$\\dfrac{5}{6}$", "valeur": "5/6", "explication": "Il faut **soustraire** les deux intégrales ($\\frac{1}{2} - \\frac{1}{3}$), pas les additionner." },
+        { "texte": "$\\dfrac{1}{2}$", "valeur": "1/2", "explication": "C'est l'aire sous $y = x$ seulement ; il faut retirer l'aire sous $y = x^2$." }
+      ],
+      "verif": { "type": "analyse", "valeur": "I(I(1, y, x^2, x), x, 0, 1)" }
+    },
+    {
+      "id": "volume-interpretation",
+      "niveau": 1,
+      "question": "Si $f(x, y) \\geq 0$ sur $\\mathcal{D}$, que représente $\\iint_{\\mathcal{D}} f(x, y)\\,dx\\,dy$ ?",
+      "options": [
+        { "texte": "Le volume sous la surface $z = f(x, y)$, au-dessus de $\\mathcal{D}$", "correct": true, "explication": "Chaque petit rectangle d'aire $dx\\,dy$ porte une « colonne » de hauteur $f(x, y)$ : la somme est un volume." },
+        { "texte": "L'aire de $\\mathcal{D}$", "explication": "Seulement si $f = 1$." },
+        { "texte": "La valeur maximale de $f$ sur $\\mathcal{D}$", "explication": "L'intégrale additionne les valeurs, elle ne cherche pas le maximum." },
+        { "texte": "La longueur du bord de $\\mathcal{D}$", "explication": "Une intégrale double ne mesure pas une longueur." }
+      ]
+    },
+    {
+      "id": "echange-ordre",
+      "niveau": 2,
+      "question": "Le domaine $0 \\leq x \\leq 1$, $x \\leq y \\leq 1$ décrit dans l'autre ordre donne :",
+      "options": [
+        { "texte": "$0 \\leq y \\leq 1$ et $0 \\leq x \\leq y$", "correct": true, "explication": "C'est le triangle de sommets $(0,0)$, $(0,1)$, $(1,1)$. Pour $y$ fixé, $x$ va de l'axe ($x = 0$) jusqu'à la droite $x = y$." },
+        { "texte": "$0 \\leq y \\leq 1$ et $y \\leq x \\leq 1$", "explication": "Ce serait l'autre triangle (sous la droite $y = x$)." },
+        { "texte": "$x \\leq y \\leq 1$ et $0 \\leq x \\leq 1$", "explication": "C'est la même description qu'au départ : on n'a pas changé l'ordre." },
+        { "texte": "$0 \\leq y \\leq x$ et $0 \\leq x \\leq 1$", "explication": "Ce domaine est sous la droite $y = x$, pas au-dessus." }
+      ]
+    },
+    {
+      "id": "jacobien-polaire",
+      "niveau": 2,
+      "question": "Que vaut le jacobien $J(r, \\theta)$ de $x = r\\cos\\theta$, $y = r\\sin\\theta$ ?",
+      "options": [
+        { "texte": "$r$", "correct": true, "explication": "$J = \\cos\\theta \\times r\\cos\\theta - (-r\\sin\\theta) \\times \\sin\\theta = r(\\cos^2\\theta + \\sin^2\\theta) = r$." },
+        { "texte": "$1$", "explication": "Le changement polaire déforme les aires : $J = r$, pas 1." },
+        { "texte": "$r\\cos\\theta\\sin\\theta$", "explication": "Il faut calculer le **déterminant** $\\frac{\\partial x}{\\partial r}\\frac{\\partial y}{\\partial \\theta} - \\frac{\\partial x}{\\partial \\theta}\\frac{\\partial y}{\\partial r}$." },
+        { "texte": "$r(\\cos^2\\theta - \\sin^2\\theta)$", "explication": "Erreur de signe : $-\\frac{\\partial x}{\\partial \\theta}\\frac{\\partial y}{\\partial r} = -(-r\\sin\\theta)\\sin\\theta = +r\\sin^2\\theta$." }
+      ]
+    },
+    {
+      "id": "polaire-calcul",
+      "niveau": 2,
+      "question": "Que vaut $\\iint_{\\mathcal{D}} (x^2 + y^2)\\,dx\\,dy$ sur le disque de centre $O$ et de rayon 1 ?",
+      "options": [
+        { "texte": "$\\dfrac{\\pi}{2}$", "valeur": "pi/2", "correct": true, "explication": "En polaires : $\\int_0^{2\\pi}\\int_0^1 r^2 \\cdot r\\,dr\\,d\\theta = 2\\pi \\times \\frac{1}{4} = \\frac{\\pi}{2}$." },
+        { "texte": "$\\dfrac{2\\pi}{3}$", "valeur": "2*pi/3", "explication": "Tu as oublié le $r$ du jacobien : $\\int_0^1 r^2\\,dr = \\frac{1}{3}$ au lieu de $\\int_0^1 r^3\\,dr = \\frac{1}{4}$." },
+        { "texte": "$\\pi$", "valeur": "pi", "explication": "C'est l'aire du disque ($f = 1$). Ici $f = x^2 + y^2 = r^2$." },
+        { "texte": "$\\dfrac{\\pi}{4}$", "valeur": "pi/4", "explication": "L'angle va de 0 à $2\\pi$ (disque entier) : $2\\pi \\times \\frac{1}{4} = \\frac{\\pi}{2}$." }
+      ],
+      "verif": { "type": "analyse", "valeur": "I(I(r^3, r, 0, 1), t, 0, 2*pi)" }
+    },
+    {
+      "id": "tranches",
+      "niveau": 2,
+      "question": "La tranche à la hauteur $z$ d'un solide ($0 \\leq z \\leq 1$) est un carré de côté $2z$. Son volume vaut :",
+      "options": [
+        { "texte": "$\\dfrac{4}{3}$", "valeur": "4/3", "correct": true, "explication": "Par tranches : $\\text{Vol} = \\int_0^1 (2z)^2\\,dz = \\int_0^1 4z^2\\,dz = \\frac{4}{3}$ (c'est la pyramide de l'examen)." },
+        { "texte": "$1$", "valeur": 1, "explication": "Tu as intégré le **côté** $2z$ au lieu de l'**aire** $(2z)^2$." },
+        { "texte": "$4$", "valeur": 4, "explication": "Il faut intégrer $4z^2$ entre 0 et 1, pas prendre la valeur en $z = 1$." },
+        { "texte": "$\\dfrac{2}{3}$", "valeur": "2/3", "explication": "L'aire du carré de côté $2z$ est $(2z)^2 = 4z^2$, pas $2z^2$." }
+      ],
+      "verif": { "type": "analyse", "valeur": "I(I(I(1, x, -z, z), y, -z, z), z, 0, 1)" }
+    }
+  ]
+}
